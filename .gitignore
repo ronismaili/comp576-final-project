@@ -8,11 +8,10 @@
 # Local upstream reference checkout (preserves the existing exclusion)
 /fhnn_vci_public/
 
-# Generated models, embeddings, and patient-level outputs
+# Generated experiment outputs (create only when needed)
+/results/
 checkpoints/
 embeddings/
-/results/predictions/
-/results/features/
 *.pt
 *.pth
 *.ckpt
@@ -59,6 +58,3 @@ Thumbs.db
 .env.*
 !.env.example
 !.env.template
-
-# Keep source, notebooks, configs, dependency files, aggregate metrics,
-# and report figures trackable. Do not store patient-level data in them.
