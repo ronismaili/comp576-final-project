@@ -1,1 +1,64 @@
-data
+# Research data and derived connectivity arrays
+/data/
+/PLV mats/
+*.mat
+*.npy
+*.npz
+
+# Local upstream reference checkout (preserves the existing exclusion)
+/fhnn_vci_public/
+
+# Generated models, embeddings, and patient-level outputs
+checkpoints/
+embeddings/
+/results/predictions/
+/results/features/
+*.pt
+*.pth
+*.ckpt
+*.pkl
+*.pickle
+*.joblib
+
+# Training logs and experiment trackers
+logs/
+runs/
+wandb/
+lightning_logs/
+*.log
+
+# Python environments and generated files
+.venv/
+venv/
+env/
+ENV/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.tox/
+.nox/
+.coverage
+.coverage.*
+htmlcov/
+
+# Notebook checkpoints, IDE settings, and OS files
+.ipynb_checkpoints/
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+
+# Local secrets; keep shareable templates available
+.env
+.env.*
+!.env.example
+!.env.template
+
+# Keep source, notebooks, configs, dependency files, aggregate metrics,
+# and report figures trackable. Do not store patient-level data in them.
