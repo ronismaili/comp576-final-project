@@ -1,0 +1,8 @@
+# Encoder template; combine with common.yaml once a config loader exists.
+encoder:
+  name: HGCN
+  manifold: Hyperboloid
+  input_dim: 90
+  hidden_dim: 24
+  num_layers: 2
+  curvature: null          # Select fixed or learned curvature with the team.

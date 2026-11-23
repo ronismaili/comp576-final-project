@@ -1,0 +1,6 @@
+# Separate fitting path: node2vec has no shared inductive neural encoder.
+encoder:
+  name: node2vec
+  manifold: Euclidean
+  objective: random_walk
+# Decide cross-patient feature alignment and unseen-graph evaluation before use.
