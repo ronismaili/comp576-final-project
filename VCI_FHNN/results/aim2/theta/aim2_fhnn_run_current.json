@@ -1,0 +1,13 @@
+{
+  "task": "current",
+  "n_perm": 1000,
+  "models": [
+    "M3",
+    "M1",
+    "M4",
+    "M2"
+  ],
+  "primary": "M3",
+  "cut": null,
+  "minutes": 7.14
+}

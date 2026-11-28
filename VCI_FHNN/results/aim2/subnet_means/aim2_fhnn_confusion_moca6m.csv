@@ -1,0 +1,7 @@
+task,model,tn,fp,fn,tp
+moca6m,M3,36,0,16,0
+moca6m,M1,29,7,9,7
+moca6m,M4,31,5,13,3
+moca6m,M2,35,1,16,0
+moca6m,ref_carry_forward_1m_class,28,8,4,12
+moca6m,ref_linreg_1m_moca,31,5,4,12

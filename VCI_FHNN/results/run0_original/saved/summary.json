@@ -1,0 +1,39 @@
+{
+  "run": "run0_original_reference",
+  "step1_mode": "saved",
+  "band": "Alpha (band[2], as in the original step1)",
+  "threshold": "global 95th percentile, pooled over the 29 files",
+  "threshold_value": 0.490329,
+  "graphs": {
+    "train": 20,
+    "validation": 5,
+    "test": 4
+  },
+  "n_parameters": 2287,
+  "best_val": {
+    "precision": 0.913537,
+    "roc": 0.954609,
+    "loss": 1.697628,
+    "accuracy": 0.857594,
+    "edges": 1674.0,
+    "graphs": 5.0,
+    "epoch": 82
+  },
+  "best_test": {
+    "precision": 0.875273,
+    "roc": 0.940102,
+    "loss": 1.688975,
+    "accuracy": 0.859064,
+    "edges": 1486.0,
+    "graphs": 4.0,
+    "epoch": 82
+  },
+  "saved_run_2025_6_16_12": {
+    "val_roc": 0.957,
+    "val_ap": 0.916,
+    "test_roc": 0.951,
+    "test_ap": 0.895
+  },
+  "log": "runs\\run0_original\\saved\\repo\\logs\\lp\\2026_11_25\\0\\log.txt",
+  "warning": "Not held-out link prediction: the original code scores all edges, most of them visible to the encoder. Reference only."
+}

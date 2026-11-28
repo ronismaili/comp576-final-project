@@ -1,0 +1,152 @@
+# Frozen study choices for the FHNN arm (Aims 1 and 2).
+# Source: deep_learning_wiki/wiki/final-project/final-project-implementation-plan.md and final-project-study-design.md.
+# Freeze after the fold-1 dry run. Do not change any value after seeing test results.
+# Values marked TBD are filled in by step0_build_dataset.py or the dry run.
+
+data:
+  plv_root: "data/PLV mats"           # relative to VCI_FHNN/
+  band_index: 2                        # PRIMARY = alpha (decision 2026-11-25: the band the original pipeline used).
+                                       # Python index into band: 0 delta, 1 theta, 2 alpha, 3 beta, 4 gamma.
+  alternative_bands: [Theta, Delta, Beta, Gamma]   # run in this order; theta first (step0 --band Theta)
+  n_rois: 90                           # AAL
+  diagonal: zero                       # diagonal is meaningless / NaN in the MAT files
+  threshold: per_subject_top_k
+  top_k_edges: 200                     # top 5% of 4005 upper-triangle edges, per recording
+  expected_recordings: 257
+  expected_subjects: 185               # VCI UTH 34 + JHU 45; MCI UTH 60 + UTSW 46
+
+splits:
+  unit: subject                        # all visits of a subject in the same fold
+  n_folds: 5
+  stratify_by: [cohort, site, moca_class]   # unlabelled subjects form their own stratum
+  val_fraction_of_train_subjects: 0.10      # early-stopping subjects inside each training fold
+  seed: 0
+
+edges:                                 # per-graph split for Aim 1 (mask_edges)
+  val_prop: 0.05
+  test_prop: 0.10
+  negatives: equal_to_positives_fixed_seed
+  split_seed: 1234
+
+fhnn:                                  # passed to fhnn_vci_public step2
+  task: lp
+  model: HyboNet
+  manifold: Lorentz
+  curvature: -1                        # fixed; --c has no effect for Lorentz
+  dim: 3
+  num_layers: 2                        # 91 -> 24 -> dim
+  act: None
+  bias: 1
+  dropout: 0.25
+  lr: 0.05
+  weight_decay: 1.0e-3
+  grad_clip: 0.1
+  margin: 0.5
+  epochs: 500
+  patience: 50
+  min_epochs: 100
+  seeds: [0]                           # Tier 2: add 1, 2
+
+aim1:
+  metrics: [roc_auc, average_precision]
+  bootstrap_unit: graph
+  n_bootstrap: 2000
+  report_subsets: [all, VCI, MCI]
+
+aim2:
+  labelled_set: VCI_visit1_with_1m_moca
+  target: binary_normal_vs_impaired                          # 3-class (normal >= 26, mild 19-25, severe <= 18) only if every class has >= 10 subjects; else normal vs impaired
+  # Priority order (user decision 2026-11-25, before any Aim 2 result): M3 primary, then M1, M4, M2.
+  # The IDs M1-M4 are unchanged. Holm over all 4 does not depend on this order.
+  models: [M3_product_distance_kernel_SVM, M1_radii_RF, M4_tangent_logreg, M2_radii_RBF_SVM]
+  primary: M3_product_distance_kernel_SVM
+  inner_cv_folds: 3
+  n_permutations: 1000
+  permutation_scheme: within_site
+  multiple_comparisons: holm
+
+run_order:                             # run in this order; each later stage uses the corrected pipeline
+  - run0_original_reference            # scripts/run0_original_reference.py: unchanged fhnn_vci_public on its 29 files,
+                                       #   alpha, global threshold, random split by recording. Reference only (not held-out).
+  - fold1_dry_run                      # DONE 2026-11-25 (reported by Yash). Timing, overfit-a-few, constraint check; gives minutes per run
+  - S_aim1_sweep                       # Aim 1 hyperparameter sweep on the primary configuration: S1 screen (fold 1),
+                                       #   S2 full (top 8 + cfg00, folds 1-5), S3 writes the winner into the fhnn_tuned: block.
+                                       #   Objective: mean validation-edge ROC-AUC. Never scores test edges.
+  - A_alpha_plv_top5                   # PRIMARY: alpha, PLV, per-subject top 5%, subject-level 5 folds; uses the S2 winner's fold models
+  - A2_theta_plv_top5                  # first alternative: theta. DONE 2026-11-26 with its OWN sweep (winner cfg97,
+                                       #   fhnn_tuned_theta), not the alpha winner (decision recorded in the plan)
+  - F_fhnn_plus_architecture          # Aim 1 only: AR1, AR3-AR7 (3 layers + residual, weighted edges, structural features,
+                                       #   node bias, common-neighbour decoder, template prior); fold-1 screen, top 2 on folds 1-5
+  - B_other_bands_and_ciplv            # delta, beta, gamma with PLV; all 5 bands with ciPLV
+  - C_density_10_15_20                 # alpha, PLV and ciPLV
+  - D_encoder_variants                 # dim 8, 16; learned curvature; VCI-only pretraining
+  - E_site_harmonization               # H1-H3 on the primary configuration
+
+sweep:                                 # Aim 1 hyperparameter sweep (scripts/run_sweep.py). Objective: mean held-out
+                                       #   validation-edge ROC-AUC; tie (<= 0.002) -> higher AP -> smaller hidden_dim -> lower lr. Never scores test edges.
+  seed: 0                              # draws the random settings; the list is written once to results/aim1/sweep/sweep_configs.csv
+  n_random: 149                        # plus the baseline cfg00 (the fhnn block above) = 150 settings. Raised from 24 on 2026-11-25 (user decision); same seed, so cfg01-cfg24 are unchanged
+  space:
+    lr: [0.005, 0.01, 0.025, 0.05]
+    dropout: [0.0, 0.1, 0.25, 0.5]
+    weight_decay: [0.0, 1.0e-4, 1.0e-3, 1.0e-2]
+    margin: [0.1, 0.25, 0.5, 0.9]
+    r: [1.0, 2.0, 3.0]
+    t: [0.5, 1.0, 2.0]
+    grad_clip: [0.1, 1.0]
+    lr_reduce_freq: [None, 50, 100]
+    loss: [margin, bce]                # fix 15; with bce the run ignores margin
+    neg_ratio: [1, 5]                  # fix 15; training non-edges per training edge (val/test stay 1:1)
+    learn_rt: [0, 1]                   # fix 15; 1 = r and t learned (the r, t values are start values)
+    hidden_dim: [24, 64, 128]          # fix 14
+    act: [None, relu]
+    # use_att removed (2026-11-25): --use-att 1 crashes in fhnn_vci_public (LorentzAgg has no 'att' module)
+  baseline: {lr: 0.05, dropout: 0.25, weight_decay: 1.0e-3, margin: 0.5, r: 2.0, t: 1.0, grad_clip: 0.1,
+             lr_reduce_freq: None, loss: margin, neg_ratio: 1, learn_rt: 0, hidden_dim: 24, act: None}
+  s1: {fold: 1, epochs: 200, patience: 30, min_epochs: 50, keep_top: 8}
+  s2: {folds: [1, 2, 3, 4, 5], epochs: 500, patience: 50, min_epochs: 100}
+  tie_tolerance: 0.002                 # bin width: ROC-AUC in fixed bins floor(auc/0.002), then AP (S1 and S2)
+
+fhnn_tuned:                            # written by scripts/run_sweep.py freeze; overrides fhnn:
+  tuned_by: aim1_sweep
+  date: 2026-11-25
+  winner: cfg36
+  mean_val_roc_auc: 0.9705   # biased upward (max over settings); report test AUC
+  lr: 0.005
+  dropout: 0.1
+  weight_decay: 0.001
+  margin: 0.25
+  r: 1.0
+  t: 0.5
+  grad_clip: 1.0
+  lr_reduce_freq: None
+  loss: margin
+  neg_ratio: 5
+  learn_rt: 1
+  hidden_dim: 128
+  act: relu
+  epochs: 500
+  patience: 50
+  min_epochs: 100
+
+fhnn_tuned_theta:                       # written by scripts/run_sweep.py freeze; overrides fhnn:
+  tuned_by: aim1_sweep_theta
+  date: 2026-11-26
+  winner: cfg97
+  mean_val_roc_auc: 0.9692   # biased upward (max over settings); report test AUC
+  lr: 0.01
+  dropout: 0.25
+  weight_decay: 0.01
+  margin: 0.1
+  r: 1.0
+  t: 2.0
+  grad_clip: 0.1
+  lr_reduce_freq: 50
+  loss: bce
+  neg_ratio: 5
+  learn_rt: 1
+  hidden_dim: 128
+  act: None
+  epochs: 500
+  patience: 50
+  min_epochs: 100

@@ -1,0 +1,5 @@
+task,model,tn,fp,fn,tp
+current,M3,34,8,22,7
+current,M1,33,9,21,8
+current,M4,31,11,15,14
+current,M2,29,13,18,11

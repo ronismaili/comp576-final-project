@@ -1,0 +1,37 @@
+{
+  "M4": {
+    "scaler": "standard",
+    "pca": 5,
+    "est": "logreg",
+    "penalty": "elasticnet",
+    "C": 0.1,
+    "l1_ratio": 0.5,
+    "cw": "balanced",
+    "id": 334
+  },
+  "M1": {
+    "forest": "et",
+    "n_estimators": 1000,
+    "max_features": 1.0,
+    "min_samples_leaf": 1,
+    "max_depth": 3,
+    "cw": "balanced",
+    "criterion": "gini",
+    "id": 2766
+  },
+  "M2": {
+    "scaler": "none",
+    "pca": 20,
+    "C": 100.0,
+    "gamma": 0.0031622776601683794,
+    "cw": "balanced",
+    "id": 3044
+  },
+  "M3": {
+    "kernel": "gauss",
+    "lam": 0.1,
+    "C": 31.622776601683793,
+    "cw": "none",
+    "id": 565
+  }
+}
