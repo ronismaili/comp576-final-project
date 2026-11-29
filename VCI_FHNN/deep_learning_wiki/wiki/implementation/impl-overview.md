@@ -43,6 +43,9 @@ VCI_FHNN/
     aim2_classify.py             Aim 2: M3, M1, M4, M2 for tasks current and moca6m, permutation test
     aim2_threshold_metrics.py    Aim 2: metrics with CIs and impairment_accuracy, from the saved predictions
     aim2_tune.py                 Aim 2: exhaustive grid search (optimistic) and --nested check
+    aim2_explore.py              Aim 2, exploratory: PLV features, 20 model types in 3 families, max-T permutation
+    aim2_explore_wiki_build.py   wiki: rebuild results-aim2-explore.md from wiki_templates/ + explore summaries
+    plot_aim2_best_bars.py       Aim 2 best models: bar chart of BA, sens, spec, F1, ROC-AUC (figures/aim2_best_results_bars.png)
     aim1_stageA_run.py           Stage A for an alternative band (--band Theta)
     aim2_wiki_tables.py          wiki: the Aim 2 result tables of one band, from the result files (aggregates only)
     aim2_wiki_build.py           wiki: rebuild results-aim2-<band>.md from wiki_templates/ + aim2_wiki_tables.py
@@ -74,6 +77,7 @@ VCI_FHNN/
 | `aim1_eval.py` (test scores, bootstrap) | `aim1_eval.py` | Done: test ROC-AUC 0.9609, template 0.9922 | [[impl-aim1-eval]] |
 | Aim 2 (`aim2_embed.py`, `aim2_classify.py`) | `aim2_embed.py`, `aim2_classify.py` | Done: `current` at chance; `moca6m` M4 0.68 (Holm 0.048), below the 1-month MoCA reference 0.81 | [[impl-aim2]] |
 | Aim 2 exhaustive tuning, nested check | `aim2_tune.py` | Done: optimistic best 0.65 / 0.78; nested 0.45–0.52 / 0.57–0.64 (all 4 models) | [[impl-aim2-tune]] |
+| Aim 2 exploratory models | `aim2_explore.py` (families `base`, `new`, `extra`) | Done, with 200 max-T permutations for each family and task: see the results page | [[impl-aim2-explore]] |
 | Theta band (sweep → Aim 2) | `--band Theta` in each script, `aim1_stageA_run.py` | Done: `cfg97` frozen, test ROC-AUC 0.9661; Aim 2 at chance | [[impl-theta-band]] |
 
 Figures: [[impl-learning-curves]]. Results: [[results-overview]].

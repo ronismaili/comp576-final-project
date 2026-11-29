@@ -499,3 +499,29 @@ Append-only. Each entry starts with `## [YYYY-MM-DD] <op> | <title>` so it can b
 - New: `run_all.py` + `run_all.bat` / `run_all.sh` (one-click, resumable pipeline, 60 steps for alpha and theta), `environment.yml`, new `README.md` and `.gitignore` (data, logs, runs, `fhnn_vci_public/`, `raw/`, subject-level files and large result files stay local).
 - Checks in a copy of the workspace: Step 0, labels, reference AUCs, Aim 1 threshold metrics, `aim1_eval.py`, `aim2_embed.py`, `aim2_classify.py --task current`, `aim2_threshold_metrics.py`, the plots and the alpha wiki page all reproduce the saved files byte for byte (only run times and absolute paths differ). Run 0 (`--step1 saved`) reproduces its saved metrics. Stage A (alpha, 3-epoch budget) and `run_sweep.py run --smoke` run without errors. Not re-run: the full sweeps and `aim2_tune.py` (hours).
 - Paths in the project pages, [[final-project]], [[fhnn-vci-code]], [[impl-overview]] and `CLAUDE.md` updated. Earlier log entries keep the old paths.
+
+## [2026-11-27] query | Aim 2 exploratory models (PLV features, other classifiers)
+- User request: try more types of machine learning analysis to improve the MoCA classification.
+- New code: `scripts/aim2_explore.py` (26 models for `current` and `current_reg`, 30 for `moca6m`; within-site permutation with a max-T family-wise p), `scripts/aim2_explore_wiki_build.py`, template `scripts/wiki_templates/results-aim2-explore.md`. New task `current_reg` (regress the 1-month score, cut at 25.5).
+- Results: task `current`: PLV summaries beat the FHNN embeddings (best `graph_alpha` + RF BA 0.634, AUC 0.680; FHNN anchors 0.47–0.51). Task `moca6m`: no brain-only model beats M4 (best 0.608). 1-month MoCA + brain (residual ridge): BA 0.79, AUC 0.85, against 0.806 / 0.843 for the 1-month MoCA alone. Max-T p values pending (200 shuffles for each task, running).
+- Check: the pre-specified M4 `moca6m` result depends on the ridge grid. Fixed alpha 0.1–100: BA 0.66–0.68; grid with alpha 10³ and 10⁴: inner CV picks the large alpha and BA falls to 0.50.
+- New pages [[results-aim2-explore]], [[impl-aim2-explore]]. Updated [[results-overview]], [[impl-overview]], [[final-project-simplified-report]], [[index]].
+
+## [2026-11-28] query | Aim 2 exploratory models: families new and extra, final max-T
+- User requests: try classifiers not used before; a `/loop` model search (at least 15 model types for `current_reg` and `moca6m`); update the wiki with all the results.
+- New code: families `new` (`slda`, `pls`, `mdm`, `gp`, `et`, `hgb`, `l1`, `knn`, `gnb`) and `extra` (`enet`, `kridge`, `bayes`, `huber`, `mlp`, `quant`; regression only) in `scripts/aim2_explore.py`. `scripts/aim2_explore_wiki_build.py` now joins the null files of all families for one max-T p for each task, and adds a model-type table for each task. `/loop` outputs: `results/aim2/explore/loop_ledger.csv`, `loop_summary.md`.
+- Totals: `current` 51 models (16 types), `current_reg` 59 (19 types), `moca6m` 63 (20 types), 200 within-site shuffles for each family.
+- Results: no brain-only model passes max-T in any task. Lowest max-T p: `current_reg` `graph_alpha` + extra trees (BA 0.679, AUC 0.689, p 0.080); `current` `graph_alpha` + gradient boosting (BA 0.702, AUC 0.704, p 0.10); `moca6m` 0.29. R² ≤ 0.11 (1-month score) and ≤ 0.05 (6-month score). The best brain-only `moca6m` MAE is 2.62, against 2.12 for the 1-month MoCA alone. The max-T p values that were pending in the entry of 2026-11-27 are now in the pages.
+- Rebuilt [[results-aim2-explore]]. Updated [[impl-aim2-explore]], [[results-overview]], [[impl-overview]], [[final-project-simplified-report]], [[index]].
+
+## [2026-11-29] query | Aim 2 best models: all metrics and bar chart
+- User requests: the best results for the 1-month and 6-month class with sensitivity, specificity, BA, F1 and ROC-AUC; a bar chart with a short description of each model.
+- New code: `scripts/plot_aim2_best_bars.py` → `figures/aim2_best_results_bars.png` and `.pdf`. It reads the summary files only. Colors: a categorical palette that passed a color-blindness check.
+- New section "Best models with all metrics" in [[results-aim2-explore]] (template `scripts/wiki_templates/results-aim2-explore.md`, page rebuilt): 7 models, aggregate values only. Best 1-month: `graph_alpha` + gradient boosting (BA 0.702, sens 0.690, spec 0.714, F1 0.656, AUC 0.704, max-T p 0.104). Best brain-only 6-month: M4 (BA 0.681, F1 0.552, AUC 0.691, Holm p 0.048) and `fhnn_tan` + Bayesian ridge (BA 0.674, F1 0.556, AUC 0.719, max-T p 0.289). 1-month MoCA alone: BA 0.806, F1 0.727, AUC 0.843.
+- Updated [[impl-aim2-explore]] (§ Figure), [[impl-overview]], [[results-overview]], [[final-project-simplified-report]].
+
+## [2026-11-29] query | Aim 2 `/loop` model search documented
+- User request: add the details of the `/loop` model search to the wiki.
+- New section "`/loop` model search (2026-11-27)" in [[impl-aim2-explore]]: goal (at least 15 model types for `current_reg` and `moca6m`), the rules given to the loop, the ledger columns, the steps of each run, a timeline from the session transcript, the result and notes.
+- Correction to the earlier answer: the family `new` jobs were queued 8 minutes before the loop started. The loop waited for them and recorded them. It did not start them. The loop added and started family `extra`.
+- [[results-aim2-explore]] (template, page rebuilt): the introduction says which families came from the loop and links to the new section.
