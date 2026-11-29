@@ -1,0 +1,18 @@
+{
+  "task": "moca6m",
+  "family": "extra",
+  "n_perm": 2,
+  "specs": [
+    "subnet_alpha|mlp",
+    "graph_alpha|mlp",
+    "subnet_alpha|quant",
+    "graph_alpha|quant"
+  ],
+  "ensemble_members": [
+    "subnet_alpha|lr",
+    "graph_alpha|rf",
+    "subnet_theta|lr",
+    "fhnn_tan|lr"
+  ],
+  "minutes": 1.41
+}

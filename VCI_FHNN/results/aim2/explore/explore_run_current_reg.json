@@ -1,0 +1,39 @@
+{
+  "task": "current_reg",
+  "n_perm": 200,
+  "specs": [
+    "fhnn_tan|lr",
+    "fhnn_rad|rf",
+    "edges_alpha|lr",
+    "edges_alpha|pca_lr",
+    "edges_alpha|cpm",
+    "edges_theta|lr",
+    "edges_theta|cpm",
+    "edges_ab|lr",
+    "tangent_alpha|tan_lr",
+    "tangent_theta|tan_lr",
+    "strength_alpha|lr",
+    "strength_alpha|svm",
+    "strength_alpha|rf",
+    "strength_theta|lr",
+    "strength_ab|lr",
+    "graph_alpha|lr",
+    "graph_alpha|rf",
+    "graph_theta|lr",
+    "subnet_alpha|lr",
+    "subnet_alpha|svm",
+    "subnet_alpha|rf",
+    "subnet_theta|lr",
+    "subnet_theta|rf",
+    "subnet_ab|lr",
+    "fhnn_rad+subnet_alpha|lr",
+    "ens|ens"
+  ],
+  "ensemble_members": [
+    "subnet_alpha|lr",
+    "graph_alpha|rf",
+    "subnet_theta|lr",
+    "fhnn_tan|lr"
+  ],
+  "minutes": 18.72
+}

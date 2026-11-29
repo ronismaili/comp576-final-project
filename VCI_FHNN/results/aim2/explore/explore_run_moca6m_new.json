@@ -1,0 +1,30 @@
+{
+  "task": "moca6m",
+  "family": "new",
+  "n_perm": 200,
+  "specs": [
+    "edges_alpha|pls",
+    "edges_theta|pls",
+    "graph_alpha|pls",
+    "fhnn_tan|pls",
+    "subnet_alpha|gp",
+    "graph_alpha|gp",
+    "subnet_theta|gp",
+    "graph_alpha|et",
+    "subnet_alpha|et",
+    "fhnn_rad|et",
+    "graph_alpha|hgb",
+    "subnet_alpha|hgb",
+    "edges_alpha|l1",
+    "graph_alpha|l1",
+    "subnet_alpha|knn",
+    "graph_alpha|knn"
+  ],
+  "ensemble_members": [
+    "subnet_alpha|lr",
+    "graph_alpha|rf",
+    "subnet_theta|lr",
+    "fhnn_tan|lr"
+  ],
+  "minutes": 8.2
+}

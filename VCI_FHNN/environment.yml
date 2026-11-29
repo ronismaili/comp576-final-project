@@ -1,0 +1,28 @@
+# Conda environment for the ELEC/COMP 576 FHNN pipeline (Aims 1 and 2 + alternatives). Copy of fhnn_vci_public/environment_576.yml.
+# Create:   conda env create -f environment.yml   (run_all.bat / run_all.sh do this when the env is missing)
+# Activate: conda activate vci-fhnn
+# Core versions match the env the FHNN code was run with (python 3.10, torch 2.5.1 CPU,
+# geoopt 0.5.0, numpy 1.26.4, scikit-learn 1.7.0). On Windows the PyPI torch wheel is CPU-only.
+name: vci-fhnn
+channels:
+  - conda-forge
+dependencies:
+  - python=3.10
+  - pip
+  - numpy=1.26.4
+  - scipy=1.10.1
+  - pandas=2.3.0
+  - scikit-learn=1.7.0
+  - matplotlib=3.10.3
+  - seaborn            # hyperbolic_clustering metrics / figures
+  - networkx=3.4.2
+  - statsmodels        # Holm correction (multipletests); neuroHarmonize dependency
+  - pyyaml             # study_config.yaml
+  - tqdm
+  - ipykernel          # use the env from Jupyter / VS Code
+  - pip:
+      - torch==2.5.1
+      - geoopt==0.5.0        # RiemannianAdam, Lorentz manifold
+      - neuroHarmonize       # ComBat site harmonization (H3); pulls in neuroCombat
+# Optional (alternative C10): TabPFN. Install separately after checking it does not change
+# torch/numpy/scikit-learn:  pip install tabpfn --dry-run   then   pip install tabpfn

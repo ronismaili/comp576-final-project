@@ -1,0 +1,34 @@
+{
+  "M4": {
+    "scaler": "standard",
+    "pca": 0,
+    "est": "enet",
+    "alpha": 0.03162277660168379,
+    "l1_ratio": 0.9,
+    "id": 49
+  },
+  "M1": {
+    "forest": "et",
+    "n_estimators": 300,
+    "max_features": 0.3,
+    "min_samples_leaf": 2,
+    "max_depth": 3,
+    "criterion": "friedman_mse",
+    "id": 611
+  },
+  "M2": {
+    "scaler": "none",
+    "pca": 0,
+    "C": 1000.0,
+    "gamma": 0.001,
+    "epsilon": 0.01,
+    "id": 3864
+  },
+  "M3": {
+    "kernel": "gauss",
+    "lam": 0.5623413251903491,
+    "C": 1000.0,
+    "epsilon": 0.3,
+    "id": 1298
+  }
+}

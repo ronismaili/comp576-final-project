@@ -1,0 +1,56 @@
+# VCI_FHNN: what stays local. The repository root .gitignore also applies (it ignores logs/, *.npy, *.pkl, ...).
+
+# ---- Data: raw PLV matrices, REDCap export, labels, Step 0 arrays (local only)
+data/**
+!data/**/
+!data/**/.gitkeep
+*.mat
+*.npy
+*.npz
+*.csv.gz
+
+# ---- The original FHNN repository (separate Git repo; run_all.py clones it when it is missing)
+fhnn_vci_public/
+
+# ---- Training logs, checkpoints, Run 0 working copies, runner logs
+logs/**
+!logs/.gitkeep
+runs/
+*.pth
+*.pt
+*.ckpt
+
+# ---- Subject-level results: one row per subject, recording or edge pair (local only, every band folder)
+results/**/aim1_fhnn_scores.csv
+results/**/aim1_other_scores.csv
+results/**/aim1_eval_per_graph.csv
+results/**/*_predictions.csv
+results/**/*_predictions_*.csv
+
+# ---- Large result files (> 100 kB each): regenerate them with run_all.py
+results/**/tune/*_grid.csv
+results/**/*_perm_null_*.csv
+
+# ---- Console logs of runs (some hold local paths) and sweep smoke tests (logic tests, not results)
+results/**/*stdout*.txt
+results/aim1/sweep_smoke*/
+
+# ---- Wiki: source files (lecture slides, papers, drafts, past projects) and binary deliverables stay local
+deep_learning_wiki/raw/
+deep_learning_wiki/CLAUDE.md
+deep_learning_wiki/.obsidian/
+deep_learning_wiki/.texbuild/
+deep_learning_wiki/deliverables/*.pptx
+deep_learning_wiki/deliverables/*.docx
+deep_learning_wiki/deliverables/*.xlsx
+*.lnk
+
+# ---- Python, notebooks, editors, local tools
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.claude/
+.vscode/
+
+# ---- Google Drive
+desktop.ini
