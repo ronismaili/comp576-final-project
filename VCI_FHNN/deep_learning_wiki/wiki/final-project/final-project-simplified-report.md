@@ -255,6 +255,23 @@ The same Aim 2 models, with features from Baker's 8 functional subnetworks only 
 - The 1-month MoCA alone stays better (BA 0.806, AUC 0.84).
 - Page: [[results-aim2-subnetworks]].
 
+### Exploratory models: PLV features and other classifiers (2026-11-27/28)
+More feature types and model types, on the same subjects and folds. Features: raw PLV edges, the Riemannian tangent space of the PLV matrix, graph metrics, subnetwork PLV blocks, alpha + theta together, and the FHNN embeddings. Models: 20 types in three families (`base`: CPM, ridge/logistic, SVM, random forest, ensemble, brain + 1-month MoCA; `new`: shrinkage LDA, PLS, Riemannian MDM, Gaussian process, extra trees, gradient boosting, lasso, k-NN, naive Bayes; `extra`: elastic net, kernel ridge, Bayesian ridge, Huber, MLP, median regression). A new task, `current_reg`, regresses the 1-month score. This analysis came after the Aim 2 results, and it tests 51 to 63 models for each task. A max-T permutation test corrects for all models of a task.
+
+| Task | Best exploratory result (brain only) | Pre-specified FHNN |
+|---|---|---|
+| 1 (`current`) | `graph_alpha` + gradient boosting: BA 0.702 [0.59, 0.81], AUC 0.704 [0.57, 0.84]; max-T p 0.10 (51 models) | M3 BA 0.560, AUC 0.49 |
+| 1, score regression (`current_reg`) | `graph_alpha` + extra trees: BA 0.679, AUC 0.689; max-T p 0.080 (59 models); R² ≤ 0.11 | — |
+| 2 (`moca6m`) | `fhnn_tan` + Bayesian ridge: BA 0.674, AUC 0.72; max-T p 0.29 (63 models); R² ≤ 0.05 | M4 BA 0.681, AUC 0.69 |
+| 2, 1-month MoCA + brain | BA 0.79, AUC 0.85 | 1-month MoCA alone: BA 0.806, AUC 0.84 |
+
+- No brain-only model passes the max-T test in any task (lowest p 0.080). Task 1 stays at chance.
+- The most consistent hint: the alpha graph metrics with a nonlinear model rank near the top for the 1-month class. But the best model changes between `current` and `current_reg`, and the later model families were chosen after the first results were known.
+- For task 1, simple PLV summaries rank above the FHNN embeddings. For task 2, the FHNN and PLV features perform about the same, and nothing beats M4. M4 depends on its ridge grid: with larger alpha values in the grid, it falls to BA 0.50.
+- No brain model predicts the MoCA score better than the mean, and the brain features add nothing to the 1-month MoCA.
+- Figure: `figures/aim2_best_results_bars.png` (bar chart of BA, sensitivity, specificity, F1 and ROC-AUC of the best models, with a short description of each model). The full metrics table is in [[results-aim2-explore]] § Best models with all metrics.
+- Pages: [[results-aim2-explore]], [[impl-aim2-explore]].
+
 ## 7. Ways to reduce validation noise
 1. Use the paired comparison between settings. It cancels the noise from the choice of graphs.
 2. Add more fixed non-edges for each validation edge. The saved models can be scored again.
@@ -272,7 +289,8 @@ The same Aim 2 models, with features from Baker's 8 functional subnetworks only 
 | `aim2_embed.py`, `aim2_classify.py` (models M1–M4) | Done: task 1 at chance, task 2 weak |
 | Aim 2 exhaustive tuning and nested check (`aim2_tune.py`) | Done: optimistic 0.65 / 0.78, nested near chance (all 4 models, both bands) |
 | Theta band, sweep to Aim 2 | Done: Aim 1 test 0.966, Aim 2 at chance |
-| Aim 2 checks: task 1 on the 52 subjects, brain + 1-month MoCA, direct 6-month classification, Fig. B and C | Not started |
+| Aim 2 exploratory models (`aim2_explore.py`): PLV features, 20 model types, brain + 1-month MoCA | Done: no model passes max-T (lowest p 0.080) |
+| Aim 2 checks: task 1 on the 52 subjects, direct 6-month classification, Fig. B and C | Not started |
 | FHNN+ variants (AR1, AR3–AR7) | After Aim 1. AR7 and AR6 come first, because the template is strong. |
 | Other bands, densities and site harmonization | Exploratory. They use nested selection. |
 | Aim 2 frozen | Due Dec 6 |
@@ -286,7 +304,7 @@ Page: [[impl-pending]].
 - Whether the group template and the other references appear in the report as baselines. The proposal says no baselines.
 
 ## Related
-[[final-project]] · [[final-project-implementation-plan]] · [[final-project-study-design]] · [[final-project-proposal]] · [[impl-overview]] · [[impl-aim1-sweep]] · [[impl-aim2]] · [[impl-aim2-tune]] · [[impl-theta-band]] · [[impl-pending]] · [[link-prediction]] · [[small-sample-evaluation]]
+[[final-project]] · [[final-project-implementation-plan]] · [[final-project-study-design]] · [[final-project-proposal]] · [[impl-overview]] · [[impl-aim1-sweep]] · [[impl-aim2]] · [[impl-aim2-tune]] · [[impl-aim2-explore]] · [[results-aim2-explore]] · [[impl-theta-band]] · [[impl-pending]] · [[link-prediction]] · [[small-sample-evaluation]]
 
 ## Sources
 [[fhnn-vci-code]] · [[project-readme]]

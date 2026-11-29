@@ -3,7 +3,7 @@ title: "Results: Overview"
 type: results
 sources: [fhnn-vci-code]
 tags: [final-project, results, overview]
-updated: 2026-11-27
+updated: 2026-11-28
 ---
 
 # Results: Overview
@@ -17,6 +17,7 @@ This folder holds the **results** of the FHNN arm, split by aim and band. The im
 | Aim 1: link prediction | [[results-aim1-alpha]] | [[results-aim1-theta]] |
 | Aim 2: MoCA classification | [[results-aim2-alpha]] | [[results-aim2-theta]] |
 | Aim 2 with subnetwork features only | [[results-aim2-subnetworks]] (both bands) | |
+| Aim 2 exploratory models (PLV features, other classifiers) | [[results-aim2-explore]] (both bands) | |
 
 ## Headline numbers
 
@@ -39,10 +40,15 @@ This folder holds the **results** of the FHNN arm, split by aim and band. The im
 | Aim 2 reference: 1-month MoCA, linear regression (`moca6m`), BA / AUC | 0.806 / 0.84 | 0.806 / 0.84 |
 | Aim 2 subnetwork features only, best `moca6m` model | M4 on the 52 subnetwork ROIs: BA 0.729, AUC 0.76, Holm 0.016 | none (every Holm p 1.0) |
 | Aim 2 subnetwork features only, task `current` | at chance (every Holm p ≥ 0.31) | at chance |
+| Aim 2 exploratory, task `current`, best of 51 (16 model types) | `graph_alpha` + `hgb`: BA 0.702 [0.59, 0.81], AUC 0.704 [0.57, 0.84]; per-model p 0.010, **max-T p 0.10** (at chance) | (alpha and theta in one table) |
+| Aim 2 exploratory, task `current_reg`, best of 59 (19 model types) | `graph_alpha` + `et`: BA 0.679, AUC 0.689; per-model p 0.010, **max-T p 0.080**; R² −0.63 to 0.11 | |
+| Aim 2 exploratory, task `moca6m`, best brain-only of 63 (20 model types) | `fhnn_tan` + `bayes`: BA 0.674, AUC 0.719, **max-T p 0.29**; lowest MAE 2.62 (`subnet_alpha` + `gp`) | |
+| Aim 2 exploratory, task `moca6m`, 1-month MoCA + brain (residual) | BA 0.79, AUC 0.85, MAE 2.13 (1-month MoCA alone: 0.806, 0.843, 2.12) | |
 
 - Aim 1: the FHNN beats common neighbours and Adamic–Adar in both bands, but not the group template (by ROC-AUC).
 - Aim 2: task `current` is at chance in both bands, by BA and by AUC. Task `moca6m` has a weak alpha signal (M4) that theta does not repeat. No model reaches the 1-month MoCA reference.
 - Aim 2 with Baker's subnetworks only ([[results-aim2-subnetworks]]): the alpha `moca6m` M4 signal is stronger on the 52 subnetwork ROIs, but it is the same model and task, and with all 24 alpha tests it would not pass a Bonferroni correction. Theta and task `current` stay at chance.
+- Aim 2 exploratory ([[results-aim2-explore]], 20 model types in three families): no brain-only model passes the family-wise test in any task (lowest max-T p 0.080, `current_reg`). For the 1-month class, the alpha graph metrics with a nonlinear model rank highest, and simple PLV summaries rank above the FHNN embeddings. This is not evidence that PLV beats FHNN, and the best model changes between `current` and `current_reg`. For `moca6m` nothing beats M4, and M4 depends on its ridge grid (BA 0.50 when the grid also has alpha 10³ and 10⁴). No brain model predicts a MoCA score (R² ≤ 0.11), and the brain adds nothing to the 1-month MoCA. Sensitivity, specificity and F1 of the best models, and the bar chart `figures/aim2_best_results_bars.png`: [[results-aim2-explore]] § Best models with all metrics.
 - The two band pages of each aim have the same sections and tables, so they can be compared line by line.
 - **Code review (2026-11-27).** No bug changes a reported number, and no data leak was found. Method notes: the sweep ranking used fixed 0.002 bins, which changed the S1 top 8 but not the winners ([[results-aim1-alpha]] § Sweep); the Aim 1 metric is a mean over graphs, not one AUC over all pairs; the M3 tuning mostly used a Gauss kernel that is not a valid kernel ([[results-aim2-alpha]] § 4).
 

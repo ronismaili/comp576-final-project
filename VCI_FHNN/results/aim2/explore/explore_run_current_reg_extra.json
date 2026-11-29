@@ -1,0 +1,31 @@
+{
+  "task": "current_reg",
+  "family": "extra",
+  "n_perm": 200,
+  "specs": [
+    "edges_alpha|enet",
+    "graph_alpha|enet",
+    "subnet_alpha|enet",
+    "fhnn_tan|enet",
+    "subnet_alpha|kridge",
+    "graph_alpha|kridge",
+    "fhnn_rad|kridge",
+    "edges_alpha|bayes",
+    "graph_alpha|bayes",
+    "subnet_alpha|bayes",
+    "fhnn_tan|bayes",
+    "subnet_alpha|huber",
+    "graph_alpha|huber",
+    "subnet_alpha|mlp",
+    "graph_alpha|mlp",
+    "subnet_alpha|quant",
+    "graph_alpha|quant"
+  ],
+  "ensemble_members": [
+    "subnet_alpha|lr",
+    "graph_alpha|rf",
+    "subnet_theta|lr",
+    "fhnn_tan|lr"
+  ],
+  "minutes": 27.34
+}

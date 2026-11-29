@@ -1,0 +1,14 @@
+{
+  "task": "current",
+  "n_perm": 0,
+  "specs": [
+    "fhnn_tan|lr"
+  ],
+  "ensemble_members": [
+    "subnet_alpha|lr",
+    "graph_alpha|rf",
+    "subnet_theta|lr",
+    "fhnn_tan|lr"
+  ],
+  "minutes": 0.09
+}
