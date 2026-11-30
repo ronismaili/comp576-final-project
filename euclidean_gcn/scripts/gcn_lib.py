@@ -80,8 +80,7 @@ def build_model(s: dict, n_nodes: int, dim: int, seed: int, unit_ball: bool = Tr
     args = upstream_args(s, n_nodes, dim, seed)
     add_fhnn_to_path()
     euclid_patch.patch_euclid_hidden_dim()
-    if not unit_ball:
-        euclid_patch.disable_unit_ball()
+    euclid_patch.set_unit_ball(unit_ball)
     from models.base_models import LPModel
     model = LPModel(args)
     if int(s.get("learn_rt", 0)):

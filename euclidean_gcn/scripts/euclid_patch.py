@@ -40,8 +40,20 @@ def disable_unit_ball() -> None:
     Used for all main results. With the rescaling on, validation ROC-AUC peaks at the first epoch and then falls
     (5-fold mean about 0.90, against about 0.975 without it), so the clipped model is reported only as a note.
     """
+    set_unit_ball(False)
+
+
+_ORIGINAL_NORMALIZE = None
+
+
+def set_unit_ball(on: bool) -> None:
+    """Switch the upstream decoder's unit-ball rescaling on or off. Reversible, so the setting of the model being
+    built always wins, even if an earlier model in the same process used the other setting."""
+    global _ORIGINAL_NORMALIZE
     from manifolds.euclidean import Euclidean
-    Euclidean.normalize = lambda self, p: p
+    if _ORIGINAL_NORMALIZE is None:
+        _ORIGINAL_NORMALIZE = Euclidean.normalize
+    Euclidean.normalize = _ORIGINAL_NORMALIZE if on else (lambda self, p: p)
 
 
 def gcn_param_count(feat_dim: int, hidden: int, dim: int, bias: bool = True) -> int:
