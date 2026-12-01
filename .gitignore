@@ -5,11 +5,7 @@
 *.npy
 *.npz
 
-# Local upstream reference checkout (preserves the existing exclusion)
-/fhnn_vci_public/
-
 # Generated experiment outputs (create only when needed)
-/results/
 checkpoints/
 embeddings/
 *.pt
