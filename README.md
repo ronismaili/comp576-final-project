@@ -15,18 +15,15 @@ uv sync --locked
 uv run jupyter lab
 ```
 
-Start with `notebooks/01_explore_connectivity.ipynb`, then run
-`notebooks/02_hgcn_link_prediction.ipynb` for the HGCN baseline. The second notebook
-requires the [upstream code](https://github.com/dimitriospantazis/fhnn_vci_public)
-in a local `fhnn_vci_public/` folder.
+For HGCN setup, notebooks, configuration, and run commands, see
+[HGCN/README.md](HGCN/README.md).
 
 ## Layout
 
 ```text
 data/             Private VCI and MCI datasets (ignored)
 docs/             Project documents and reference papers
-notebooks/        Analysis and experiments
-results/          Generated experiment runs (ignored)
+HGCN/             HGCN code, config, notebooks, and local results
 pyproject.toml    Python dependencies
 uv.lock           Locked dependency versions
 VCI_FHNN/         FHNN arm: code, results, figures, wiki; one-click run (see VCI_FHNN/README.md)

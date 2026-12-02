@@ -1,0 +1,16 @@
+# Initial Aim 2 evaluation. The 20-permutation pilot is not the final inference budget.
+# Paths are relative to the repository root; original encoders are never modified.
+source_run: HGCN/results/run_2c0ecef539
+bands: [Alpha, Theta]
+encoder_seed: 0
+models: [M3, M1, M4, M2]
+primary: M3
+labels: VCI_FHNN/data/labels/labels.csv
+expected_subjects: 71
+expected_normal: 42
+expected_impaired: 29
+n_permutations: 20
+final_permutation_target: 1000
+permutation_seed: 10000
+threads: 1
+output_root: HGCN/results/aim2
