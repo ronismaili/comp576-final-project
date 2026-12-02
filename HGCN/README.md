@@ -1,7 +1,8 @@
 # HGCN
 
 HGCN link prediction using the same prepared graphs, patient folds, edge pairs,
-and evaluation helpers as Yash's FHNN pipeline. MoCA classification is not yet implemented.
+and evaluation helpers as Yash's FHNN pipeline. Includes a controlled MCI
+augmentation experiment and an initial one-month MoCA classification pipeline.
 
 ## Run
 
@@ -13,8 +14,29 @@ uv run python HGCN/hgcn.py --check
 uv run python HGCN/hgcn.py
 ```
 
+For the controlled VCI-only versus VCI+MCI training comparison:
+
+```bash
+uv run python HGCN/augmentation.py
+```
+
+For initial Aim 2 classification using the existing baseline encoders:
+
+```bash
+uv run python HGCN/aim2.py
+```
+
+All three runners support `--check`. Settings are in `hgcn.yaml`,
+`augmentation.yaml`, and `aim2.yaml`, respectively. The augmentation comparison
+uses identical VCI validation/test patients and edge pairs in both arms.
+Aim 2 uses full first-visit graphs, the same outer patient folds, and four
+pre-specified classifiers. Its default **20-permutation pilot is preliminary**;
+the planned final budget is 1,000 permutations (`--permutations 1000`).
+The initial Aim 2 run uses the original baseline encoders, not the new ablation arms.
+
 Or open [notebook 1](notebooks/01_explore_connectivity.ipynb) to inspect graphs and
-[notebook 2](notebooks/02_hgcn_link_prediction.ipynb) to run the experiment.
+[notebook 2](notebooks/02_hgcn_link_prediction.ipynb) to run the baseline, and
+[notebook 3](notebooks/03_moca_classification.ipynb) for Aim 2.
 
 Edit [hgcn.yaml](hgcn.yaml) before running. Defaults: alpha and theta, five folds,
 seed 0, two intrinsic dimensions. Checkpoints are selected on validation; test
@@ -33,7 +55,11 @@ pairs are scored after every configured checkpoint has been selected.
 
 ```text
 hgcn.py             Training and evaluation runner
-hgcn.yaml           HGCN experiment settings
+hgcn.yaml           HGCN baseline settings
+augmentation.py     Controlled MCI augmentation runner
+augmentation.yaml   Fixed comparison settings
+aim2.py             Full-graph features and MoCA classification
+aim2.yaml           Aim 2 source encoders, models, and permutation budget
 notebooks/          Graph exploration and experiment notebooks
 results/            Saved runs, checkpoints, scores, plots (ignored)
 fhnn_vci_public/    Local upstream model code (ignored)

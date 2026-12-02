@@ -177,10 +177,11 @@ def check(cfg, common):
         print(f"{band}: {len(graphs)} graphs / {len(spl)} subjects; shared pairs, folds and gradients checked", flush=True)
 
 
-def train_fold(cfg, common, graphs, man, spl, band, fold, seed, out):
+def train_fold(cfg, common, graphs, man, spl, band, fold, seed, out, fold_assignment=None):
+    """Train one fold; an explicit assignment supports controlled cohort ablations."""
     initialize(cfg, seed)
     t = cfg["training"]
-    fg = shared.fold_graphs(man, spl, fold)
+    fg = fold_assignment if fold_assignment is not None else shared.fold_graphs(man, spl, fold)
     train_g, val_g = [graphs[i] for i in fg.train], [graphs[i] for i in fg.val]
     model = HGCNModel(cfg, common["data"]["n_rois"])
     n_params = sum(p.numel() for p in model.parameters() if p.requires_grad)
