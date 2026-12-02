@@ -188,6 +188,11 @@ In 12 of the 20 clipped runs the best validation epoch is within the first five 
 
 Run from the repository root with the project environment (`euclidean_gcn/requirements.txt`; Python 3.10, PyTorch 2.5.1 CPU). All runs are CPU, deterministic for a given seed, and resumable.
 
+**Prerequisite.** The data are not in the repository. Put the MEG `.mat` files and the clinical spreadsheet in `data/` (git-ignored), then build the shared inputs with the hyperbolic arm's
+scripts: `VCI_FHNN/scripts/step0_build_dataset.py` (once with its default band, alpha, and once with `--band Theta`) and `VCI_FHNN/scripts/make_labels.py`. They write the graphs, folds and labels to
+`VCI_FHNN/data/interim/` and `VCI_FHNN/data/labels/` (also git-ignored). These scripts and the hyperbolic arm's configuration (`VCI_FHNN/config/study_config.yaml`) are used unchanged,
+so the Euclidean scripts depend on them.
+
 | Step | Command |
 |---|---|
 | Check the setup | `scripts/phase1_smoke.py`, `scripts/test_equivalence.py`, `scripts/test_integrity.py` |
