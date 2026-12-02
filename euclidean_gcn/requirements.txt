@@ -1,0 +1,17 @@
+# Environment for the Euclidean GCN arm. Versions match the FHNN environment (VCI_FHNN/environment.yml)
+# so results are comparable. Python 3.10.
+#
+#   uv venv euclidean_gcn/.venv --python 3.10
+#   uv pip install --python euclidean_gcn/.venv/Scripts/python.exe -r euclidean_gcn/requirements.txt
+numpy==1.26.4
+scipy==1.10.1
+pandas==2.3.0
+scikit-learn==1.7.0
+matplotlib==3.10.3
+networkx==3.4.2
+statsmodels
+pyyaml
+tqdm
+joblib
+torch==2.5.1
+geoopt==0.5.0

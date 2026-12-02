@@ -1,0 +1,91 @@
+{
+  "band": "alpha",
+  "hidden": 128,
+  "seed": 1,
+  "n_subjects": 71,
+  "n_regions": 90,
+  "edges_per_graph": [
+    200
+  ],
+  "folds": [
+    {
+      "fold": 1,
+      "encoder_status": "ok",
+      "n_test_subjects": 13,
+      "n_in_encoder_train": 51,
+      "n_in_encoder_val": 7,
+      "radius_mean": 2.5578792095184326,
+      "radius_sd_over_regions": 1.3740092515945435,
+      "radius_min": 0.38032540678977966,
+      "radius_max": 7.108606815338135,
+      "coord_abs_max": 5.34038782119751,
+      "D_median": 45.488197326660156,
+      "D_min_offdiag": 15.262306213378906,
+      "D_max": 85.58747863769531
+    },
+    {
+      "fold": 2,
+      "encoder_status": "ok",
+      "n_test_subjects": 14,
+      "n_in_encoder_train": 51,
+      "n_in_encoder_val": 6,
+      "radius_mean": 2.646479845046997,
+      "radius_sd_over_regions": 1.4655905961990356,
+      "radius_min": 0.4439930319786072,
+      "radius_max": 8.108231544494629,
+      "coord_abs_max": 6.331521987915039,
+      "D_median": 47.50129318237305,
+      "D_min_offdiag": 18.495893478393555,
+      "D_max": 82.594482421875
+    },
+    {
+      "fold": 3,
+      "encoder_status": "ok",
+      "n_test_subjects": 15,
+      "n_in_encoder_train": 51,
+      "n_in_encoder_val": 5,
+      "radius_mean": 2.646451473236084,
+      "radius_sd_over_regions": 1.4874999523162842,
+      "radius_min": 0.4005596339702606,
+      "radius_max": 7.981279373168945,
+      "coord_abs_max": 5.614939212799072,
+      "D_median": 46.50825881958008,
+      "D_min_offdiag": 15.385676383972168,
+      "D_max": 84.05381774902344
+    },
+    {
+      "fold": 4,
+      "encoder_status": "ok",
+      "n_test_subjects": 15,
+      "n_in_encoder_train": 52,
+      "n_in_encoder_val": 4,
+      "radius_mean": 2.4912452697753906,
+      "radius_sd_over_regions": 1.2767056226730347,
+      "radius_min": 0.3169954717159271,
+      "radius_max": 6.735978603363037,
+      "coord_abs_max": 4.896636962890625,
+      "D_median": 43.17155456542969,
+      "D_min_offdiag": 16.532262802124023,
+      "D_max": 75.32635498046875
+    },
+    {
+      "fold": 5,
+      "encoder_status": "ok",
+      "n_test_subjects": 14,
+      "n_in_encoder_train": 52,
+      "n_in_encoder_val": 5,
+      "radius_mean": 2.6877057552337646,
+      "radius_sd_over_regions": 1.5534369945526123,
+      "radius_min": 0.3464396893978119,
+      "radius_max": 8.652005195617676,
+      "coord_abs_max": 6.14689302444458,
+      "D_median": 46.712093353271484,
+      "D_min_offdiag": 16.224323272705078,
+      "D_max": 88.00923156738281
+    }
+  ],
+  "radius_profile_corr_between_encoders": {
+    "min": 0.9606175724288943,
+    "mean": 0.9718018465055609
+  }
+}
