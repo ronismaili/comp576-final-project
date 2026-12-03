@@ -1,4 +1,4 @@
-"""Resolve approved script relocations while preserving historical source hashes."""
+"""Resolve approved path relocations while preserving historical source hashes."""
 from __future__ import annotations
 
 import hashlib
@@ -47,9 +47,12 @@ def recorded_path(name, expected):
         return candidate
     registry = _registry()
     entry = registry['entries'].get(str(name)) if registry else None
-    if entry is None or entry['old_sha256'] != expected:
-        raise ValueError(f'Recorded input or source is missing or changed: {name}')
-    return _verify_entry(entry)
+    if entry is not None and entry['old_sha256'] == expected:
+        return _verify_entry(entry)
+    for version in registry.get('history', []) if registry else []:
+        if version['old_path'] == str(name) and version['old_sha256'] == expected:
+            return _verify_entry(version)
+    raise ValueError(f'Recorded input or source is missing or changed: {name}')
 
 
 def provenance_paths():
@@ -65,13 +68,22 @@ def path_only_manifest_match(saved, current):
         return True
     if set(saved) != set(current) or 'source_sha256' not in saved:
         return False
-    if any(saved[key] != current[key] for key in saved if key != 'source_sha256'):
+    registry = _registry()
+    if registry is None:
+        return False
+    aliases = {entry['new_path']: old for old, entry in registry['entries'].items()}
+    def normalize(value):
+        if isinstance(value, str):
+            return aliases.get(value, value)
+        if isinstance(value, list):
+            return [normalize(item) for item in value]
+        if isinstance(value, dict):
+            return {key: normalize(item) for key, item in value.items()}
+        return value
+    if any(normalize(saved[key]) != normalize(current[key]) for key in saved if key != 'source_sha256'):
         return False
     # Manifests created after the relocation retain the normal exact source check.
     if HELPER in saved['source_sha256'] or REGISTRY in saved['source_sha256']:
-        return False
-    registry = _registry()
-    if registry is None:
         return False
     by_new = {entry['new_path']: (old, entry) for old, entry in registry['entries'].items()}
     by_archive = {entry['archive_path']: (old, entry) for old, entry in registry['entries'].items()}

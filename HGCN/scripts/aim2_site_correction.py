@@ -28,7 +28,7 @@ import aim2_experiments as base
 import aim2_followup as follow
 
 ROOT, HERE = base.ROOT, base.HERE
-DEFAULT_CONFIG = HERE / 'aim2_site_correction.yaml'
+DEFAULT_CONFIG = HERE / 'config/aim2_site_correction.yaml'
 
 
 def config(path):

@@ -54,13 +54,25 @@ class RelocationChecks(unittest.TestCase):
 
     def test_legacy_manifest_accepts_only_paths_not_settings(self):
         data=sha(self.root/'data.bin')
-        old=dict(settings={'lr':.05},source_sha256={self.old:self.entry['old_sha256'],'data.bin':data})
-        current=dict(settings={'lr':.05},source_sha256={self.new:self.entry['new_sha256'],
+        old=dict(settings={'lr':.05,'base_config':self.old},source_sha256={self.old:self.entry['old_sha256'],'data.bin':data})
+        current=dict(settings={'lr':.05,'base_config':self.new},source_sha256={self.new:self.entry['new_sha256'],
             self.archive:self.entry['old_sha256'],'data.bin':data,
             _paths.HELPER:sha(self.root/_paths.HELPER),_paths.REGISTRY:sha(self.root/_paths.REGISTRY)})
         self.assertTrue(_paths.path_only_manifest_match(old,current))
-        current['settings']={'lr':.1}
+        current['settings']={'lr':.1,'base_config':self.new}
         self.assertFalse(_paths.path_only_manifest_match(old,current))
+
+    def test_intermediate_source_version_remains_verifiable(self):
+        middle=self.root/'HGCN/results/source_archives/intermediate/example.py'
+        middle.parent.mkdir(parents=True,exist_ok=True)
+        middle.write_bytes(b'intermediate path edit')
+        registry_path=self.root/_paths.REGISTRY
+        registry=json.loads(registry_path.read_text())
+        registry['history']=[dict(old_path=self.new,new_path=self.new,
+            old_sha256=sha(middle),new_sha256=self.entry['new_sha256'],
+            archive_path=str(middle.relative_to(self.root)))]
+        registry_path.write_text(json.dumps(registry))
+        self.assertEqual(_paths.recorded_path(self.new,sha(middle)),middle)
 
     def test_unregistered_source_change_is_rejected(self):
         old=dict(source_sha256={'other.py':'original'})

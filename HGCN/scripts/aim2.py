@@ -31,7 +31,7 @@ def digest(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
-def read_config(path=ARM / "aim2.yaml"):
+def read_config(path=ARM / "config/aim2.yaml"):
     cfg = yaml.safe_load(Path(path).read_text())
     if not cfg["bands"] or len(set(cfg["bands"])) != len(cfg["bands"]) or not set(cfg["bands"]) <= {"Alpha", "Theta"}:
         raise ValueError("Choose distinct Alpha/Theta bands from the saved encoder run")
@@ -154,7 +154,7 @@ def extract_features(cfg, enc, common, band):
     return people, feats, np.stack(embeddings), np.array(in_train), np.array(in_val), reports
 
 
-def run_experiment(config_path=ARM / "aim2.yaml", permutations=None, check_only=False):
+def run_experiment(config_path=ARM / "config/aim2.yaml", permutations=None, check_only=False):
     cfg, enc, common = read_config(config_path)
     if permutations is not None:
         if permutations < 0:
@@ -258,7 +258,7 @@ def run_experiment(config_path=ARM / "aim2.yaml", permutations=None, check_only=
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--config", type=Path, default=ARM / "aim2.yaml")
+    p.add_argument("--config", type=Path, default=ARM / "config/aim2.yaml")
     p.add_argument("--permutations", type=int)
     p.add_argument("--check", action="store_true")
     args = p.parse_args()

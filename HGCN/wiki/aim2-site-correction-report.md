@@ -117,4 +117,4 @@ The full E6 runner took about 5.1 minutes on this machine, using one CPU thread 
 Patient-level features, predictions, labels, and models remain under ignored `HGCN/results/aim2_site_correction/alpha_radii/`.
 [Observed scores](../results/aim2_site_correction/alpha_radii/observed_summary.csv), [paired differences](../results/aim2_site_correction/alpha_radii/paired_differences.csv), and [permutation results](../results/aim2_site_correction/alpha_radii/permutation_summary.csv) support this report.
 
-Settings are in [aim2_site_correction.yaml](../aim2_site_correction.yaml). Run `uv run python HGCN/scripts/aim2_site_correction.py status` for status.
+Settings are in [aim2_site_correction.yaml](../config/aim2_site_correction.yaml). Run `uv run python HGCN/scripts/aim2_site_correction.py status` for status.

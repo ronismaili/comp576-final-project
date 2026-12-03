@@ -100,6 +100,6 @@ The sweep selects settings jointly across outer folds. Reusing its winners in Ai
 
 - [Project description](../../docs/project_description.md)
 - [Shared data and split helpers](../../VCI_FHNN/src/fhnn_data.py)
-- [HGCN training](../scripts/hgcn.py) and [configuration](../hgcn.yaml)
-- [Controlled augmentation](../scripts/augmentation.py) and [configuration](../augmentation.yaml)
+- [HGCN training](../scripts/hgcn.py) and [configuration](../config/hgcn.yaml)
+- [Controlled augmentation](../scripts/augmentation.py) and [configuration](../config/augmentation.yaml)
 - [Aim 2 extraction and checks](../scripts/aim2.py)

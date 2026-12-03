@@ -34,7 +34,7 @@ from _paths import recorded_path, provenance_paths, path_only_manifest_match
 
 HERE = Path(__file__).resolve().parent.parent
 ROOT = HERE.parent
-DEFAULT = HERE / "sweep.yaml"
+DEFAULT = HERE / "config/sweep.yaml"
 SCRIPT = Path(__file__).resolve()
 ALLOWED = {
     "model.hidden_dim", "model.activation", "training.learning_rate",

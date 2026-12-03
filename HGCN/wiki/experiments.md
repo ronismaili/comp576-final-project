@@ -69,7 +69,7 @@ It includes the baseline and 149 random configurations per band.
 The maximum planned total is 390 model fits across two bands.
 The search changes learning rate, hidden width, activation, dropout, weight decay, loss, margin, decoder settings, clipping, scheduling, and training-negative count.
 It keeps intrinsic dimensions, curvature, data preparation, patient folds, and evaluation pairs fixed.
-See [the full search space](../sweep.yaml).
+See [the full search space](../config/sweep.yaml).
 
 Checkpoint selection uses the mean of validation ROC-AUC and AP.
 Candidate ranking uses fixed ROC-AUC bins of width 0.002.

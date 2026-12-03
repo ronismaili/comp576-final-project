@@ -1,6 +1,6 @@
 """Run the HGCN arm with FHNN's shared data, patient folds, edge pairs and metrics.
 
-Usage (repository root): uv run python HGCN/scripts/hgcn.py [--config HGCN/hgcn.yaml] [--check]
+Usage (repository root): uv run python HGCN/scripts/hgcn.py [--config HGCN/config/hgcn.yaml] [--check]
 All patient-level outputs are written beneath ignored HGCN/results/. No clinical labels
 are encoder inputs. Settings are frozen before training; test scores are computed
 only after every configured checkpoint has been selected on validation data.
@@ -51,7 +51,7 @@ def sha256(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
-def read_config(path=HGCN_ROOT / "hgcn.yaml"):
+def read_config(path=HGCN_ROOT / "config/hgcn.yaml"):
     path = Path(path).resolve()
     cfg = yaml.safe_load(path.read_text())
     study, model, train, ev, runtime = (cfg[k] for k in ("study", "model", "training", "evaluation", "runtime"))
@@ -305,7 +305,7 @@ def summarize(per_graph, man, cfg, n_params):
     return pd.DataFrame(summaries), pd.DataFrame(differences)
 
 
-def run_experiment(config_path=HGCN_ROOT / "hgcn.yaml"):
+def run_experiment(config_path=HGCN_ROOT / "config/hgcn.yaml"):
     cfg, common = read_config(config_path)
     check(cfg, common)
     output = ROOT / cfg["runtime"]["output_root"] / f"run_{uuid4().hex[:10]}"
@@ -405,7 +405,7 @@ def run_experiment(config_path=HGCN_ROOT / "hgcn.yaml"):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--config", type=Path, default=HGCN_ROOT / "hgcn.yaml")
+    parser.add_argument("--config", type=Path, default=HGCN_ROOT / "config/hgcn.yaml")
     parser.add_argument("--check", action="store_true", help="Check inputs and a gradient step without training or test scoring")
     args = parser.parse_args()
     if args.check:

@@ -25,7 +25,7 @@ import yaml
 import aim2_experiments as base
 
 HERE, ROOT = base.HERE, base.ROOT
-DEFAULT_CONFIG = HERE / 'aim2_followup.yaml'
+DEFAULT_CONFIG = HERE / 'config/aim2_followup.yaml'
 
 
 def config(path):

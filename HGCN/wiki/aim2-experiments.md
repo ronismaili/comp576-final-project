@@ -239,7 +239,7 @@ If these comparisons remain near chance, prioritize E7 and E9 over an unrestrict
 
 ## Local sources
 
-- [Current Aim 2 implementation](../scripts/aim2.py) and [configuration](../aim2.yaml).
+- [Current Aim 2 implementation](../scripts/aim2.py) and [configuration](../config/aim2.yaml).
 - [Saved HGCN pilot summary](../results/aim2/run_c8f0742f0d/summary.csv).
 - [Shared study design](../../VCI_FHNN/deep_learning_wiki/wiki/final-project/final-project-study-design.md).
 - [Shared experiment plan](../../VCI_FHNN/deep_learning_wiki/wiki/final-project/final-project-implementation-plan.md).

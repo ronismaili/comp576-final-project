@@ -28,7 +28,7 @@ import hgcn
 ARMS = ("vci_only", "vci_plus_mci")
 
 
-def read_config(path=hgcn.HGCN_ROOT / "augmentation.yaml"):
+def read_config(path=hgcn.HGCN_ROOT / "config/augmentation.yaml"):
     path = Path(path).resolve()
     spec = yaml.safe_load(path.read_text())
     cfg, common = hgcn.read_config(hgcn.ROOT / spec["base_config"])
@@ -153,7 +153,7 @@ def summarize(records, spec):
     return pd.DataFrame(summaries), pd.DataFrame(differences)
 
 
-def run_experiment(config_path=hgcn.HGCN_ROOT / "augmentation.yaml"):
+def run_experiment(config_path=hgcn.HGCN_ROOT / "config/augmentation.yaml"):
     spec, cfg, common = read_config(config_path)
     prepared, roles, pairs = prepare(spec, cfg, common)
     output = hgcn.ROOT / spec["output_root"] / f"run_{uuid4().hex[:10]}"
@@ -234,7 +234,7 @@ def run_experiment(config_path=hgcn.HGCN_ROOT / "augmentation.yaml"):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--config", type=Path, default=hgcn.HGCN_ROOT / "augmentation.yaml")
+    parser.add_argument("--config", type=Path, default=hgcn.HGCN_ROOT / "config/augmentation.yaml")
     parser.add_argument("--check", action="store_true")
     args = parser.parse_args()
     if args.check:
