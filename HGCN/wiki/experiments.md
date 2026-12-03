@@ -1,0 +1,132 @@
+# Experiment record
+
+[Wiki home](index.md) | [Progress report](progress-report.md)
+
+Snapshot: **2026-12-02 20:05 CST**.
+
+## Development sequence
+
+| Step | What we did | Status |
+|---|---|---|
+| Graph exploration | Loaded PLV matrices, checked region order, cleared the diagonal, and inspected thresholded graphs | Implemented in notebook 1 |
+| Initial HGCN prototype | Established a working link-prediction path during early Theta exploration | Development milestone, not a final test comparison |
+| Shared-pipeline alignment | Reused prepared graphs, patient folds, edge pairs, loss, normalization, and metrics | Complete for the reported baseline |
+| Aim 1 baseline | Trained five encoders per band with fixed settings | Complete |
+| MCI augmentation | Compared VCI-only training with VCI plus MCI training | Complete |
+| Aim 2 classification | Tried M3, M1, M4, and M2 on frozen baseline embeddings | Observed results complete, inference remains a pilot |
+| Meeting visuals | Exported 12 charts, a PDF, and aggregate tables | Complete for the pre-sweep snapshot |
+| Sweep and reporting | Added independent training, recovery of completed jobs, status, and report exports | Training running |
+
+Earlier discussion used eight-dimensional embeddings as examples.
+Those examples are not evidence of a completed dimension comparison.
+The recorded aligned baseline and current sweep use two intrinsic dimensions.
+
+## Baseline settings
+
+| Setting | Value |
+|---|---|
+| Geometry | Hyperboloid, curvature -1 |
+| Intrinsic dimensions | 2 |
+| Hidden width and layers | 24, 2 layers |
+| Learning rate | 0.05 |
+| Dropout | 0.25 |
+| Weight decay | 0.001 |
+| Loss and margin | Margin loss, 0.5 |
+| Decoder | Fixed Fermi-Dirac, r=2, t=1 |
+| Training negatives | One per positive |
+| Budget | Up to 500 epochs, minimum 100, patience 50 |
+| Training seed | 0 |
+| Numeric precision | float64 |
+
+These settings follow Yash's cfg00-style baseline. They are not his tuned FHNN winners.
+Saved baseline training time totals about 9.4 minutes across ten models.
+The augmentation comparison totals about 14.8 minutes across twenty models.
+These measurements do not predict the runtime of larger sweep candidates.
+
+## What alignment means
+
+We share graph preparation, region order, patient partitions, visible-edge construction, held-out evaluation pairs, normalization, and metric helpers.
+Every method should score the same positive and negative pairs for a given comparison.
+Architecture-specific parameters can differ. Their search budgets and parameter counts must remain visible.
+
+The initial learning path emphasized Theta.
+Alignment adopted Alpha as the primary band while keeping Theta as a separate experiment.
+The original description and current shared configuration therefore describe different stages of the project.
+
+The baseline reports all, VCI, MCI, and cohort/site subsets.
+A subset row is a breakdown of the same predictions. It does not imply a separate training run for that site or cohort.
+
+## Current sweep
+
+The search uses the fixed list in the sweep manifest.
+It includes the baseline and 149 random configurations per band.
+
+| Stage | Work per band | Budget |
+|---|---|---|
+| Screening | 150 configurations on fold 1 | Up to 200 epochs, minimum 50, patience 30 |
+| Full training | Best eight random candidates plus baseline across five folds | Up to 500 epochs, minimum 100, patience 50 |
+
+The maximum planned total is 390 model fits across two bands.
+The search changes learning rate, hidden width, activation, dropout, weight decay, loss, margin, decoder settings, clipping, scheduling, and training-negative count.
+It keeps intrinsic dimensions, curvature, data preparation, patient folds, and evaluation pairs fixed.
+See [the full search space](../sweep.yaml).
+
+Checkpoint selection uses the mean of validation ROC-AUC and AP.
+Candidate ranking uses fixed ROC-AUC bins of width 0.002.
+Inside a bin, higher AP wins, followed by smaller hidden width and lower learning rate.
+This matches Yash's actual ranking rule. A leader can therefore change to a candidate with slightly lower ROC-AUC and higher AP.
+
+A full-stage candidate needs every configured fold to finish successfully before ranking.
+Failed candidates appear in the logs. Three consecutive failed jobs stop the runner.
+The search does not score test pairs.
+
+This is an exploratory follow-up on previously viewed partitions, not a newly untouched final test.
+Joint selection across outer folds is not nested cross-validation.
+The fixed-baseline Aim 2 encoders remain separate from sweep-selected encoders.
+
+## Saved evidence
+
+All paths below are relative to `HGCN/`. Result folders remain ignored by Git.
+
+| Experiment | Evidence |
+|---|---|
+| Aim 1 baseline | `results/run_2c0ecef539/` |
+| Controlled augmentation | `results/augmentation/run_d05c378bdb/` |
+| Aim 2 pilot | `results/aim2/run_c8f0742f0d/` |
+| Full sweep | `results/sweep/main/` |
+| Separate sweep integration test | `results/sweep/main_smoke/` |
+| Meeting figures and PDF | `results/meeting_visuals_2026-12-01/` |
+
+Baseline evidence includes metrics, checkpoints, per-pair predictions, cohort/site summaries, and source fingerprints.
+Augmentation evidence also includes patient-role assignments and evaluation-pair fingerprints.
+Aim 2 evidence includes encoder hashes, geometric features, fold predictions, confusion matrices, and permutation results.
+These detailed files stay local because they can contain patient-level information.
+
+## Checks completed
+
+The earlier reviews replayed saved scores and checked graph masks, patient separation, encoder geometry, and source fingerprints.
+The baseline's regenerated reference scores match Yash's archived results for Alpha and Theta.
+The controlled comparison checks identical VCI assignments and evaluation pairs across its arms.
+
+The standalone sweep passed 12 short integration jobs across both bands.
+The checks covered reuse of completed files, restart of an unfinished fold, duplicate-launch prevention, and source/configuration mismatch rejection.
+The report observer reproduced saved metrics and official selections on that test run.
+It also excluded incomplete full-stage candidates and avoided duplicate completion events.
+Integration-test scores are not research results.
+
+## What we discussed but did not complete
+
+- GCN and GraphSAGE as Euclidean learning references or model candidates.
+- An embedding-size comparison using 2, 4, 8, and 16 intrinsic dimensions.
+- Additional training seeds and alternative patient summaries.
+- Colab migration and GPU support.
+- Final Aim 2 inference with 1,000 permutations.
+- Raw-connectivity and node-degree classifier comparisons for the HGCN result set.
+
+The [progress report](progress-report.md) contains the current aggregate tables.
+The [running guide](operations.md) gives commands and live status.
+
+## Proposed Aim 2 improvements
+
+The [Aim 2 proposal](aim2-experiments.md) ranks ten experiments using our baseline, Yash's exploratory results, and research papers.
+It starts with saved features and compact classifier comparisons. These experiments have not run.

@@ -1,0 +1,28 @@
+# Aim 1 validation-only search. Baseline settings and shared inputs stay unchanged.
+# 150 screening candidates per band; top 8 plus baseline on all five folds.
+base_config: HGCN/hgcn.yaml
+output_root: HGCN/results/sweep/main
+bands: [Alpha, Theta]
+folds: [1, 2, 3, 4, 5]
+training_seed: 0
+random_seed: 0
+n_random: 149
+keep_top: 8
+# Match Yash's actual fixed-bin ranking, then AP, smaller width, lower LR.
+auc_bin_width: 0.002
+screen: {fold: 1, epochs: 200, min_epochs: 50, patience: 30}
+full: {epochs: 500, min_epochs: 100, patience: 50}
+space:
+  training.learning_rate: [0.005, 0.01, 0.025, 0.05]
+  model.hidden_dim: [24, 64, 128]
+  model.activation: [null, relu]
+  training.dropout: [0.0, 0.1, 0.25, 0.5]
+  training.weight_decay: [0.0, 0.0001, 0.001, 0.01]
+  training.margin: [0.1, 0.25, 0.5, 0.9]
+  training.decoder_r: [1.0, 2.0, 3.0]
+  training.decoder_t: [0.5, 1.0, 2.0]
+  training.grad_clip: [0.1, 1.0]
+  training.lr_reduce_freq: [null, 50, 100]
+  training.loss: [margin, bce]
+  training.negative_ratio: [1, 5]
+  training.learn_decoder: [false, true]

@@ -16,7 +16,8 @@ uv run jupyter lab
 ```
 
 For HGCN setup, notebooks, configuration, and run commands, see
-[HGCN/README.md](HGCN/README.md).
+[HGCN/README.md](HGCN/README.md). For results and explanations, read the
+[HGCN progress report](HGCN/wiki/progress-report.md) or [wiki](HGCN/wiki/index.md).
 
 ## Layout
 
