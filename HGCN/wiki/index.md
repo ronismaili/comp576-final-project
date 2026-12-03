@@ -1,6 +1,6 @@
 # HGCN project wiki
 
-[Wiki home](index.md) | [Progress report](progress-report.md)
+[Wiki home](index.md) | [Progress report](00_progress_report.md)
 
 HGCN learns representations of MEG brain graphs. We test hidden-edge prediction, then use the representations to classify one-month MoCA categories.
 
@@ -8,24 +8,26 @@ The baseline and MCI comparison are complete. Cognitive classification remains a
 
 Snapshot: **2026-12-02 20:05 CST**. The static pages describe this snapshot, not live training progress.
 
+Use the [experiment-order table](../README.md#experiment-order) to match each stage with its script, config, and report.
+
 ## Start here
 
 | Page | Purpose |
 |---|---|
-| [Progress report](progress-report.md) | Work completed, results, limits, and next steps |
-| [Data and evaluation](pipeline.md) | Shared preprocessing, patient folds, edge splits, and Aim 2 inputs |
-| [Graph ML concepts](concepts.md) | Plain explanations of the terms we discussed |
-| [Experiment record](experiments.md) | Which experiments ran, their evidence, and the sweep design |
-| [Aim 2 experiment proposal](aim2-experiments.md) | Ten ranked experiments, research sources, and validation rules |
-| [Aim 2 experiments 1-4](aim2-experiments-1-4.md) | Completed classifier, threshold, band-fusion, and connectivity comparisons |
-| [Aim 2 follow-up report](aim2-followup-report.md) | Permutation validation, pairwise geometry, site diagnostics, and interpretation |
-| [E6 site-correction report](aim2-site-correction-report.md) | Fixed before/after comparison, paired intervals, and permutation validation |
-| [Running and monitoring](operations.md) | Setup, notebooks, background jobs, reports, and Colab considerations |
+| [Progress report](00_progress_report.md) | Work completed, results, limits, and next steps |
+| [Data and evaluation](00_data_evaluation_pipeline.md) | Shared preprocessing, patient folds, edge splits, and Aim 2 inputs |
+| [Graph ML concepts](00_graph_ml_concepts.md) | Plain explanations of the terms we discussed |
+| [Experiment record](00_experiment_log.md) | Which experiments ran, their evidence, and the sweep design |
+| [Aim 2 experiment proposal](A2_E1_10_experiment_plan.md) | Ten ranked experiments, research sources, and validation rules |
+| [Aim 2 experiments 1-4](A2_E1_4_classifier_comparison_results.md) | Completed classifier, threshold, band-fusion, and connectivity comparisons |
+| [Aim 2 follow-up report](A2_E5_6_validation_results.md) | Permutation validation, pairwise geometry, site diagnostics, and interpretation |
+| [E6 site-correction report](A2_E6_site_correction_results.md) | Fixed before/after comparison, paired intervals, and permutation validation |
+| [Running and monitoring](00_running_experiments.md) | Setup, notebooks, background jobs, reports, and Colab considerations |
 
 For live progress, run this command from the repository root:
 
 ```bash
-uv run python HGCN/scripts/sweep_report.py status
+uv run python HGCN/scripts/A1_03_sweep_report.py status
 ```
 
 ## Scope and sources

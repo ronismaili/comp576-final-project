@@ -1,6 +1,6 @@
 # Aim 2 experiments 1-4: results
 
-[Wiki home](index.md) | [Experiment proposal](aim2-experiments.md) | [Progress report](progress-report.md)
+[Wiki home](index.md) | [Experiment proposal](A2_E1_10_experiment_plan.md) | [Progress report](00_progress_report.md)
 
 Date: 2026-12-02. Status: completed exploratory comparisons, without permutation inference.
 
@@ -85,8 +85,8 @@ These small site subsets do not establish a significant site difference. Mixed-s
 Local results remain under `HGCN/results/aim2_experiments/exp1_4/`.
 [The aggregate report](../results/aim2_experiments/exp1_4/report.md) and [summary table](../results/aim2_experiments/exp1_4/summary.csv) give the complete output.
 Patient-level features, predictions, labels, and fitted models remain ignored by Git.
-See [the running guide](operations.md#aim-2-experiments-1-4) for commands and recovery.
-See [the proposal](aim2-experiments.md) for research sources and remaining experiments.
+See [the running guide](00_running_experiments.md#aim-2-experiments-1-4) for commands and recovery.
+See [the proposal](A2_E1_10_experiment_plan.md) for research sources and remaining experiments.
 
 ## Interpretation for the team
 

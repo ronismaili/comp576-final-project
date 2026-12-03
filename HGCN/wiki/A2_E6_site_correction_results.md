@@ -1,6 +1,6 @@
 # E6 report: training-only site correction
 
-[Wiki home](index.md) | [Earlier follow-up](aim2-followup-report.md) | [Experiment proposal](aim2-experiments.md)
+[Wiki home](index.md) | [Earlier follow-up](A2_E5_6_validation_results.md) | [Experiment proposal](A2_E1_10_experiment_plan.md)
 
 Date: 2026-12-02. Status: completed fixed comparison, with exploratory limits.
 
@@ -12,7 +12,7 @@ The observed difference was -9.2 percentage points. Its paired 95% interval was 
 The interval includes zero. This comparison does not establish a reliable improvement or a reliable decrease.
 We should retain the uncorrected baseline. This experiment gives no reason to adopt this correction in the shared pipeline.
 
-![Cognitive prediction and residual site separation before and after site scaling](aim2-site-correction-results.png)
+![Cognitive prediction and residual site separation before and after site scaling](A2_E6_site_correction_results.png)
 
 ## What changed
 
@@ -117,4 +117,4 @@ The full E6 runner took about 5.1 minutes on this machine, using one CPU thread 
 Patient-level features, predictions, labels, and models remain under ignored `HGCN/results/aim2_site_correction/alpha_radii/`.
 [Observed scores](../results/aim2_site_correction/alpha_radii/observed_summary.csv), [paired differences](../results/aim2_site_correction/alpha_radii/paired_differences.csv), and [permutation results](../results/aim2_site_correction/alpha_radii/permutation_summary.csv) support this report.
 
-Settings are in [aim2_site_correction.yaml](../config/aim2_site_correction.yaml). Run `uv run python HGCN/scripts/aim2_site_correction.py status` for status.
+Settings are in [A2_E6_site_correction.yaml](../config/A2_E6_site_correction.yaml). Run `uv run python HGCN/scripts/A2_E6_site_correction.py status` for status.

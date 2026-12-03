@@ -1,8 +1,8 @@
 """Controlled VCI-only versus VCI+MCI training, with identical VCI evaluation.
 
 Usage from the repository root:
-    uv run python HGCN/scripts/augmentation.py --check
-    uv run python HGCN/scripts/augmentation.py
+    uv run python HGCN/scripts/A1_02_mci_augmentation.py --check
+    uv run python HGCN/scripts/A1_02_mci_augmentation.py
 
 Both arms are trained fresh with the unchanged HGCN baseline settings. VCI-only
 validation selects checkpoints; every configured checkpoint is selected before
@@ -23,12 +23,11 @@ import pandas as pd
 import torch
 import yaml
 
-import hgcn
-
+import A1_01_link_prediction as hgcn
 ARMS = ("vci_only", "vci_plus_mci")
 
 
-def read_config(path=hgcn.HGCN_ROOT / "config/augmentation.yaml"):
+def read_config(path=hgcn.HGCN_ROOT / "config/A1_02_mci_augmentation.yaml"):
     path = Path(path).resolve()
     spec = yaml.safe_load(path.read_text())
     cfg, common = hgcn.read_config(hgcn.ROOT / spec["base_config"])
@@ -153,7 +152,7 @@ def summarize(records, spec):
     return pd.DataFrame(summaries), pd.DataFrame(differences)
 
 
-def run_experiment(config_path=hgcn.HGCN_ROOT / "config/augmentation.yaml"):
+def run_experiment(config_path=hgcn.HGCN_ROOT / "config/A1_02_mci_augmentation.yaml"):
     spec, cfg, common = read_config(config_path)
     prepared, roles, pairs = prepare(spec, cfg, common)
     output = hgcn.ROOT / spec["output_root"] / f"run_{uuid4().hex[:10]}"
@@ -162,7 +161,7 @@ def run_experiment(config_path=hgcn.HGCN_ROOT / "config/augmentation.yaml"):
         (output / name).write_text(yaml.safe_dump(value, sort_keys=False))
     roles.to_csv(output / "recording_assignments.csv", index=False)
     pairs.to_csv(output / "evaluation_pair_fingerprints.csv", index=False)
-    paths = [Path(__file__).resolve(), Path(config_path).resolve(), hgcn.HGCN_ROOT / "scripts/hgcn.py",
+    paths = [Path(__file__).resolve(), Path(config_path).resolve(), hgcn.HGCN_ROOT / "scripts/A1_01_link_prediction.py",
              hgcn.ROOT / spec["base_config"], hgcn.ROOT / cfg["study"]["shared_config"], hgcn.ROOT / "uv.lock"]
     paths += list(hgcn.UPSTREAM_ROOT.rglob("*.py"))
     paths += [hgcn.SHARED_ROOT / "src/fhnn_data.py", hgcn.SHARED_ROOT / "scripts/aim1_train_fold.py", hgcn.SHARED_ROOT / "scripts/aim1_eval.py"]
@@ -234,7 +233,7 @@ def run_experiment(config_path=hgcn.HGCN_ROOT / "config/augmentation.yaml"):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--config", type=Path, default=hgcn.HGCN_ROOT / "config/augmentation.yaml")
+    parser.add_argument("--config", type=Path, default=hgcn.HGCN_ROOT / "config/A1_02_mci_augmentation.yaml")
     parser.add_argument("--check", action="store_true")
     args = parser.parse_args()
     if args.check:

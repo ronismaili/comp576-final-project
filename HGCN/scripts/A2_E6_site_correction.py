@@ -24,11 +24,10 @@ from sklearn.metrics import balanced_accuracy_score, roc_auc_score
 from threadpoolctl import threadpool_limits
 import yaml
 
-import aim2_experiments as base
-import aim2_followup as follow
-
+import A2_E1_4_classifier_comparison as base
+import A2_E5_6_validation as follow
 ROOT, HERE = base.ROOT, base.HERE
-DEFAULT_CONFIG = HERE / 'config/aim2_site_correction.yaml'
+DEFAULT_CONFIG = HERE / 'config/A2_E6_site_correction.yaml'
 
 
 def config(path):

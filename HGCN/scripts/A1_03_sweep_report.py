@@ -1,9 +1,9 @@
 """Observe an existing HGCN sweep without changing its training code or outputs.
 
-uv run python HGCN/scripts/sweep_report.py status   # short, pasteable update
-uv run python HGCN/scripts/sweep_report.py watch    # live updates; Ctrl-C stops only monitoring
-uv run python HGCN/scripts/sweep_report.py report   # refresh Markdown + aggregate CSV exports
-uv run python HGCN/scripts/sweep_report.py start    # detached monitor; refresh exports every 30s
+uv run python HGCN/scripts/A1_03_sweep_report.py status   # short, pasteable update
+uv run python HGCN/scripts/A1_03_sweep_report.py watch    # live updates; Ctrl-C stops only monitoring
+uv run python HGCN/scripts/A1_03_sweep_report.py report   # refresh Markdown + aggregate CSV exports
+uv run python HGCN/scripts/A1_03_sweep_report.py start    # detached monitor; refresh exports every 30s
 """
 from __future__ import annotations
 
@@ -96,7 +96,7 @@ def collect(folder):
     active = locked(folder / "sweep.lock")
     phase = state["phase"]
     if phase == "running" and not active:
-        phase = "interrupted - restart with sweep.py start"
+        phase = "interrupted - restart with A1_03_hyperparameter_sweep.py start"
     candidates = {item["id"]: item["settings"] for item in manifest["candidates"]}
     jobs, histories = [], []
     for band in config["bands"]:

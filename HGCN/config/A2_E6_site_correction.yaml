@@ -1,5 +1,5 @@
 # E6: a fixed comparison. Preserve the earlier experiments and encoder checkpoints.
-base_config: HGCN/config/aim2_experiments.yaml
+base_config: HGCN/config/A2_E1_4_classifier_comparison.yaml
 previous_followup: HGCN/results/aim2_followup/validation_e5_site
 output_root: HGCN/results/aim2_site_correction/alpha_radii
 threads: 1

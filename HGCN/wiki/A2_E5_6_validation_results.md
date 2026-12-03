@@ -1,6 +1,6 @@
 # Aim 2 follow-up report
 
-[Wiki home](index.md) | [Experiments 1-4](aim2-experiments-1-4.md) | [Experiment proposal](aim2-experiments.md)
+[Wiki home](index.md) | [Experiments 1-4](A2_E1_4_classifier_comparison_results.md) | [Experiment proposal](A2_E1_10_experiment_plan.md)
 
 Date: 2026-12-02. Status: completed follow-up with exploratory limits.
 
@@ -10,7 +10,7 @@ Pairwise-distance features did not establish an improvement. The brain features 
 We completed permutation validation for both selected Alpha gradient-boosting procedures.
 The results below separate cognitive prediction, site prediction, and statistical evidence.
 
-![Cognitive scores, site scores, and site-controlled permutation distributions](aim2-followup-results.png)
+![Cognitive scores, site scores, and site-controlled permutation distributions](A2_E5_6_validation_results.png)
 
 ## What we ran
 
@@ -149,10 +149,10 @@ Keep independent replication as the stronger test of a selected cognitive classi
 Local evidence stays in `HGCN/results/aim2_followup/validation_e5_site/`.
 [Observed scores](../results/aim2_followup/validation_e5_site/observed_summary.csv), [permutation results](../results/aim2_followup/validation_e5_site/permutation_summary.csv), and the fixed manifest support this report.
 Patient-level features, labels, predictions, and fitted models remain ignored by Git.
-Use `uv run python HGCN/scripts/aim2_followup.py status` to inspect the run state.
+Use `uv run python HGCN/scripts/A2_E5_6_validation.py status` to inspect the run state.
 
 ## Method references
 
 [Scikit-learn](https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.permutation_test_score.html) describes grouped label permutations with model refitting.
 [NIST](https://www.itl.nist.gov/div898/handbook/prc/section4/prc473.htm) explains the Bonferroni inequality for a specified comparison family.
-The [experiment proposal](aim2-experiments.md) links the research behind the geometric features and site diagnostics.
+The [experiment proposal](A2_E1_10_experiment_plan.md) links the research behind the geometric features and site diagnostics.

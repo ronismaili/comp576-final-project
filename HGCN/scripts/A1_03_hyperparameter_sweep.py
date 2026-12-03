@@ -1,8 +1,8 @@
 """Standalone, resumable Aim 1 sweep. No test scoring is performed.
 
-uv run python HGCN/scripts/sweep.py start          # detach; prevent idle sleep on macOS
-uv run python HGCN/scripts/sweep.py status
-uv run python HGCN/scripts/sweep.py run            # foreground, same resumable sweep
+uv run python HGCN/scripts/A1_03_hyperparameter_sweep.py start          # detach; prevent idle sleep on macOS
+uv run python HGCN/scripts/A1_03_hyperparameter_sweep.py status
+uv run python HGCN/scripts/A1_03_hyperparameter_sweep.py run            # foreground, same resumable sweep
 Add --smoke for a separate two-epoch integration run. Completed folds are kept;
 an unfinished fold restarts from its beginning. One training process at a time.
 """
@@ -34,7 +34,7 @@ from _paths import recorded_path, provenance_paths, path_only_manifest_match
 
 HERE = Path(__file__).resolve().parent.parent
 ROOT = HERE.parent
-DEFAULT = HERE / "config/sweep.yaml"
+DEFAULT = HERE / "config/A1_03_hyperparameter_sweep.yaml"
 SCRIPT = Path(__file__).resolve()
 ALLOWED = {
     "model.hidden_dim", "model.activation", "training.learning_rate",
@@ -147,7 +147,7 @@ def make_manifest(config):
     common = json.loads(json.dumps(yaml.safe_load(common_path.read_text()), default=str))
     if not set(config["folds"]) <= set(range(1, common["splits"]["n_folds"] + 1)):
         raise ValueError("Fold not present in shared study")
-    paths = [SCRIPT, base_path, Path(__file__).resolve().parent / "hgcn.py", ROOT / "uv.lock", common_path,
+    paths = [SCRIPT, base_path, Path(__file__).resolve().parent / "A1_01_link_prediction.py", ROOT / "uv.lock", common_path,
              ROOT / "VCI_FHNN/src/fhnn_data.py", ROOT / "VCI_FHNN/scripts/aim1_train_fold.py",
              ROOT / "VCI_FHNN/scripts/aim1_eval.py"]
     paths += provenance_paths()
@@ -227,7 +227,7 @@ def job_config(manifest, candidate, band, stage, fold):
 
 def worker(args):
     """Only this subprocess imports/trains HGCN. It never calls run_experiment/test evaluation."""
-    import hgcn
+    import A1_01_link_prediction as hgcn
     folder = args.folder.resolve()
     manifest = read_json(folder / "manifest.json")
     verify_sources(manifest)

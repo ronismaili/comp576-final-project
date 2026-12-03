@@ -1,6 +1,6 @@
 # Running and monitoring
 
-[Wiki home](index.md) | [Progress report](progress-report.md)
+[Wiki home](index.md) | [Progress report](00_progress_report.md)
 
 ## Setup and notebooks
 
@@ -8,7 +8,7 @@ Run these commands from the repository root with Python 3.11 and uv:
 
 ```bash
 uv sync --locked
-uv run python HGCN/scripts/hgcn.py --check
+uv run python HGCN/scripts/A1_01_link_prediction.py --check
 ```
 
 The local upstream checkout belongs in `HGCN/fhnn_vci_public/`.
@@ -17,9 +17,9 @@ See [the HGCN README](../README.md) for prerequisites.
 
 | Notebook | Purpose |
 |---|---|
-| [01 Explore connectivity](../notebooks/01_explore_connectivity.ipynb) | Inspect preparation and graph checks |
-| [02 HGCN link prediction](../notebooks/02_hgcn_link_prediction.ipynb) | Run the configured Aim 1 baseline |
-| [03 MoCA classification](../notebooks/03_moca_classification.ipynb) | Run the Aim 2 pilot or configured permutation budget |
+| [01 Explore connectivity](../notebooks/00_data_exploration.ipynb) | Inspect preparation and graph checks |
+| [02 HGCN link prediction](../notebooks/A1_01_link_prediction.ipynb) | Run the configured Aim 1 baseline |
+| [03 MoCA classification](../notebooks/A2_00_moca_baseline.ipynb) | Run the Aim 2 pilot or configured permutation budget |
 
 Notebook 2 reads shared prepared inputs. It does not run notebook 1.
 Each notebook has a distinct role, so repeated exploration does not silently rebuild the training dataset.
@@ -27,8 +27,8 @@ Each notebook has a distinct role, so repeated exploration does not silently reb
 ## Background sweep
 
 ```bash
-uv run python HGCN/scripts/sweep.py start
-uv run python HGCN/scripts/sweep_report.py start
+uv run python HGCN/scripts/A1_03_hyperparameter_sweep.py start
+uv run python HGCN/scripts/A1_03_sweep_report.py start
 ```
 
 The first command starts or resumes training in a separate process.
@@ -48,7 +48,7 @@ Documentation edits do not change the frozen training code.
 ## A status message to paste into chat
 
 ```bash
-uv run python HGCN/scripts/sweep_report.py status
+uv run python HGCN/scripts/A1_03_sweep_report.py status
 ```
 
 The message shows saved jobs, failures, stage counts, current settings, and the last logged epoch.
@@ -58,7 +58,7 @@ Epoch messages occur at epoch 1 and every 25 epochs.
 For live terminal updates:
 
 ```bash
-uv run python HGCN/scripts/sweep_report.py watch
+uv run python HGCN/scripts/A1_03_sweep_report.py watch
 ```
 
 Ctrl-C stops this monitor, not the separate training process.
@@ -118,9 +118,9 @@ They do not include later sweep outcomes.
 The isolated runner reuses the original baseline features. It leaves the Aim 1 sweep unchanged.
 
 ```bash
-uv run python HGCN/scripts/aim2_experiments.py check
-uv run python HGCN/scripts/aim2_experiments.py start
-uv run python HGCN/scripts/aim2_experiments.py status
+uv run python HGCN/scripts/A2_E1_4_classifier_comparison.py check
+uv run python HGCN/scripts/A2_E1_4_classifier_comparison.py start
+uv run python HGCN/scripts/A2_E1_4_classifier_comparison.py status
 ```
 
 The fixed plan contains 24 procedures across five outer folds, giving 120 saved classifier fits.
@@ -141,15 +141,15 @@ Outputs stay in `HGCN/results/aim2_experiments/exp1_4/`:
 - `fits/`, `population.csv`, `prepared_features.npz`, and `predictions.csv` contain private derived data.
 
 The run includes the original forests as reproduction checks.
-It tests E1 through E4 from the [proposal](aim2-experiments.md).
+It tests E1 through E4 from the [proposal](A2_E1_10_experiment_plan.md).
 It does not run permutation inference. Do not treat an exploratory maximum as a validated improvement.
 
 ## Aim 2 validation and follow-up
 
 ```bash
-uv run python HGCN/scripts/aim2_followup.py check
-uv run python HGCN/scripts/aim2_followup.py start
-uv run python HGCN/scripts/aim2_followup.py status
+uv run python HGCN/scripts/A2_E5_6_validation.py check
+uv run python HGCN/scripts/A2_E5_6_validation.py start
+uv run python HGCN/scripts/A2_E5_6_validation.py status
 ```
 
 The fixed plan contains two pairwise-distance classifiers, four site-prediction classifiers, and one site-only cognitive classifier.
@@ -173,9 +173,9 @@ Private patient-level files remain ignored by Git.
 ## E6 site correction
 
 ```bash
-uv run python HGCN/scripts/aim2_site_correction.py check
-uv run python HGCN/scripts/aim2_site_correction.py start
-uv run python HGCN/scripts/aim2_site_correction.py status
+uv run python HGCN/scripts/A2_E6_site_correction.py check
+uv run python HGCN/scripts/A2_E6_site_correction.py start
+uv run python HGCN/scripts/A2_E6_site_correction.py status
 ```
 
 The runner compares uncorrected Alpha radii with within-site standardization.

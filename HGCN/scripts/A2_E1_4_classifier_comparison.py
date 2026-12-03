@@ -37,7 +37,7 @@ from _paths import recorded_path, provenance_paths, path_only_manifest_match
 
 HERE = Path(__file__).resolve().parent.parent
 ROOT = HERE.parent
-DEFAULT_CONFIG = HERE / 'config/aim2_experiments.yaml'
+DEFAULT_CONFIG = HERE / 'config/A2_E1_4_classifier_comparison.yaml'
 
 
 def sha(path):

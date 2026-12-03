@@ -1,6 +1,6 @@
 # Experiment record
 
-[Wiki home](index.md) | [Progress report](progress-report.md)
+[Wiki home](index.md) | [Progress report](00_progress_report.md)
 
 Snapshot: **2026-12-02 20:05 CST**.
 
@@ -69,7 +69,7 @@ It includes the baseline and 149 random configurations per band.
 The maximum planned total is 390 model fits across two bands.
 The search changes learning rate, hidden width, activation, dropout, weight decay, loss, margin, decoder settings, clipping, scheduling, and training-negative count.
 It keeps intrinsic dimensions, curvature, data preparation, patient folds, and evaluation pairs fixed.
-See [the full search space](../config/sweep.yaml).
+See [the full search space](../config/A1_03_hyperparameter_sweep.yaml).
 
 Checkpoint selection uses the mean of validation ROC-AUC and AP.
 Candidate ranking uses fixed ROC-AUC bins of width 0.002.
@@ -123,24 +123,24 @@ Integration-test scores are not research results.
 - Final Aim 2 inference with 1,000 permutations.
 - Raw-connectivity and node-degree classifier comparisons for the HGCN result set.
 
-The [progress report](progress-report.md) contains the current aggregate tables.
-The [running guide](operations.md) gives commands and live status.
+The [progress report](00_progress_report.md) contains the current aggregate tables.
+The [running guide](00_running_experiments.md) gives commands and live status.
 
 ## Proposed Aim 2 improvements
 
-The [Aim 2 proposal](aim2-experiments.md) ranks ten experiments using our baseline, Yash's exploratory results, and research papers.
+The [Aim 2 proposal](A2_E1_10_experiment_plan.md) ranks ten experiments using our baseline, Yash's exploratory results, and research papers.
 Experiments E1 through E4 completed on 2026-12-02. Their runner uses saved features and compact classifier comparisons.
-See [their results](aim2-experiments-1-4.md) for all comparisons and selection limits.
+See [their results](A2_E1_4_classifier_comparison_results.md) for all comparisons and selection limits.
 The remaining proposed experiments have not run.
-See [running and monitoring](operations.md#aim-2-experiments-1-4) for commands and saved evidence.
+See [running and monitoring](00_running_experiments.md#aim-2-experiments-1-4) for commands and saved evidence.
 
 ## Aim 2 validation, geometry, and site follow-up
 
 The follow-up completed on 2026-12-02. It used a separate runner and preserved the earlier experiments.
-See [the report](aim2-followup-report.md) for the completed results, figure, and limits.
+See [the report](A2_E5_6_validation_results.md) for the completed results, figure, and limits.
 The fixed plan includes E5 pairwise geometry, E6 site diagnostics, and permutation validation of both selected Alpha gradient-boosting procedures.
 The run uses 1,000 shuffles per permutation scheme and saves each completed shuffle.
-See [running and monitoring](operations.md#aim-2-validation-and-follow-up) for commands and interpretation limits.
+See [running and monitoring](00_running_experiments.md#aim-2-validation-and-follow-up) for commands and interpretation limits.
 
 ## E6: training-only site standardization
 
@@ -151,4 +151,4 @@ The paired interval included zero. The comparison does not support adopting this
 
 The run completed 1,000 shuffles per scheme, using the checked earlier reference null.
 The audit verified correction parameters, saved fits, permutation records, and paired calculations.
-See [the E6 report](aim2-site-correction-report.md) for the figure, results, and interpretation limits.
+See [the E6 report](A2_E6_site_correction_results.md) for the figure, results, and interpretation limits.

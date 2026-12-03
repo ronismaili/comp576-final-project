@@ -1,6 +1,6 @@
 """Initial HGCN Aim 2: full-graph features and the four pre-specified classifiers.
 
-Run from the repository root: uv run python HGCN/scripts/aim2.py [--check]
+Run from the repository root: uv run python HGCN/scripts/A2_00_moca_baseline.py [--check]
 Use --permutations 1000 for the planned final permutation budget. Default 20 is a
 clearly labelled pilot. Source encoders and all shared files are read-only.
 """
@@ -19,7 +19,7 @@ import torch
 import yaml
 from threadpoolctl import threadpool_limits
 
-import hgcn
+import A1_01_link_prediction as hgcn
 import aim2_classify as classifiers
 from aim2_embed import full_graph_input
 
@@ -31,7 +31,7 @@ def digest(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
-def read_config(path=ARM / "config/aim2.yaml"):
+def read_config(path=ARM / "config/A2_00_moca_baseline.yaml"):
     cfg = yaml.safe_load(Path(path).read_text())
     if not cfg["bands"] or len(set(cfg["bands"])) != len(cfg["bands"]) or not set(cfg["bands"]) <= {"Alpha", "Theta"}:
         raise ValueError("Choose distinct Alpha/Theta bands from the saved encoder run")
@@ -154,7 +154,7 @@ def extract_features(cfg, enc, common, band):
     return people, feats, np.stack(embeddings), np.array(in_train), np.array(in_val), reports
 
 
-def run_experiment(config_path=ARM / "config/aim2.yaml", permutations=None, check_only=False):
+def run_experiment(config_path=ARM / "config/A2_00_moca_baseline.yaml", permutations=None, check_only=False):
     cfg, enc, common = read_config(config_path)
     if permutations is not None:
         if permutations < 0:
@@ -169,7 +169,7 @@ def run_experiment(config_path=ARM / "config/aim2.yaml", permutations=None, chec
     out.mkdir(parents=True)
     (out / "aim2.yaml").write_text(yaml.safe_dump(cfg, sort_keys=False))
     (out / "encoder_config.yaml").write_text(yaml.safe_dump(enc, sort_keys=False))
-    paths = [Path(__file__).resolve(), ROOT / "HGCN/scripts/hgcn.py", Path(config_path).resolve(),
+    paths = [Path(__file__).resolve(), ROOT / "HGCN/scripts/A1_01_link_prediction.py", Path(config_path).resolve(),
              ROOT / cfg["labels"], hgcn.SHARED_ROOT / "scripts/aim2_classify.py",
              hgcn.SHARED_ROOT / "scripts/aim2_embed.py", hgcn.SHARED_ROOT / "src/fhnn_data.py",
              ROOT / "uv.lock", ROOT / cfg["source_run"] / "hgcn.yaml"]
@@ -258,7 +258,7 @@ def run_experiment(config_path=ARM / "config/aim2.yaml", permutations=None, chec
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--config", type=Path, default=ARM / "config/aim2.yaml")
+    p.add_argument("--config", type=Path, default=ARM / "config/A2_00_moca_baseline.yaml")
     p.add_argument("--permutations", type=int)
     p.add_argument("--check", action="store_true")
     args = p.parse_args()

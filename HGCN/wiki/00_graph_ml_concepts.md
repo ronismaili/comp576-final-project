@@ -1,6 +1,6 @@
 # Graph ML concepts
 
-[Wiki home](index.md) | [Progress report](progress-report.md)
+[Wiki home](index.md) | [Progress report](00_progress_report.md)
 
 ## From signals to a graph
 

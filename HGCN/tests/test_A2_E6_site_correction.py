@@ -8,9 +8,7 @@ import unittest
 import numpy as np
 from threadpoolctl import threadpool_limits
 
-import aim2_site_correction as e6
-
-
+import A2_E6_site_correction as e6
 class SiteCorrectionChecks(unittest.TestCase):
     def setUp(self):
         rng=np.random.default_rng(20)

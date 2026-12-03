@@ -1,6 +1,6 @@
 # Aim 1 validation-only search. Baseline settings and shared inputs stay unchanged.
 # 150 screening candidates per band; top 8 plus baseline on all five folds.
-base_config: HGCN/config/hgcn.yaml
+base_config: HGCN/config/A1_01_link_prediction.yaml
 output_root: HGCN/results/sweep/main
 bands: [Alpha, Theta]
 folds: [1, 2, 3, 4, 5]

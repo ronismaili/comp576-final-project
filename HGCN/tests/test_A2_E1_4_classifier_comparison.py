@@ -9,9 +9,7 @@ import unittest
 import numpy as np
 from threadpoolctl import threadpool_limits
 
-import aim2_experiments as exp
-
-
+import A2_E1_4_classifier_comparison as exp
 class ExperimentChecks(unittest.TestCase):
     def setUp(self):
         self.cfg = dict(seed=0, inner_folds=3, logistic_C=[0.01, 0.1],

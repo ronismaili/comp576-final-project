@@ -1,6 +1,6 @@
 # HGCN progress report
 
-[Wiki home](index.md) | [Progress report](progress-report.md)
+[Wiki home](index.md) | [Progress report](00_progress_report.md)
 
 Snapshot: **2026-12-02 20:05 CST**.
 
@@ -21,7 +21,7 @@ We inspected PLV preparation, then aligned training with Yash's prepared graphs,
 
 We completed the baseline, a controlled MCI augmentation experiment, and an initial Aim 2 classification pipeline.
 We also created 12 meeting figures and a standalone sweep with saved progress and live reports.
-The [experiment record](experiments.md) identifies the saved evidence.
+The [experiment record](00_experiment_log.md) identifies the saved evidence.
 
 ## Aim 1 baseline
 
@@ -132,8 +132,8 @@ Alpha screening leader: `cfg051`, validation ROC-AUC 0.9711, AP 0.9757.
 
 Screening leaders are provisional validation results from one fold.
 The sweep does not score test edges.
-The [experiment record](experiments.md) explains its staged budget and ranking.
-Use the [live status command](operations.md#a-status-message-to-paste-into-chat) for current progress.
+The [experiment record](00_experiment_log.md) explains its staged budget and ranking.
+Use the [live status command](00_running_experiments.md#a-status-message-to-paste-into-chat) for current progress.
 
 ## Remaining work
 
@@ -150,7 +150,7 @@ No MCI-only training experiment forms part of this result set.
 
 Tuned Aim 2 encoders need selection that excludes each outer evaluation fold.
 A winner selected jointly across outer folds cannot simply replace the current baseline encoders.
-The [pipeline page](pipeline.md) explains this boundary.
+The [pipeline page](00_data_evaluation_pipeline.md) explains this boundary.
 
 ## Sources
 

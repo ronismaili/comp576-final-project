@@ -1,6 +1,6 @@
 # Data and evaluation
 
-[Wiki home](index.md) | [Progress report](progress-report.md)
+[Wiki home](index.md) | [Progress report](00_progress_report.md)
 
 ## The input graphs
 
@@ -100,6 +100,6 @@ The sweep selects settings jointly across outer folds. Reusing its winners in Ai
 
 - [Project description](../../docs/project_description.md)
 - [Shared data and split helpers](../../VCI_FHNN/src/fhnn_data.py)
-- [HGCN training](../scripts/hgcn.py) and [configuration](../config/hgcn.yaml)
-- [Controlled augmentation](../scripts/augmentation.py) and [configuration](../config/augmentation.yaml)
-- [Aim 2 extraction and checks](../scripts/aim2.py)
+- [HGCN training](../scripts/A1_01_link_prediction.py) and [configuration](../config/A1_01_link_prediction.yaml)
+- [Controlled augmentation](../scripts/A1_02_mci_augmentation.py) and [configuration](../config/A1_02_mci_augmentation.yaml)
+- [Aim 2 extraction and checks](../scripts/A2_00_moca_baseline.py)

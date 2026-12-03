@@ -1,11 +1,11 @@
 # Aim 2 experiment proposal
 
-[Wiki home](index.md) | [Progress report](progress-report.md)
+[Wiki home](index.md) | [Progress report](00_progress_report.md)
 
 Date: 2026-12-02. This page records the experiment proposal.
-Experiments E1 through E4 are complete. See [the separate results](aim2-experiments-1-4.md).
-E5 pairwise geometry and E6 site diagnostics are complete. See [the follow-up report](aim2-followup-report.md).
-The E6 within-site standardization comparison is complete. See [the E6 report](aim2-site-correction-report.md).
+Experiments E1 through E4 are complete. See [the separate results](A2_E1_4_classifier_comparison_results.md).
+E5 pairwise geometry and E6 site diagnostics are complete. See [the follow-up report](A2_E5_6_validation_results.md).
+The E6 within-site standardization comparison is complete. See [the E6 report](A2_E6_site_correction_results.md).
 ComBat remains untested. Experiments E7 through E10 remain proposals.
 
 Start with the saved embeddings and the weighted connectivity data. Test a small set of classifiers before training more encoders.
@@ -17,7 +17,7 @@ Better link prediction may not improve cognitive classification. The two tasks r
 Our primary task uses 71 VCI patients: 42 normal and 29 impaired by the one-month MoCA category.
 The strongest observed HGCN baseline has 54.7% balanced accuracy and 0.637 ROC-AUC, using Alpha radii with a random forest.
 Its balanced-accuracy confidence interval includes chance. The current permutation analysis contains 20 shuffles, not the planned 1,000.
-See the [progress report](progress-report.md) for all baseline results.
+See the [progress report](00_progress_report.md) for all baseline results.
 
 The code already uses full graphs for Aim 2, class-balanced classifiers, and inner selection for M2, M3, and M4.
 Repeating those choices would not be a new experiment. M1 uses 500 trees with no hyperparameter selection.
@@ -239,7 +239,7 @@ If these comparisons remain near chance, prioritize E7 and E9 over an unrestrict
 
 ## Local sources
 
-- [Current Aim 2 implementation](../scripts/aim2.py) and [configuration](../config/aim2.yaml).
+- [Current Aim 2 implementation](../scripts/A2_00_moca_baseline.py) and [configuration](../config/A2_00_moca_baseline.yaml).
 - [Saved HGCN pilot summary](../results/aim2/run_c8f0742f0d/summary.csv).
 - [Shared study design](../../VCI_FHNN/deep_learning_wiki/wiki/final-project/final-project-study-design.md).
 - [Shared experiment plan](../../VCI_FHNN/deep_learning_wiki/wiki/final-project/final-project-implementation-plan.md).

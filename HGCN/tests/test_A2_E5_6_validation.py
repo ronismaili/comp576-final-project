@@ -10,10 +10,8 @@ import unittest
 import numpy as np
 from threadpoolctl import threadpool_limits
 
-import aim2_followup as follow
-import aim2_experiments as base
-
-
+import A2_E5_6_validation as follow
+import A2_E1_4_classifier_comparison as base
 class FollowupChecks(unittest.TestCase):
     def test_distances_match_a_known_geodesic_and_survive_a_boost(self):
         x=np.linspace(-1,1,90)
