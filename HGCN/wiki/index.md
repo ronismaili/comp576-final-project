@@ -4,9 +4,9 @@
 
 HGCN learns representations of MEG brain graphs. We test hidden-edge prediction, then use the representations to classify one-month MoCA categories.
 
-The baseline and MCI comparison are complete. Cognitive classification remains a preliminary pilot. The hyperparameter sweep is running at this snapshot.
+The baseline, MCI comparison, and E1-E10 exploratory comparisons are complete. The validation-only sweep completed 390 jobs with zero failures.
 
-Snapshot: **2026-12-02 20:05 CST**. The static pages describe this snapshot, not live training progress.
+Snapshot: **2026-12-03 02:39 CST**. The static pages describe saved results.
 
 Use the [experiment-order table](../README.md#experiment-order) to match each stage with its script, config, and report.
 
@@ -22,6 +22,12 @@ Use the [experiment-order table](../README.md#experiment-order) to match each st
 | [Aim 2 experiments 1-4](A2_E1_4_classifier_comparison_results.md) | Completed classifier, threshold, band-fusion, and connectivity comparisons |
 | [Aim 2 follow-up report](A2_E5_6_validation_results.md) | Permutation validation, pairwise geometry, site diagnostics, and interpretation |
 | [E6 site-correction report](A2_E6_site_correction_results.md) | Fixed before/after comparison, paired intervals, and permutation validation |
+| [E7-E10 results summary](A2_E7_10_encoder_comparison_results.md) | All four completed encoder studies, checks, and interpretation |
+| [E7-E10 execution protocol](A2_E7_10_execution_protocol.md) | Fixed encoder comparisons, budgets, patient isolation, and commands |
+| [E7 results](A2_E7_graph_construction_results.md) | Completed encoder comparison, site results, paired differences, and limits |
+| [E8 results](A2_E8_embedding_dimensions_results.md) | Completed encoder comparison, site results, paired differences, and limits |
+| [E9 results](A2_E9_supervised_fine_tuning_results.md) | Completed encoder comparison, site results, paired differences, and limits |
+| [E10 results](A2_E10_contrastive_pretraining_results.md) | Completed encoder comparison, site results, paired differences, and limits |
 | [Running and monitoring](00_running_experiments.md) | Setup, notebooks, background jobs, reports, and Colab considerations |
 
 For live progress, run this command from the repository root:

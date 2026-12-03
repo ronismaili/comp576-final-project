@@ -6,11 +6,18 @@ Date: 2026-12-02. This page records the experiment proposal.
 Experiments E1 through E4 are complete. See [the separate results](A2_E1_4_classifier_comparison_results.md).
 E5 pairwise geometry and E6 site diagnostics are complete. See [the follow-up report](A2_E5_6_validation_results.md).
 The E6 within-site standardization comparison is complete. See [the E6 report](A2_E6_site_correction_results.md).
-ComBat remains untested. Experiments E7 through E10 remain proposals.
+ComBat remains untested. The [fixed E7-E10 protocol](A2_E7_10_execution_protocol.md) defines the new encoder comparisons.
 
 Start with the saved embeddings and the weighted connectivity data. Test a small set of classifiers before training more encoders.
 
 Better link prediction may not improve cognitive classification. The two tasks reward different information.
+
+<!-- encoder-study-status-start -->
+- E7: [Completed results](A2_E7_graph_construction_results.md).
+- E8: [Completed results](A2_E8_embedding_dimensions_results.md).
+- E9: [Completed results](A2_E9_supervised_fine_tuning_results.md).
+- E10: [Completed results](A2_E10_contrastive_pretraining_results.md).
+<!-- encoder-study-status-end -->
 
 ## Current evidence
 

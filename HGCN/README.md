@@ -3,7 +3,8 @@
 HGCN learns embeddings of MEG brain graphs for link prediction and one-month MoCA classification.
 
 Start with the [progress report](wiki/00_progress_report.md) or [wiki](wiki/index.md).
-They explain the completed baseline, MCI comparison, Aim 2 pilot, and current sweep.
+They explain the baseline, MCI comparison, Aim 2 studies, and completed validation-only sweep.
+See the [E7-E10 results summary](wiki/A2_E7_10_encoder_comparison_results.md) for the completed encoder comparisons.
 See the [Aim 2 experiment proposal](wiki/A2_E1_10_experiment_plan.md) for planned classification improvements.
 
 ## Experiment order
@@ -22,10 +23,16 @@ Saved result folders retain their recorded names and integrity records.
 | A2_E1_4 | Classifiers, thresholds, band fusion, and PLV features | `A2_E1_4_classifier_comparison` ([script](scripts/A2_E1_4_classifier_comparison.py), [config](config/A2_E1_4_classifier_comparison.yaml)) | [Report](wiki/A2_E1_4_classifier_comparison_results.md) |
 | A2_E5_6 | Permutation validation, pairwise geometry, and site diagnostics | `A2_E5_6_validation` ([script](scripts/A2_E5_6_validation.py), [config](config/A2_E5_6_validation.yaml)) | [Report](wiki/A2_E5_6_validation_results.md) |
 | A2_E6 | Training-only site-standardization comparison | `A2_E6_site_correction` ([script](scripts/A2_E6_site_correction.py), [config](config/A2_E6_site_correction.yaml)) | [Report](wiki/A2_E6_site_correction_results.md) |
+| A2_E7 | Graph construction | `A2_E7_graph_construction` ([script](scripts/A2_E7_graph_construction.py), [config](config/A2_E7_graph_construction.yaml)) | [Report](wiki/A2_E7_graph_construction_results.md) |
+| A2_E8 | Embedding dimensions | `A2_E8_embedding_dimensions` ([script](scripts/A2_E8_embedding_dimensions.py), [config](config/A2_E8_embedding_dimensions.yaml)) | [Report](wiki/A2_E8_embedding_dimensions_results.md) |
+| A2_E9 | Supervised fine tuning | `A2_E9_supervised_fine_tuning` ([script](scripts/A2_E9_supervised_fine_tuning.py), [config](config/A2_E9_supervised_fine_tuning.yaml)) | [Report](wiki/A2_E9_supervised_fine_tuning_results.md) |
+| A2_E10 | Contrastive pretraining | `A2_E10_contrastive_pretraining` ([script](scripts/A2_E10_contrastive_pretraining.py), [config](config/A2_E10_contrastive_pretraining.yaml)) | [Report](wiki/A2_E10_contrastive_pretraining_results.md) |
 
 Start with [data exploration](notebooks/00_data_exploration.ipynb). The table groups the logical study stages.
 The sweep and Aim 2 comparisons can run independently. The report monitor uses `A1_03_sweep_report.py`.
-E7 through E10 remain proposals. They have no experiment runner yet.
+The [E7-E10 protocol](wiki/A2_E7_10_execution_protocol.md) fixes the next encoder comparisons.
+Run them in order. Each runner saves completed folds and accepts `run`, `check`, and `status`.
+Each experiment produces its report before the next experiment starts.
 
 ## Setup
 

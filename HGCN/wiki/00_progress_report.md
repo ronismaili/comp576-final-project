@@ -2,7 +2,7 @@
 
 [Wiki home](index.md) | [Progress report](00_progress_report.md)
 
-Snapshot: **2026-12-02 20:05 CST**.
+Snapshot: **2026-12-03 02:39 CST**.
 
 ## Main findings
 
@@ -11,8 +11,9 @@ The group template still performs better.
 Adding MCI training graphs shows no clear benefit in the controlled comparison.
 The initial cognitive-classification results remain close to chance.
 
-The hyperparameter sweep is running. It has not produced final tuned test results at this snapshot.
-Aim 2 uses 20 permutations, not the planned final 1,000.
+The validation-only sweep completed 390 jobs with zero failures. Selected-checkpoint test evaluation remains pending.
+E1 through E10 exploratory comparisons are complete. See the [encoder comparison summary](A2_E7_10_encoder_comparison_results.md).
+The original M1-M4 suite retains its 20-permutation pilot. Later selected-classifier validation used 1,000 shuffles per scheme.
 
 ## Work completed
 
@@ -116,40 +117,32 @@ An always-normal rule reaches 59.2% ordinary accuracy but only 50% balanced accu
 The pilot includes 20 within-site permutations. The planned final budget is 1,000.
 Its encoders come from the original baseline, not the augmentation arms or sweep winners.
 
-## Sweep in progress
+## Completed validation-only sweep
 
-Snapshot time for these counts: **2026-12-02 20:05:54 CST**.
-Saved jobs: **79/390**. Failed jobs: **0**.
+The sweep saved all 390 jobs, with zero failures. It did not evaluate test edges.
 
-| Band | Stage | Saved jobs | Failed jobs |
-|---|---|---:|---:|
-| Alpha | screen | 79/150 | 0 |
-| Alpha | full | 0/45 | 0 |
-| Theta | screen | 0/150 | 0 |
-| Theta | full | 0/45 | 0 |
+| Band | Screening jobs | Full-stage jobs | Selected configuration | Validation ROC-AUC | Validation AP |
+|---|---:|---:|---|---:|---:|
+| Alpha | 150/150 | 45/45 | cfg051 | 0.9690 | 0.9706 |
+| Theta | 150/150 | 45/45 | cfg032 | 0.9685 | 0.9677 |
 
-Alpha screening leader: `cfg051`, validation ROC-AUC 0.9711, AP 0.9757.
-
-Screening leaders are provisional validation results from one fold.
-The sweep does not score test edges.
-The [experiment record](00_experiment_log.md) explains its staged budget and ranking.
-Use the [live status command](00_running_experiments.md#a-status-message-to-paste-into-chat) for current progress.
+These are validation results after a search. They are not test scores.
+The [experiment record](00_experiment_log.md) explains the search budget and ranking.
+The [live generated report](../results/sweep/main/report/report.md) contains the saved details.
 
 ## Remaining work
 
-1. Finish the validation-only sweep and freeze the selected settings.
-2. Evaluate the selected checkpoints on the existing test partitions and label this as a follow-up comparison.
-3. Complete the planned Aim 2 permutation budget before making final statistical claims.
-4. Add the required raw-connectivity and node-degree classification comparisons.
-5. Decide whether to investigate embedding sizes, additional seeds, or other feature summaries.
-6. Agree on the shared final table and report the computational budget for each method.
+1. Evaluate the selected Aim 1 checkpoints on the existing test partitions as a follow-up comparison.
+2. Agree on the shared final results table and report each method's computational budget.
+3. Fix the final Aim 2 evaluation procedure before further statistical claims.
+4. Include label-dependent selection and the expanded comparison family in that inference plan.
 
-The current baseline and sweep use two intrinsic dimensions.
-Larger embedding sizes and GPU training remain proposals, not completed experiments.
-No MCI-only training experiment forms part of this result set.
+The [E7-E10 summary](A2_E7_10_encoder_comparison_results.md) records completed encoder experiments and their limits.
+The raw-connectivity classification controls and selected Alpha permutation validation are already complete.
+The original M1-M4 pilot does not replace a final 1,000-permutation analysis of a chosen procedure.
 
-Tuned Aim 2 encoders need selection that excludes each outer evaluation fold.
-A winner selected jointly across outer folds cannot simply replace the current baseline encoders.
+New Aim 2 encoders need selection that excludes each outer evaluation fold.
+A global Aim 1 sweep winner cannot simply replace the fold-specific Aim 2 encoders.
 The [pipeline page](00_data_evaluation_pipeline.md) explains this boundary.
 
 ## Sources
