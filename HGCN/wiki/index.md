@@ -17,6 +17,7 @@ Snapshot: **2026-12-02 20:05 CST**. The static pages describe this snapshot, not
 | [Graph ML concepts](concepts.md) | Plain explanations of the terms we discussed |
 | [Experiment record](experiments.md) | Which experiments ran, their evidence, and the sweep design |
 | [Aim 2 experiment proposal](aim2-experiments.md) | Ten ranked experiments, research sources, and validation rules |
+| [Aim 2 experiments 1-4](aim2-experiments-1-4.md) | Completed classifier, threshold, band-fusion, and connectivity comparisons |
 | [Running and monitoring](operations.md) | Setup, notebooks, background jobs, reports, and Colab considerations |
 
 For live progress, run this command from the repository root:

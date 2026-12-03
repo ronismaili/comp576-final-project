@@ -112,3 +112,34 @@ Clear notebook outputs before committing.
 Aggregate wiki tables can be shared with the code.
 The [meeting visuals](../results/meeting_visuals_2026-12-01/HGCN_all_results.pdf) contain the earlier result snapshot.
 They do not include later sweep outcomes.
+
+## Aim 2 experiments 1-4
+
+The isolated runner reuses the original baseline features. It leaves the Aim 1 sweep unchanged.
+
+```bash
+uv run python HGCN/aim2_experiments.py check
+uv run python HGCN/aim2_experiments.py start
+uv run python HGCN/aim2_experiments.py status
+```
+
+The fixed plan contains 24 procedures across five outer folds, giving 120 saved classifier fits.
+Each fit can contain several inner fits. The 120 count excludes these inner fits.
+Three inner folds select classifier settings and thresholds from training patients only.
+A separate result row selects among the planned procedures using those inner scores.
+
+The runner uses one CPU thread and lower process priority.
+It saves classifier checkpoints, inner selection records, predictions, and completion checksums after each outer fit.
+A restart skips valid completed fits. An unfinished fit repeats.
+Code, input, configuration, or dependency changes require a new output folder.
+
+Outputs stay in `HGCN/results/aim2_experiments/exp1_4/`:
+
+- `run.log` and `status.json` show progress.
+- `manifest.json` fixes the candidate list, source hashes, and package versions.
+- `summary.csv` and `report.md` contain aggregate results after all fits finish.
+- `fits/`, `population.csv`, `prepared_features.npz`, and `predictions.csv` contain private derived data.
+
+The run includes the original forests as reproduction checks.
+It tests E1 through E4 from the [proposal](aim2-experiments.md).
+It does not run permutation inference. Do not treat an exploratory maximum as a validated improvement.

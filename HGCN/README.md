@@ -41,6 +41,20 @@ The planned final permutation budget is 1,000:
 uv run python HGCN/aim2.py --permutations 1000
 ```
 
+## Aim 2 experiments 1-4
+
+These comparisons reuse the saved baseline embeddings and full PLV matrices. They do not retrain encoders.
+
+```bash
+uv run python HGCN/aim2_experiments.py check
+uv run python HGCN/aim2_experiments.py start
+uv run python HGCN/aim2_experiments.py status
+```
+
+Settings are in `aim2_experiments.yaml`. The runner saves each fit and skips valid completed fits after a restart.
+It uses one CPU thread at lower process priority. Results remain exploratory, without permutation inference.
+See [the experiment proposal](wiki/aim2-experiments.md) and [running guide](wiki/operations.md).
+
 ## Run or resume the sweep
 
 ```bash

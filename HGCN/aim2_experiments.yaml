@@ -1,0 +1,18 @@
+# Experiments E1-E4. Freeze this file before examining new outer-test results.
+# Use a new output folder if code, inputs, environment, or settings change.
+feature_run: HGCN/results/aim2/run_c8f0742f0d
+labels: VCI_FHNN/data/labels/labels.csv
+output_root: HGCN/results/aim2_experiments/exp1_4
+expected_subjects: 71
+expected_class_counts: [42, 29] # normal, impaired
+seed: 0
+threads: 1
+inner_folds: 3
+logistic_C: [0.01, 0.1, 1.0]
+forest_trees: 500
+forest_depth: [2, 4]
+forest_leaf: [3, 5]
+thresholds: [0.3, 0.4, 0.5, 0.6, 0.7]
+pca_components: [5, 10]
+bootstrap_samples: 2000
+n_permutations: 0 # Exploratory observed results. No significance claims.

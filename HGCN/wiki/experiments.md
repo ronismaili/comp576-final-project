@@ -129,4 +129,7 @@ The [running guide](operations.md) gives commands and live status.
 ## Proposed Aim 2 improvements
 
 The [Aim 2 proposal](aim2-experiments.md) ranks ten experiments using our baseline, Yash's exploratory results, and research papers.
-It starts with saved features and compact classifier comparisons. These experiments have not run.
+Experiments E1 through E4 completed on 2026-12-02. Their runner uses saved features and compact classifier comparisons.
+See [their results](aim2-experiments-1-4.md) for all comparisons and selection limits.
+The remaining proposed experiments have not run.
+See [running and monitoring](operations.md#aim-2-experiments-1-4) for commands and saved evidence.
