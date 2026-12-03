@@ -116,7 +116,7 @@ def prepare(cfg, bc):
         raise ValueError('Finish the previous follow-up before E6 correction')
     manifest = json.loads((prior / 'manifest.json').read_text())
     for rel, expected in manifest['source_sha256'].items():
-        if base.sha(ROOT / rel) != expected:
+        if base.sha(base.recorded_path(rel, expected)) != expected:
             raise ValueError(f'Previous follow-up provenance mismatch: {rel}')
     report = json.loads((prior / 'report_provenance.json').read_text())
     for name in ('permutation_null.csv','permutation_summary.csv'):
@@ -138,14 +138,14 @@ def prepare(cfg, bc):
         fitted = fit_site_scaler(X, sites, train, cfg['scale_floor'])
         arrays[k] = dict(uncorrected=X, site_zscore=transform_sites(X, sites, fitted))
         params[k] = fitted
-    files += [ROOT / rel for rel in manifest['source_sha256']]
+    files += [base.recorded_path(rel, expected) for rel, expected in manifest['source_sha256'].items()]
     files += [prior / name for name in ('manifest.json','permutation_null.csv','permutation_summary.csv','report_provenance.json')]
     return people, arrays, params, null, files
 
 
 def manifest_for(cfg, bc, files, path):
     files = sorted(set(files + [Path(__file__).resolve(), path.resolve(), Path(base.__file__).resolve(),
-                               Path(follow.__file__).resolve(), ROOT / cfg['base_config']]))
+                               Path(follow.__file__).resolve(), ROOT / cfg['base_config']] + base.provenance_paths()))
     return dict(schema=1, config=cfg, base_config=bc,
                 source_sha256={str(p.relative_to(ROOT)) if p.is_relative_to(ROOT) else str(p):base.sha(p) for p in files},
                 versions={p:importlib.metadata.version(p) for p in ('numpy','scipy','pandas','scikit-learn','joblib','pyyaml')},
@@ -301,7 +301,7 @@ def run(cfg,bc,out,path):
                 people,arrays,params,prior_null,files=prepare(cfg,bc)
                 manifest=manifest_for(cfg,bc,files,path)
                 mp=out/'manifest.json'
-                if mp.exists() and json.loads(mp.read_text())!=manifest:
+                if mp.exists() and not base.path_only_manifest_match(json.loads(mp.read_text()),manifest):
                     raise ValueError('Frozen inputs, source or settings changed. Use a new output folder.')
                 if not mp.exists():base.atomic_json(mp,manifest)
                 people.to_csv(out/'population.csv',index=False)

@@ -1,6 +1,6 @@
 """Initial HGCN Aim 2: full-graph features and the four pre-specified classifiers.
 
-Run from the repository root: uv run python HGCN/aim2.py [--check]
+Run from the repository root: uv run python HGCN/scripts/aim2.py [--check]
 Use --permutations 1000 for the planned final permutation budget. Default 20 is a
 clearly labelled pilot. Source encoders and all shared files are read-only.
 """
@@ -169,7 +169,7 @@ def run_experiment(config_path=ARM / "aim2.yaml", permutations=None, check_only=
     out.mkdir(parents=True)
     (out / "aim2.yaml").write_text(yaml.safe_dump(cfg, sort_keys=False))
     (out / "encoder_config.yaml").write_text(yaml.safe_dump(enc, sort_keys=False))
-    paths = [Path(__file__).resolve(), ROOT / "HGCN/hgcn.py", Path(config_path).resolve(),
+    paths = [Path(__file__).resolve(), ROOT / "HGCN/scripts/hgcn.py", Path(config_path).resolve(),
              ROOT / cfg["labels"], hgcn.SHARED_ROOT / "scripts/aim2_classify.py",
              hgcn.SHARED_ROOT / "scripts/aim2_embed.py", hgcn.SHARED_ROOT / "src/fhnn_data.py",
              ROOT / "uv.lock", ROOT / cfg["source_run"] / "hgcn.yaml"]

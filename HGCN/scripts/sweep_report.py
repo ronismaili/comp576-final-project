@@ -1,9 +1,9 @@
 """Observe an existing HGCN sweep without changing its training code or outputs.
 
-uv run python HGCN/sweep_report.py status   # short, pasteable update
-uv run python HGCN/sweep_report.py watch    # live updates; Ctrl-C stops only monitoring
-uv run python HGCN/sweep_report.py report   # refresh Markdown + aggregate CSV exports
-uv run python HGCN/sweep_report.py start    # detached monitor; refresh exports every 30s
+uv run python HGCN/scripts/sweep_report.py status   # short, pasteable update
+uv run python HGCN/scripts/sweep_report.py watch    # live updates; Ctrl-C stops only monitoring
+uv run python HGCN/scripts/sweep_report.py report   # refresh Markdown + aggregate CSV exports
+uv run python HGCN/scripts/sweep_report.py start    # detached monitor; refresh exports every 30s
 """
 from __future__ import annotations
 
@@ -25,7 +25,7 @@ import sys
 import time
 from zoneinfo import ZoneInfo
 
-HERE = Path(__file__).resolve().parent
+HERE = Path(__file__).resolve().parent.parent
 ROOT = HERE.parent
 DEFAULT = HERE / "results/sweep/main"
 LOCAL = ZoneInfo("America/Chicago")

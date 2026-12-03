@@ -1,6 +1,6 @@
 """Run the HGCN arm with FHNN's shared data, patient folds, edge pairs and metrics.
 
-Usage (repository root): uv run python HGCN/hgcn.py [--config HGCN/hgcn.yaml] [--check]
+Usage (repository root): uv run python HGCN/scripts/hgcn.py [--config HGCN/hgcn.yaml] [--check]
 All patient-level outputs are written beneath ignored HGCN/results/. No clinical labels
 are encoder inputs. Settings are frozen before training; test scores are computed
 only after every configured checkpoint has been selected on validation data.
@@ -26,7 +26,7 @@ import pandas as pd
 import torch
 import yaml
 
-HGCN_ROOT = Path(__file__).resolve().parent
+HGCN_ROOT = Path(__file__).resolve().parent.parent
 ROOT = HGCN_ROOT.parent
 SHARED_ROOT = ROOT / "VCI_FHNN"
 UPSTREAM_ROOT = HGCN_ROOT / "fhnn_vci_public"

@@ -1,8 +1,8 @@
 """Controlled VCI-only versus VCI+MCI training, with identical VCI evaluation.
 
 Usage from the repository root:
-    uv run python HGCN/augmentation.py --check
-    uv run python HGCN/augmentation.py
+    uv run python HGCN/scripts/augmentation.py --check
+    uv run python HGCN/scripts/augmentation.py
 
 Both arms are trained fresh with the unchanged HGCN baseline settings. VCI-only
 validation selects checkpoints; every configured checkpoint is selected before
@@ -162,7 +162,7 @@ def run_experiment(config_path=hgcn.HGCN_ROOT / "augmentation.yaml"):
         (output / name).write_text(yaml.safe_dump(value, sort_keys=False))
     roles.to_csv(output / "recording_assignments.csv", index=False)
     pairs.to_csv(output / "evaluation_pair_fingerprints.csv", index=False)
-    paths = [Path(__file__).resolve(), Path(config_path).resolve(), hgcn.HGCN_ROOT / "hgcn.py",
+    paths = [Path(__file__).resolve(), Path(config_path).resolve(), hgcn.HGCN_ROOT / "scripts/hgcn.py",
              hgcn.ROOT / spec["base_config"], hgcn.ROOT / cfg["study"]["shared_config"], hgcn.ROOT / "uv.lock"]
     paths += list(hgcn.UPSTREAM_ROOT.rglob("*.py"))
     paths += [hgcn.SHARED_ROOT / "src/fhnn_data.py", hgcn.SHARED_ROOT / "scripts/aim1_train_fold.py", hgcn.SHARED_ROOT / "scripts/aim1_eval.py"]

@@ -109,7 +109,7 @@ def prepare(cfg, bc):
     if json.loads((previous / 'status.json').read_text())['state'] != 'complete':
         raise ValueError('Experiments E1-E4 must finish before this follow-up')
     for rel, expected in manifest['source_sha256'].items():
-        if base.sha(ROOT / rel) != expected:
+        if base.sha(base.recorded_path(rel, expected)) != expected:
             raise ValueError(f'E1-E4 provenance mismatch: {rel}')
     people, features, files = base.load_inputs(bc)
     saved = pd.read_csv(previous / 'predictions.csv')
@@ -145,7 +145,7 @@ def specs():
 
 def make_manifest(cfg, bc, files, path):
     files = sorted(set(files + [Path(__file__).resolve(), path.resolve(),
-                               Path(base.__file__).resolve(), ROOT / cfg['base_config']]))
+                               Path(base.__file__).resolve(), ROOT / cfg['base_config']] + base.provenance_paths()))
     return dict(schema=1, config=cfg, base_config=bc, procedures=specs(),
                 source_sha256={str(p.relative_to(ROOT)) if p.is_relative_to(ROOT) else str(p): base.sha(p) for p in files},
                 versions={p: importlib.metadata.version(p) for p in
@@ -298,7 +298,7 @@ def run_locked(cfg, bc, out, path):
             people, features, files = prepare(cfg, bc)
             manifest = make_manifest(cfg, bc, files, path)
             mp = out / 'manifest.json'
-            if mp.exists() and json.loads(mp.read_text()) != manifest:
+            if mp.exists() and not base.path_only_manifest_match(json.loads(mp.read_text()), manifest):
                 raise ValueError('Frozen source, inputs, settings or environment changed. Use a new output folder.')
             if not mp.exists():
                 base.atomic_json(mp, manifest)

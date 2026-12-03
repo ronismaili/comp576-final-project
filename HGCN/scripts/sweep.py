@@ -1,8 +1,8 @@
 """Standalone, resumable Aim 1 sweep. No test scoring is performed.
 
-uv run python HGCN/sweep.py start          # detach; prevent idle sleep on macOS
-uv run python HGCN/sweep.py status
-uv run python HGCN/sweep.py run            # foreground, same resumable sweep
+uv run python HGCN/scripts/sweep.py start          # detach; prevent idle sleep on macOS
+uv run python HGCN/scripts/sweep.py status
+uv run python HGCN/scripts/sweep.py run            # foreground, same resumable sweep
 Add --smoke for a separate two-epoch integration run. Completed folds are kept;
 an unfinished fold restarts from its beginning. One training process at a time.
 """
@@ -30,7 +30,9 @@ import traceback
 
 import yaml
 
-HERE = Path(__file__).resolve().parent
+from _paths import recorded_path, provenance_paths, path_only_manifest_match
+
+HERE = Path(__file__).resolve().parent.parent
 ROOT = HERE.parent
 DEFAULT = HERE / "sweep.yaml"
 SCRIPT = Path(__file__).resolve()
@@ -145,9 +147,10 @@ def make_manifest(config):
     common = json.loads(json.dumps(yaml.safe_load(common_path.read_text()), default=str))
     if not set(config["folds"]) <= set(range(1, common["splits"]["n_folds"] + 1)):
         raise ValueError("Fold not present in shared study")
-    paths = [SCRIPT, base_path, HERE / "hgcn.py", ROOT / "uv.lock", common_path,
+    paths = [SCRIPT, base_path, Path(__file__).resolve().parent / "hgcn.py", ROOT / "uv.lock", common_path,
              ROOT / "VCI_FHNN/src/fhnn_data.py", ROOT / "VCI_FHNN/scripts/aim1_train_fold.py",
              ROOT / "VCI_FHNN/scripts/aim1_eval.py"]
+    paths += provenance_paths()
     paths += sorted((HERE / "fhnn_vci_public").rglob("*.py"))
     interim = ROOT / "VCI_FHNN/data/interim"
     paths += [interim / "manifest.csv", interim / "splits.csv"]
@@ -163,7 +166,7 @@ def make_manifest(config):
 
 def verify_sources(manifest):
     for name, expected in manifest["source_sha256"].items():
-        if not (ROOT / name).is_file() or digest(ROOT / name) != expected:
+        if not recorded_path(name, expected).is_file() or digest(recorded_path(name, expected)) != expected:
             raise RuntimeError(f"Source/data changed: {name}. Restore frozen inputs or use a new output_root.")
     for name, expected in manifest["versions"].items():
         if importlib.metadata.version(name) != expected:
@@ -174,7 +177,7 @@ def prepare(folder, config):
     current = make_manifest(config)
     path = folder / "manifest.json"
     if path.exists():
-        if read_json(path) != current:
+        if not path_only_manifest_match(read_json(path), current):
             raise RuntimeError("Sweep inputs changed. Restore original settings/source/data or choose a new output_root.")
         return read_json(path)
     unexpected = [p.name for p in folder.iterdir() if p.name != "sweep.lock"]

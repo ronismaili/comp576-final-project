@@ -25,7 +25,7 @@ Snapshot: **2026-12-02 20:05 CST**. The static pages describe this snapshot, not
 For live progress, run this command from the repository root:
 
 ```bash
-uv run python HGCN/sweep_report.py status
+uv run python HGCN/scripts/sweep_report.py status
 ```
 
 ## Scope and sources

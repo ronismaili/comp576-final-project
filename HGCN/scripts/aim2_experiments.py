@@ -33,7 +33,9 @@ from sklearn.preprocessing import StandardScaler
 from threadpoolctl import threadpool_limits
 import yaml
 
-HERE = Path(__file__).resolve().parent
+from _paths import recorded_path, provenance_paths, path_only_manifest_match
+
+HERE = Path(__file__).resolve().parent.parent
 ROOT = HERE.parent
 DEFAULT_CONFIG = HERE / 'aim2_experiments.yaml'
 
@@ -150,7 +152,7 @@ def load_inputs(cfg):
     if prov['status'] != 'complete':
         raise ValueError('Cached feature run is incomplete')
     for rel, expected in prov['source_hashes'].items():
-        if sha(ROOT / rel) != expected:
+        if sha(recorded_path(rel, expected)) != expected:
             raise ValueError(f'Cached feature provenance mismatch: {rel}')
     spl = pd.read_csv(ROOT / 'VCI_FHNN/data/interim/splits.csv').set_index('subject_key')
     man = pd.read_csv(ROOT / 'VCI_FHNN/data/interim/manifest.csv').set_index('row')
@@ -159,7 +161,7 @@ def load_inputs(cfg):
         raise ValueError('Subject assignments and label rows must be unique')
     cache, people, all_features = {}, None, {k: {} for k in range(1, 6)}
     files = [source / 'provenance.json', ROOT / cfg['labels']]
-    files += [ROOT / rel for rel in prov['source_hashes']]
+    files += [recorded_path(rel, expected) for rel, expected in prov['source_hashes'].items()]
     for band in ('alpha', 'theta'):
         feature_path = source / band / 'features.npz'
         files.append(feature_path)
@@ -311,7 +313,7 @@ def write_report(out, summary):
 
 
 def manifest_for(cfg, specs, files, config_path):
-    files = sorted(set(files + [Path(__file__).resolve(), config_path.resolve(), ROOT / 'uv.lock']))
+    files = sorted(set(files + [Path(__file__).resolve(), config_path.resolve(), ROOT / 'uv.lock'] + provenance_paths()))
     return dict(schema=1, config=cfg, specifications=specs,
                 source_sha256={str(p.relative_to(ROOT)): sha(p) for p in files},
                 versions={p: importlib.metadata.version(p) for p in
@@ -348,7 +350,7 @@ def run_locked(cfg, out, config_path):
             specs = specifications(cfg)
             manifest = manifest_for(cfg, specs, files, config_path)
             path = out / 'manifest.json'
-            if path.exists() and json.loads(path.read_text()) != manifest:
+            if path.exists() and not path_only_manifest_match(json.loads(path.read_text()), manifest):
                 raise ValueError('Source, input, environment or configuration changed. Use a new output folder.')
             if not path.exists():
                 atomic_json(path, manifest)

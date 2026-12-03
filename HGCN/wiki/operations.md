@@ -8,7 +8,7 @@ Run these commands from the repository root with Python 3.11 and uv:
 
 ```bash
 uv sync --locked
-uv run python HGCN/hgcn.py --check
+uv run python HGCN/scripts/hgcn.py --check
 ```
 
 The local upstream checkout belongs in `HGCN/fhnn_vci_public/`.
@@ -27,8 +27,8 @@ Each notebook has a distinct role, so repeated exploration does not silently reb
 ## Background sweep
 
 ```bash
-uv run python HGCN/sweep.py start
-uv run python HGCN/sweep_report.py start
+uv run python HGCN/scripts/sweep.py start
+uv run python HGCN/scripts/sweep_report.py start
 ```
 
 The first command starts or resumes training in a separate process.
@@ -48,7 +48,7 @@ Documentation edits do not change the frozen training code.
 ## A status message to paste into chat
 
 ```bash
-uv run python HGCN/sweep_report.py status
+uv run python HGCN/scripts/sweep_report.py status
 ```
 
 The message shows saved jobs, failures, stage counts, current settings, and the last logged epoch.
@@ -58,7 +58,7 @@ Epoch messages occur at epoch 1 and every 25 epochs.
 For live terminal updates:
 
 ```bash
-uv run python HGCN/sweep_report.py watch
+uv run python HGCN/scripts/sweep_report.py watch
 ```
 
 Ctrl-C stops this monitor, not the separate training process.
@@ -118,9 +118,9 @@ They do not include later sweep outcomes.
 The isolated runner reuses the original baseline features. It leaves the Aim 1 sweep unchanged.
 
 ```bash
-uv run python HGCN/aim2_experiments.py check
-uv run python HGCN/aim2_experiments.py start
-uv run python HGCN/aim2_experiments.py status
+uv run python HGCN/scripts/aim2_experiments.py check
+uv run python HGCN/scripts/aim2_experiments.py start
+uv run python HGCN/scripts/aim2_experiments.py status
 ```
 
 The fixed plan contains 24 procedures across five outer folds, giving 120 saved classifier fits.
@@ -147,9 +147,9 @@ It does not run permutation inference. Do not treat an exploratory maximum as a 
 ## Aim 2 validation and follow-up
 
 ```bash
-uv run python HGCN/aim2_followup.py check
-uv run python HGCN/aim2_followup.py start
-uv run python HGCN/aim2_followup.py status
+uv run python HGCN/scripts/aim2_followup.py check
+uv run python HGCN/scripts/aim2_followup.py start
+uv run python HGCN/scripts/aim2_followup.py status
 ```
 
 The fixed plan contains two pairwise-distance classifiers, four site-prediction classifiers, and one site-only cognitive classifier.
@@ -173,9 +173,9 @@ Private patient-level files remain ignored by Git.
 ## E6 site correction
 
 ```bash
-uv run python HGCN/aim2_site_correction.py check
-uv run python HGCN/aim2_site_correction.py start
-uv run python HGCN/aim2_site_correction.py status
+uv run python HGCN/scripts/aim2_site_correction.py check
+uv run python HGCN/scripts/aim2_site_correction.py start
+uv run python HGCN/scripts/aim2_site_correction.py status
 ```
 
 The runner compares uncorrected Alpha radii with within-site standardization.

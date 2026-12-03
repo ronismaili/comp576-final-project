@@ -1,5 +1,8 @@
 """Safety checks for the E1-E4 classifier experiments. No patient data required."""
 from pathlib import Path
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 import tempfile
 import unittest
 

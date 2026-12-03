@@ -149,7 +149,7 @@ Keep independent replication as the stronger test of a selected cognitive classi
 Local evidence stays in `HGCN/results/aim2_followup/validation_e5_site/`.
 [Observed scores](../results/aim2_followup/validation_e5_site/observed_summary.csv), [permutation results](../results/aim2_followup/validation_e5_site/permutation_summary.csv), and the fixed manifest support this report.
 Patient-level features, labels, predictions, and fitted models remain ignored by Git.
-Use `uv run python HGCN/aim2_followup.py status` to inspect the run state.
+Use `uv run python HGCN/scripts/aim2_followup.py status` to inspect the run state.
 
 ## Method references
 
