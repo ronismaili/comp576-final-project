@@ -4,7 +4,8 @@
 
 Date: 2026-12-02. This page records the experiment proposal.
 Experiments E1 through E4 are complete. See [the separate results](aim2-experiments-1-4.md).
-Experiments E5 through E10 remain proposals.
+E5 pairwise geometry and E6 site diagnostics are complete. See [the follow-up report](aim2-followup-report.md).
+Site correction remains untested. Experiments E7 through E10 remain proposals.
 
 Start with the saved embeddings and the weighted connectivity data. Test a small set of classifiers before training more encoders.
 

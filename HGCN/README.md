@@ -55,6 +55,19 @@ Settings are in `aim2_experiments.yaml`. The runner saves each fit and skips val
 It uses one CPU thread at lower process priority. Results remain exploratory, without permutation inference.
 See [the experiment proposal](wiki/aim2-experiments.md) and [running guide](wiki/operations.md).
 
+## Aim 2 validation and follow-up
+
+```bash
+uv run python HGCN/aim2_followup.py check
+uv run python HGCN/aim2_followup.py start
+uv run python HGCN/aim2_followup.py status
+```
+
+Settings are in `aim2_followup.yaml`. This runner tests pairwise geometry, site diagnostics, and the two selected Alpha classifiers.
+Each permutation scheme uses 1,000 label shuffles. Completed fits and shuffles survive a restart.
+The output folder is `HGCN/results/aim2_followup/validation_e5_site/`.
+See [the completed follow-up report](wiki/aim2-followup-report.md) for results, a figure, and interpretation limits.
+
 ## Run or resume the sweep
 
 ```bash

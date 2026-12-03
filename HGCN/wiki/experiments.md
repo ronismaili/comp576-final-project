@@ -133,3 +133,11 @@ Experiments E1 through E4 completed on 2026-12-02. Their runner uses saved featu
 See [their results](aim2-experiments-1-4.md) for all comparisons and selection limits.
 The remaining proposed experiments have not run.
 See [running and monitoring](operations.md#aim-2-experiments-1-4) for commands and saved evidence.
+
+## Aim 2 validation, geometry, and site follow-up
+
+The follow-up completed on 2026-12-02. It used a separate runner and preserved the earlier experiments.
+See [the report](aim2-followup-report.md) for the completed results, figure, and limits.
+The fixed plan includes E5 pairwise geometry, E6 site diagnostics, and permutation validation of both selected Alpha gradient-boosting procedures.
+The run uses 1,000 shuffles per permutation scheme and saves each completed shuffle.
+See [running and monitoring](operations.md#aim-2-validation-and-follow-up) for commands and interpretation limits.

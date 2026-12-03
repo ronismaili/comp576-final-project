@@ -1,0 +1,15 @@
+# Freeze this plan before new follow-up results. Earlier experiments remain unchanged.
+base_config: HGCN/aim2_experiments.yaml
+previous_run: HGCN/results/aim2_experiments/exp1_4
+output_root: HGCN/results/aim2_followup/validation_e5_site
+threads: 1
+seed: 0
+n_permutations: 1000
+permutation_seed: 10000
+permutation_schemes: [within_site_fold, within_site]
+primary_scheme: within_site_fold
+# 8 original baseline rows + 24 E1-E4 rows - 2 duplicate forests
+# + 1 training-selected procedure + 2 E5 procedures + 1 site-only MoCA procedure.
+reported_moca_family_size: 34
+bootstrap_samples: 2000
+validation_targets: [E4_radii_alpha_hgb, E4_graph_alpha_hgb]

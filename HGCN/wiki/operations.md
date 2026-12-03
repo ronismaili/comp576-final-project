@@ -143,3 +143,29 @@ Outputs stay in `HGCN/results/aim2_experiments/exp1_4/`:
 The run includes the original forests as reproduction checks.
 It tests E1 through E4 from the [proposal](aim2-experiments.md).
 It does not run permutation inference. Do not treat an exploratory maximum as a validated improvement.
+
+## Aim 2 validation and follow-up
+
+```bash
+uv run python HGCN/aim2_followup.py check
+uv run python HGCN/aim2_followup.py start
+uv run python HGCN/aim2_followup.py status
+```
+
+The fixed plan contains two pairwise-distance classifiers, four site-prediction classifiers, and one site-only cognitive classifier.
+All use the existing patient folds and original baseline encoders.
+Scaling, PCA, and classifier settings use inner training splits.
+Site-prediction scores measure recording-site information. They do not measure cognitive classification.
+
+The runner also validates the two selected Alpha gradient-boosting procedures.
+Its primary shuffle preserves labels within each site and outer fold.
+Its sensitivity shuffle preserves labels within site only, matching the earlier shared protocol.
+Each scheme contains 1,000 shuffles. Every shuffle refits both fixed classifiers.
+The analysis adjusts their balanced-accuracy p-values across 34 distinct reported MoCA procedures.
+It does not rerun the complete 24-procedure selector in every shuffle.
+
+The runner uses one CPU thread at lower process priority.
+It saves every completed shuffle with an integrity checksum. A restart reuses valid completed work.
+Outputs stay under `HGCN/results/aim2_followup/validation_e5_site/`.
+The folder contains the fixed manifest, observed scores, permutation scores, status, logs, and a report after completion.
+Private patient-level files remain ignored by Git.
