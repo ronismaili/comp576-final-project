@@ -68,6 +68,19 @@ Each permutation scheme uses 1,000 label shuffles. Completed fits and shuffles s
 The output folder is `HGCN/results/aim2_followup/validation_e5_site/`.
 See [the completed follow-up report](wiki/aim2-followup-report.md) for results, a figure, and interpretation limits.
 
+## E6 site correction
+
+```bash
+uv run python HGCN/aim2_site_correction.py check
+uv run python HGCN/aim2_site_correction.py start
+uv run python HGCN/aim2_site_correction.py status
+```
+
+This fixed comparison tests training-only within-site standardization of Alpha radii.
+It preserves the classifier, patient folds, original encoders, and earlier results.
+Settings are in `aim2_site_correction.yaml`. Completed classifier fits and permutation rounds survive a restart.
+See [the E6 report](wiki/aim2-site-correction-report.md) for the completed comparison and its limits.
+
 ## Run or resume the sweep
 
 ```bash

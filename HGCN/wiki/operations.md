@@ -169,3 +169,25 @@ It saves every completed shuffle with an integrity checksum. A restart reuses va
 Outputs stay under `HGCN/results/aim2_followup/validation_e5_site/`.
 The folder contains the fixed manifest, observed scores, permutation scores, status, logs, and a report after completion.
 Private patient-level files remain ignored by Git.
+
+## E6 site correction
+
+```bash
+uv run python HGCN/aim2_site_correction.py check
+uv run python HGCN/aim2_site_correction.py start
+uv run python HGCN/aim2_site_correction.py status
+```
+
+The runner compares uncorrected Alpha radii with within-site standardization.
+Each outer fold supplies its own correction parameters from training patients only.
+The test patient uses the saved parameters for the known recording site. MoCA labels never enter the correction fit.
+The classifier settings and patient folds remain fixed. This comparison does not tune settings.
+
+Two additional matched classifiers measure residual site separation before and after correction.
+They use site-aware preprocessing. Their scores do not describe blind prediction of an unknown site.
+
+The corrected cognitive classifier uses 1,000 shuffles per scheme.
+The runner reuses the checked reference null from the earlier follow-up and adjusts p-values across 35 reported MoCA procedures.
+Each new shuffle has a saved integrity record. A restart reuses valid completed fits and shuffles.
+The process uses one CPU thread at lower priority.
+Outputs stay under `HGCN/results/aim2_site_correction/alpha_radii/`.

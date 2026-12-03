@@ -141,3 +141,14 @@ See [the report](aim2-followup-report.md) for the completed results, figure, and
 The fixed plan includes E5 pairwise geometry, E6 site diagnostics, and permutation validation of both selected Alpha gradient-boosting procedures.
 The run uses 1,000 shuffles per permutation scheme and saves each completed shuffle.
 See [running and monitoring](operations.md#aim-2-validation-and-follow-up) for commands and interpretation limits.
+
+## E6: training-only site standardization
+
+The fixed E6 comparison completed on 2026-12-02.
+It used the same Alpha radii, encoders, classifier settings, and patient folds before and after correction.
+The observed cognitive score changed from 69.1% to 60.0% balanced accuracy.
+The paired interval included zero. The comparison does not support adopting this correction.
+
+The run completed 1,000 shuffles per scheme, using the checked earlier reference null.
+The audit verified correction parameters, saved fits, permutation records, and paired calculations.
+See [the E6 report](aim2-site-correction-report.md) for the figure, results, and interpretation limits.
