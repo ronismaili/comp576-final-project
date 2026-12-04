@@ -1,0 +1,28 @@
+{
+  "task": "current_reg",
+  "family": "tfm_tabicl",
+  "n_perm": 200,
+  "jobs": 2,
+  "device": "cuda",
+  "specs": [
+    "subnet_alpha|tabicl",
+    "subnet_ab|tabicl",
+    "graph_alpha|tabicl",
+    "fhnn_tan|tabicl",
+    "pca20_edges_alpha|tabicl"
+  ],
+  "seed": 0,
+  "info": {
+    "package": "tabicl",
+    "version": "2.2.0",
+    "model": "TabICL v2 regressor (TabICLRegressor)",
+    "checkpoint": "hf://jingang/TabICL/tabicl-regressor-v2-20260212.ckpt",
+    "license": "BSD-3-Clause (code and checkpoint, soda-inria/tabicl)",
+    "n_estimators": 8,
+    "settings": "library defaults; random_state=seed; device from --device; weights cached once per process"
+  },
+  "python": "3.11.18",
+  "torch": "2.6.0+cu124",
+  "gpu": "Quadro RTX 5000",
+  "minutes": 108.25
+}

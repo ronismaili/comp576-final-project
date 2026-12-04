@@ -32,6 +32,8 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Callable
 
+from src.aim2_outputs import SOURCES, estimate_complete, metrics_complete
+
 ROOT = Path(__file__).resolve().parent
 SCRIPTS = ROOT / "scripts"
 CONFIG = ROOT / "config" / "study_config.yaml"
@@ -76,6 +78,11 @@ def winner(band: str) -> str | None:
 
 def exists(*paths: Path) -> Callable[[], bool]:
     return lambda: all(p.exists() for p in paths)
+
+
+def estimate_done(directory: Path, task: str, estimate: str, summary: Path) -> Callable[[], bool]:
+    predictions = directory / SOURCES[estimate].format(task=task)
+    return lambda: estimate_complete(summary, predictions, estimate, task)
 
 
 def newer_than(path: Path, ref: Path) -> Callable[[], bool]:
@@ -147,19 +154,20 @@ def build_steps(bands: list[str], workers: int) -> list[Step]:
             Step(f"aim1_eval{tag}", py("aim1_eval.py", *band_args(band)), exists(r1 / "aim1_fhnn_summary.csv")),
             Step(f"aim1_threshold_metrics{tag}", py("aim1_threshold_metrics.py", *band_args(band)),
                  exists(r1 / "aim1_threshold_metrics.csv")),
-            Step(f"aim2_embed{tag}", py("aim2_embed.py", *band_args(band)), exists(r2 / "aim2_embed_summary.json")),
+            Step(f"aim2_embed{tag}", py("aim2_embed.py", *band_args(band)),
+                 exists(r2 / "aim2_embed_summary.json", INTERIM / f"aim2_embeddings_{t}.npz")),
         ]
         for task in TASKS:
             steps += [
                 Step(f"aim2_classify_{task}{tag}", py("aim2_classify.py", "--task", task, *band_args(band)),
-                     exists(r2 / f"aim2_fhnn_summary_{task}.csv")),
-                Step(f"aim2_threshold_metrics_{task}{tag}", py("aim2_threshold_metrics.py", "--task", task,
-                                                               *band_args(band)),
-                     exists(r2 / f"aim2_threshold_metrics_{task}.csv")),
+                     estimate_done(r2, task, "protocol", r2 / f"aim2_fhnn_summary_{task}.csv")),
                 Step(f"aim2_tune_{task}{tag}", py("aim2_tune.py", "--task", task, *band_args(band)),
-                     exists(r2 / "tune" / f"{task}_best.csv"), "exhaustive grid (optimistic)"),
+                     estimate_done(r2, task, "grid_best", r2 / "tune" / f"{task}_best.csv"), "exhaustive grid (optimistic)"),
                 Step(f"aim2_tune_nested_{task}{tag}", py("aim2_tune.py", "--task", task, "--nested", *band_args(band)),
-                     exists(r2 / "tune" / f"{task}_nested.csv"), "nested check"),
+                     estimate_done(r2, task, "nested", r2 / "tune" / f"{task}_nested.csv"), "nested check"),
+                Step(f"aim2_threshold_metrics_{task}{tag}", py("aim2_threshold_metrics.py", "--task", task,
+                                                               "--require-complete", *band_args(band)),
+                     lambda d=r2, task=task: metrics_complete(d, task)),
             ]
             for feats in ("subnet_means", "subnet_regions"):
                 steps.append(Step(f"aim2_classify_{task}_{feats}{tag}",
@@ -175,8 +183,9 @@ def build_steps(bands: list[str], workers: int) -> list[Step]:
             Step(f"plot_sweep_curves_winner{tag}", [], lambda f=fig, b=band: (winner(b) is not None and
                  (f / f"sweep_{winner(b)}_S2_curves.png").exists()), extra={"winner_plot": band}),
             Step(f"wiki_aim2{tag}", py("aim2_wiki_build.py", t),
-                 newer_than(ROOT / "deep_learning_wiki" / "wiki" / "results" / f"results-aim2-{t}.md",
-                            r2 / "aim2_fhnn_summary_moca6m.csv"), "rebuilds the wiki results page"),
+                 lambda d=r2, page=ROOT / "deep_learning_wiki" / "wiki" / "results" / f"results-aim2-{t}.md":
+                 page.is_file() and all(newer_than(page, d / f"aim2_threshold_metrics_{task}.csv")() for task in TASKS),
+                 "rebuilds the wiki results page"),
         ]
     steps.append(Step("wiki_aim2_subnetworks", py("aim2_subnet_wiki_build.py"),
                       newer_than(ROOT / "deep_learning_wiki" / "wiki" / "results" / "results-aim2-subnetworks.md",

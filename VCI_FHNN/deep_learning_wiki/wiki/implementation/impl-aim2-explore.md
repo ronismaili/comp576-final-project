@@ -2,8 +2,8 @@
 title: "Implementation: Aim 2 Exploratory Models (aim2_explore.py)"
 type: implementation
 sources: [fhnn-vci-code]
-tags: [final-project, implementation, aim2, exploratory, plv, cpm, riemannian, graph-metrics, permutation, maxT]
-updated: 2026-11-28
+tags: [final-project, implementation, aim2, exploratory, plv, cpm, riemannian, graph-metrics, permutation, maxT, tabular-foundation-models]
+updated: 2026-11-29
 ---
 
 # Implementation: Aim 2 Exploratory Models
@@ -170,6 +170,41 @@ A self-paced Claude Code `/loop` (user request) ran the model search for the two
 - The loop added family `extra` after it knew the `base` and `new` results, so this family is exploratory too.
 - The ledger keeps the max-T p of one family. `loop_summary.md` and [[results-aim2-explore]] give the joint max-T p over all families.
 
+## Tabular foundation models (`aim2_tfm.py`, 2026-11-29)
+Six pretrained tabular foundation models (TFMs) for `current_reg` and `moca6m` (user request, 2026-11-29). A TFM predicts by in-context learning: `fit()` keeps the training rows and `predict()` does one forward pass. There is no fine-tuning and no inner-CV grid: library defaults, seed 0. The models were chosen after the `base`, `new` and `extra` results were known, so they are exploratory. Results: [[results-aim2-tfm]].
+
+**Protocol.** `scripts/aim2_tfm.py` uses the subjects, outer folds, target standardisation, cut (prediction < 25.5 = impaired), metrics and permutation seeds (20000 + i, within site) of `aim2_explore.py`. It imports `build_features`, `get_X` and `CUT` from `aim2_explore.py`, so the features are the same. A check adapter (`tfm_models/_ridge_check.py`, standardise → ridge alpha 100) on `fhnn_tan` gave the same values as FHNN M4. This is only a harness check, not a result.
+
+**Feature sets.** TFMs are made for at most a few hundred features, so the 4005 raw edges are not used directly: `subnet_alpha`, `subnet_ab`, `graph_alpha`, `fhnn_tan`, and `pca20_edges_alpha` (standardise → PCA(20) of the alpha edges, both fitted on the training rows of each fold).
+
+**Adapters.** One module for each model in `scripts/tfm_models/<name>.py`, with `INFO` (package, version, checkpoint, license; copied to the run JSON) and `make_regressor(seed, device)`. Weights come only from the official repository of each model. No cloud inference API is used (the data stays on this machine).
+
+| Adapter | Model | Notes |
+|---|---|---|
+| `tabpfn` | TabPFN v2 regressor | v2 weights, because the newer package default is gated |
+| `tabicl` | TabICL v2 regressor | library defaults (8 estimators) |
+| `mitra` | Mitra (AutoGluon) | pure in-context mode, no fine-tuning |
+| `tabdpt` | TabDPT 1.3 | |
+| `limix` | LimiX-16M | source install with work-arounds (see [[results-aim2-tfm-limix]]) |
+| `tabfm` | Google TabFM 1.0 | 2 ensemble members instead of 32 (shared-GPU memory), `--jobs 1` |
+
+Each model page ([[results-aim2-tfm]]) lists the exact version, checkpoint, license and every change from the defaults.
+
+**Environments.** One conda env for each model, cloned from `tfm-base` (Python 3.11, torch 2.6.0+cu124): `C:\Users\yvakilna\envs\tfm-<model>`. Do not run `aim2_tfm.py` in `vci-fhnn` (its torch build is broken on this machine).
+
+**Statistics.** `perm_p` and `maxT_p` (over the 5 feature sets of one model) as in `aim2_explore.py`. `maxT_all_p` joins the null with the `base`, `new` and `extra` nulls of the task (needs 200 shuffles). The wiki builder also joins the nulls of all six TFMs: `maxT p (joint)` covers every explore and TFM model of the task, and `maxT p (brain)` drops the `resid` models, which use the 1-month MoCA.
+
+**Runs.** Each model ran as a detached PowerShell process (`C:\Users\yvakilna\tfm_smoke\<model>\run_full.ps1`), so that a restart of the Claude Code session does not stop it. The runner does `current_reg`, then `moca6m`, and skips a task whose summary file exists. All six ran at the same time on the shared GPU (Quadro RTX 5000, 16 GB), with 2 permutation workers (TabFM `current_reg`: 1, with one retry after a CUDA out-of-memory error). One task took 1.0–3.0 hours (TabFM `current_reg`: 6.7 hours). TabFM `moca6m` ran later from a second runner (`run_moca6m.ps1`, 2 workers), in parallel with `current_reg`, when the GPU had free memory.
+
+```text
+C:\Users\yvakilna\envs\tfm-<model>\python.exe -u scripts/aim2_tfm.py --model <model> --task <task> [--n-perm 200] [--jobs 2] [--device cuda]
+conda run -n vci-fhnn python -X utf8 scripts/aim2_tfm_wiki_build.py [--dry-run]     # rebuild the TFM pages
+```
+
+**Output** (`results/aim2/explore/`): `explore_summary_<task>_tfm_<model>.csv`, `explore_perm_null_<task>_tfm_<model>.csv`, `explore_run_<task>_tfm_<model>.json`, `explore_<task>_tfm_<model>_stdout.txt`, and `explore_predictions_<task>_tfm_<model>.csv` (LOCAL ONLY: subject keys).
+
+**Wiki pages.** `scripts/aim2_tfm_wiki_build.py` writes one page for each model (`results-aim2-tfm-<model>.md`) and the hub [[results-aim2-tfm]]. The model notes are in `MODEL_NOTES` in the script. Edit them there, not in the pages.
+
 ## Figure
 `scripts/plot_aim2_best_bars.py` makes `figures/aim2_best_results_bars.png` and `.pdf`.
 - Two panels: the 1-month class (`current`, plus the best `current_reg` model) and the 6-month class (`moca6m`).
@@ -184,4 +219,4 @@ conda run -n vci-fhnn python -X utf8 scripts/plot_aim2_best_bars.py [--out figur
 ```
 
 ## Related
-[[impl-overview]] · [[impl-aim2]] · [[impl-aim2-tune]] · [[results-aim2-explore]] · [[brain-network-graph-metrics]] · [[functional-subnetwork-definitions]] · [[small-sample-evaluation]]
+[[impl-overview]] · [[impl-aim2]] · [[impl-aim2-tune]] · [[results-aim2-explore]] · [[results-aim2-tfm]] · [[brain-network-graph-metrics]] · [[functional-subnetwork-definitions]] · [[small-sample-evaluation]]

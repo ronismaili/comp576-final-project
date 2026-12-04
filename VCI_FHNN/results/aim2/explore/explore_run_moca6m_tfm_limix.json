@@ -1,0 +1,31 @@
+{
+  "task": "moca6m",
+  "family": "tfm_limix",
+  "n_perm": 200,
+  "jobs": 2,
+  "device": "cuda",
+  "specs": [
+    "subnet_alpha|limix",
+    "subnet_ab|limix",
+    "graph_alpha|limix",
+    "fhnn_tan|limix",
+    "pca20_edges_alpha|limix"
+  ],
+  "seed": 0,
+  "info": {
+    "package": "LimiX (ldm-limix 2.0.0 source, github.com/limix-ldm-ai/LimiX, v1_0 inference path)",
+    "code_commit": "2fb28fb727859f3f3e558e6632c068491e9097b8",
+    "checkpoint": "stable-ai/LimiX-1_16M/LimiX-1_16M.ckpt @ 3a7c18ac7876fa0f4418cc077abc12630c4fefbf",
+    "checkpoint_sha256": "0862b8aacc4669ead009ad418c83d33c143396b7aeec069e7d0d667aa70a168a",
+    "license": "Stable AI Technology Co., Ltd. License v1.0 (Apache-2.0 derived, plus Section 10 attribution and model-naming terms; HF card license_name limix-1-16m-license-v1.0). Internal research use does not trigger Section 10.",
+    "config": "ldm_limix/config/reg_default_noretrieval.json (no retrieval, 8 ensemble members)",
+    "settings": "LimiXPredictor defaults: mix_precision=True, outlier_remove_std=12, softmax_temperature=0.9, regression_decoder_type set by the checkpoint, seed=0 (harness SEED), task_type='Regression'",
+    "non_default": "triton stub + plain-PyTorch RMSNorm (same math as the triton kernel); torch SDPA attention (no flash-attn); disk-cache folder creation disabled; Python 3.11 / torch 2.6.0+cu124 instead of the recommended 3.12 / 2.9.1; checkpoint = 2026 re-release LimiX-1_16M (see docstring)",
+    "target": "the harness passes a standardised y; LimiX v1_0 regression predicts on the y scale it is given",
+    "speed": "ensemble size kept at the default 8. The Yeo-Johnson lambda search of the 4 power members (about 2/3 of the time) is memoised by exact column bytes; outputs are bit-identical (checked). Timing check (current_reg, 4 shuffles, 2 jobs, shared GPU): 124 s for the 5 feature sets, about 1 min per warm shuffle and worker, so about 1.5-2 h per task with 200 shuffles; no need to lower the ensemble size"
+  },
+  "python": "3.11.18",
+  "torch": "2.6.0+cu124",
+  "gpu": "Quadro RTX 5000",
+  "minutes": 69.76
+}
