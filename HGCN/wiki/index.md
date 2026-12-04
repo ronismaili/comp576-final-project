@@ -20,6 +20,7 @@ Use the [experiment-order table](../README.md#experiment-order) to match each st
 | [Final findings](00_final_results_summary.md) | Completed results, team context, uncertainty, and limits |
 | [What we tested and why](00_results_explained.md) | Plain-language guide to the model, splits, readouts, and E1-E11 |
 | [Aim 1 final evaluation](A1_04_final_evaluation_results.md) | Selected checkpoints, test scores, paired intervals, and sites |
+| [Delta-band Aim 1 follow-up](A1_05_delta_band_results.md) | Five-fold common baseline, graph references, and band comparison |
 | [Aim 2 final findings](A2_01_final_evaluation_results.md) | Original readouts, matched controls, 1,000 shuffles, and Holm correction |
 | [Progress report](00_progress_report.md) | Work completed, results, limits, and next steps |
 | [Data and evaluation](00_data_evaluation_pipeline.md) | Shared preprocessing, patient folds, edge splits, and Aim 2 inputs |

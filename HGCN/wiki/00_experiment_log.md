@@ -169,3 +169,11 @@ Every fixed procedure completed 1,000 within-site target-label shuffles. Holm co
 Independent prediction replay, saved-round checks, and restart checks passed. All 45 HGCN tests passed.
 Final local outputs are under `results/final_evaluation/aim1/` and `results/final_evaluation/aim2/`.
 These ignored artifacts contain patient-level evidence. Shared reports contain aggregate results only.
+
+## A1_05: Delta frequency-band extension
+
+The fixed Delta baseline completed five patient folds with seed zero. Source files define Delta as 2–4 Hz.
+The experiment reused the shared patients, graph density, split rules, and common HGCN settings.
+Its isolated preparation preserved the shared Alpha and Theta inputs.
+VCI ROC-AUC reached 0.9540, with AP 0.9527. The group template remained stronger.
+See the [Delta report](A1_05_delta_band_results.md) for cohort results, uncertainty, checks, and commands.

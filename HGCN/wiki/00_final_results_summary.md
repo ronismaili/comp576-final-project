@@ -34,6 +34,9 @@ Its paired intervals included zero. It did not test augmentation under the later
 These partitions informed earlier development. The final scores describe a follow-up comparison, rather than a new untouched evaluation population.
 [Aim 1 report](A1_04_final_evaluation_results.md) contains paired intervals, site results, checks, and complete cohort tables.
 
+The later [Delta-band follow-up](A1_05_delta_band_results.md) reached 0.9540 VCI ROC-AUC with the common baseline settings.
+Delta did not receive a sweep or cognitive-classification evaluation.
+
 ## Aim 2: classifying cognitive categories
 
 We retained 71 VCI patients, the one-month MoCA cutoff, and the original five patient folds.
