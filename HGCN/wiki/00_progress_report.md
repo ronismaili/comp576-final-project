@@ -2,18 +2,29 @@
 
 [Wiki home](index.md) | [Progress report](00_progress_report.md)
 
-Snapshot: **2026-12-03 02:39 CST**.
+Snapshot: **2026-12-03 17:36 CST**.
 
 ## Main findings
 
-HGCN predicts hidden edges well in the aligned baseline.
-The group template still performs better.
-Adding MCI training graphs shows no clear benefit in the controlled comparison.
-The initial cognitive-classification results remain close to chance.
+Aim 1 selected-checkpoint evaluation and the fixed Aim 2 analysis are complete.
+Tuned VCI ROC-AUC reached **0.9617 for Alpha** and **0.9575 for Theta**. The group template remained stronger.
+The controlled MCI augmentation comparison showed no clear benefit under baseline settings.
 
-The validation-only sweep completed 390 jobs with zero failures. Selected-checkpoint test evaluation remains pending.
-E1 through E10 exploratory comparisons are complete. See the [encoder comparison summary](A2_E7_10_encoder_comparison_results.md).
-The original M1-M4 suite retains its 20-permutation pilot. Later selected-classifier validation used 1,000 shuffles per scheme.
+No fixed HGCN readout exceeded the within-site label-shuffle null after Holm correction.
+The final suite completed 1,000 within-site shuffles for 16 procedure/band cells, including matched raw and degree controls.
+E1-E11 remain completed exploratory comparisons.
+
+Read the [final findings](00_final_results_summary.md) and [plain-language explanation](00_results_explained.md) first.
+The tables below retain the earlier baseline and pilot evidence.
+
+## E11: Theta density stability
+
+The original 20% density lead did not persist across new encoder seeds 1 and 2.
+Both densities averaged **48.7% balanced accuracy** across those seeds. The paired change was zero, with a 95% interval of -11.7 to +12.2 percentage points.
+The fixed three-seed ensemble reached 55.7% at 20% density and 50.5% at 5%. Its improvement interval included zero.
+
+JHU and UTH effects differed. The [E11 report](A2_E11_theta_density_stability_results.md) gives seed, ensemble, and site results.
+This stability check weakens the original density lead. It does not justify changing the default density.
 
 ## Work completed
 
@@ -42,7 +53,7 @@ The table includes both cohorts to match Yash's combined comparison.
 | Common neighbors | 0.9171 | 0.9119 | 0.9217 | 0.9172 |
 | Adamic-Adar | 0.9183 | 0.9181 | 0.9230 | 0.9236 |
 
-VCI-only HGCN test ROC-AUC is **0.9456 for Alpha** and **0.9508 for Theta**.
+On VCI test recordings, baseline HGCN ROC-AUC is **0.9456 for Alpha** and **0.9508 for Theta**.
 These scores measure connection prediction, not cognitive-classification accuracy.
 
 We trained HGCN and recomputed the three simple references with Yash's helpers.
@@ -114,7 +125,7 @@ All pilot Holm-adjusted p-values are at least 0.7619.
 These results do not establish reliable classification above chance.
 
 An always-normal rule reaches 59.2% ordinary accuracy but only 50% balanced accuracy.
-The pilot includes 20 within-site permutations. The planned final budget is 1,000.
+The historical pilot includes 20 within-site permutations. The [final analysis](A2_01_final_evaluation_results.md) completed 1,000 and added matched controls.
 Its encoders come from the original baseline, not the augmentation arms or sweep winners.
 
 ## Completed validation-only sweep
@@ -130,19 +141,17 @@ These are validation results after a search. They are not test scores.
 The [experiment record](00_experiment_log.md) explains the search budget and ranking.
 The [live generated report](../results/sweep/main/report/report.md) contains the saved details.
 
-## Remaining work
+## Final evaluation and reporting
 
-1. Evaluate the selected Aim 1 checkpoints on the existing test partitions as a follow-up comparison.
-2. Agree on the shared final results table and report each method's computational budget.
-3. Fix the final Aim 2 evaluation procedure before further statistical claims.
-4. Include label-dependent selection and the expanded comparison family in that inference plan.
+The [Aim 1 final report](A1_04_final_evaluation_results.md) records completed test scoring and independent checkpoint replay.
+The [Aim 2 final report](A2_01_final_evaluation_results.md) records completed controls, 1,000 shuffles, and independent inference checks.
+Both stages passed restart checks without changing saved fits or rounds.
 
-The [E7-E10 summary](A2_E7_10_encoder_comparison_results.md) records completed encoder experiments and their limits.
-The raw-connectivity classification controls and selected Alpha permutation validation are already complete.
-The original M1-M4 pilot does not replace a final 1,000-permutation analysis of a chosen procedure.
+The [final overview](00_final_results_summary.md) includes descriptive archived FHNN and Euclidean GCN comparisons.
+The team still needs to agree on its shared narrative and insert the aggregate findings into its final deliverables.
+No additional model search is necessary to report the completed HGCN work.
 
-New Aim 2 encoders need selection that excludes each outer evaluation fold.
-A global Aim 1 sweep winner cannot simply replace the fold-specific Aim 2 encoders.
+The original global sweep winners remain separate from fold-specific clinical encoders.
 The [pipeline page](00_data_evaluation_pipeline.md) explains this boundary.
 
 ## Sources

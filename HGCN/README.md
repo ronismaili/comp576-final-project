@@ -2,14 +2,14 @@
 
 HGCN learns embeddings of MEG brain graphs for link prediction and one-month MoCA classification.
 
-Start with the [progress report](wiki/00_progress_report.md) or [wiki](wiki/index.md).
-They explain the baseline, MCI comparison, Aim 2 studies, and completed validation-only sweep.
-See the [E7-E10 results summary](wiki/A2_E7_10_encoder_comparison_results.md) for the completed encoder comparisons.
-See the [Aim 2 experiment proposal](wiki/A2_E1_10_experiment_plan.md) for planned classification improvements.
+Start with the [final findings](wiki/00_final_results_summary.md) and [plain-language explanation](wiki/00_results_explained.md).
+Aim 1 selected-checkpoint evaluation and Aim 2's fixed 1,000-permutation analysis are complete.
+The [wiki](wiki/index.md) links the detailed reports, earlier experiments, and their limits.
 
 ## Experiment order
 
 `A1` means Aim 1: link prediction. `A2` means Aim 2: cognitive classification.
+
 `E` numbers match the [experiment proposal](wiki/A2_E1_10_experiment_plan.md). Underscores keep Python imports valid.
 Scripts and configs share a stem. Experiment result reports add `_results`. General support documents use `00_`.
 Saved result folders retain their recorded names and integrity records.
@@ -19,6 +19,7 @@ Saved result folders retain their recorded names and integrity records.
 | A1_01 | Link-prediction baseline | `A1_01_link_prediction` ([script](scripts/A1_01_link_prediction.py), [config](config/A1_01_link_prediction.yaml)) | [Report](wiki/00_progress_report.md) |
 | A1_02 | VCI-only versus MCI augmentation | `A1_02_mci_augmentation` ([script](scripts/A1_02_mci_augmentation.py), [config](config/A1_02_mci_augmentation.yaml)) | [Report](wiki/00_progress_report.md) |
 | A1_03 | Link-prediction hyperparameter sweep | `A1_03_hyperparameter_sweep` ([script](scripts/A1_03_hyperparameter_sweep.py), [config](config/A1_03_hyperparameter_sweep.yaml)) | [Report](wiki/00_experiment_log.md) |
+| A1_04 | Final selected-checkpoint test evaluation | `A1_04_final_evaluation` ([script](scripts/A1_04_final_evaluation.py), [config](config/A1_04_final_evaluation.yaml)) | [Report](wiki/A1_04_final_evaluation_results.md) |
 | A2_00 | Original MoCA classification baseline | `A2_00_moca_baseline` ([script](scripts/A2_00_moca_baseline.py), [config](config/A2_00_moca_baseline.yaml)) | [Report](wiki/00_progress_report.md) |
 | A2_E1_4 | Classifiers, thresholds, band fusion, and PLV features | `A2_E1_4_classifier_comparison` ([script](scripts/A2_E1_4_classifier_comparison.py), [config](config/A2_E1_4_classifier_comparison.yaml)) | [Report](wiki/A2_E1_4_classifier_comparison_results.md) |
 | A2_E5_6 | Permutation validation, pairwise geometry, and site diagnostics | `A2_E5_6_validation` ([script](scripts/A2_E5_6_validation.py), [config](config/A2_E5_6_validation.yaml)) | [Report](wiki/A2_E5_6_validation_results.md) |
@@ -27,10 +28,13 @@ Saved result folders retain their recorded names and integrity records.
 | A2_E8 | Embedding dimensions | `A2_E8_embedding_dimensions` ([script](scripts/A2_E8_embedding_dimensions.py), [config](config/A2_E8_embedding_dimensions.yaml)) | [Report](wiki/A2_E8_embedding_dimensions_results.md) |
 | A2_E9 | Supervised fine tuning | `A2_E9_supervised_fine_tuning` ([script](scripts/A2_E9_supervised_fine_tuning.py), [config](config/A2_E9_supervised_fine_tuning.yaml)) | [Report](wiki/A2_E9_supervised_fine_tuning_results.md) |
 | A2_E10 | Contrastive pretraining | `A2_E10_contrastive_pretraining` ([script](scripts/A2_E10_contrastive_pretraining.py), [config](config/A2_E10_contrastive_pretraining.yaml)) | [Report](wiki/A2_E10_contrastive_pretraining_results.md) |
+| A2_E11 | Theta density across training seeds | `A2_E11_theta_density_stability` ([run](scripts/A2_E11_theta_density_stability_run.py), [source](scripts/A2_E11_theta_density_stability.py), [config](config/A2_E11_theta_density_stability.yaml)) | [Report or protocol](wiki/A2_E11_theta_density_stability_results.md) |
+| A2_01 | Final original readouts, matched controls, and 1,000 shuffles | `A2_01_final_evaluation` ([script](scripts/A2_01_final_evaluation.py), [config](config/A2_01_final_evaluation.yaml)) | [Report](wiki/A2_01_final_evaluation_results.md) |
 
 Start with [data exploration](notebooks/00_data_exploration.ipynb). The table groups the logical study stages.
 The sweep and Aim 2 comparisons can run independently. The report monitor uses `A1_03_sweep_report.py`.
-The [E7-E10 protocol](wiki/A2_E7_10_execution_protocol.md) fixes the next encoder comparisons.
+The [E7-E10 protocol](wiki/A2_E7_10_execution_protocol.md) records the completed encoder comparisons.
+
 Run them in order. Each runner saves completed folds and accepts `run`, `check`, and `status`.
 Each experiment produces its report before the next experiment starts.
 
@@ -62,12 +66,17 @@ uv run python HGCN/scripts/A2_00_moca_baseline.py
 Their settings are in `config/A1_01_link_prediction.yaml`, `config/A1_02_mci_augmentation.yaml`, and `config/A2_00_moca_baseline.yaml`.
 All three runners support `--check`.
 The augmentation comparison uses identical VCI validation/test patients and edge pairs in both arms.
-The default Aim 2 run uses original baseline encoders and a preliminary 20-permutation budget.
-The planned final permutation budget is 1,000:
+The original Aim 2 runner defaults to a historical 20-permutation pilot.
+The final evaluator completed 1,000 shuffles and added matched raw-PLV and degree controls.
+Use these commands to inspect the completed final stages:
 
 ```bash
-uv run python HGCN/scripts/A2_00_moca_baseline.py --permutations 1000
+uv run python HGCN/scripts/A1_04_final_evaluation.py status
+uv run python HGCN/scripts/A2_01_final_evaluation.py status
 ```
+
+Both final evaluators accept `run` and reuse valid saved results.
+Keep their input, configuration, and source fingerprints unchanged when resuming.
 
 ## Aim 2 experiments 1-4
 

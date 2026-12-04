@@ -1,12 +1,15 @@
 # HGCN project wiki
 
-[Wiki home](index.md) | [Progress report](00_progress_report.md)
+[Wiki home](index.md) | [Final findings](00_final_results_summary.md)
 
 HGCN learns representations of MEG brain graphs. We test hidden-edge prediction, then use the representations to classify one-month MoCA categories.
 
-The baseline, MCI comparison, and E1-E10 exploratory comparisons are complete. The validation-only sweep completed 390 jobs with zero failures.
+Aim 1 final checkpoint evaluation and the fixed Aim 2 analysis are complete.
+The sweep saved 390 jobs. Aim 2 completed 1,000 within-site permutations for 16 fixed procedure/band cells.
 
-Snapshot: **2026-12-03 02:39 CST**. The static pages describe saved results.
+Snapshot: **2026-12-03 17:36 CST**. The static pages describe saved results.
+Start with [final findings](00_final_results_summary.md) and [what we tested and why](00_results_explained.md).
+The E11 stability check did not reproduce the earlier Theta density gain.
 
 Use the [experiment-order table](../README.md#experiment-order) to match each stage with its script, config, and report.
 
@@ -14,6 +17,10 @@ Use the [experiment-order table](../README.md#experiment-order) to match each st
 
 | Page | Purpose |
 |---|---|
+| [Final findings](00_final_results_summary.md) | Completed results, team context, uncertainty, and limits |
+| [What we tested and why](00_results_explained.md) | Plain-language guide to the model, splits, readouts, and E1-E11 |
+| [Aim 1 final evaluation](A1_04_final_evaluation_results.md) | Selected checkpoints, test scores, paired intervals, and sites |
+| [Aim 2 final findings](A2_01_final_evaluation_results.md) | Original readouts, matched controls, 1,000 shuffles, and Holm correction |
 | [Progress report](00_progress_report.md) | Work completed, results, limits, and next steps |
 | [Data and evaluation](00_data_evaluation_pipeline.md) | Shared preprocessing, patient folds, edge splits, and Aim 2 inputs |
 | [Graph ML concepts](00_graph_ml_concepts.md) | Plain explanations of the terms we discussed |
@@ -28,19 +35,22 @@ Use the [experiment-order table](../README.md#experiment-order) to match each st
 | [E8 results](A2_E8_embedding_dimensions_results.md) | Completed encoder comparison, site results, paired differences, and limits |
 | [E9 results](A2_E9_supervised_fine_tuning_results.md) | Completed encoder comparison, site results, paired differences, and limits |
 | [E10 results](A2_E10_contrastive_pretraining_results.md) | Completed encoder comparison, site results, paired differences, and limits |
+| [E11 results](A2_E11_theta_density_stability_results.md) | Completed new-seed and ensemble stability comparison |
+| [E11 protocol](A2_E11_theta_density_stability_protocol.md) | Fixed Theta density comparison across new training seeds |
 | [Running and monitoring](00_running_experiments.md) | Setup, notebooks, background jobs, reports, and Colab considerations |
 
 For live progress, run this command from the repository root:
 
 ```bash
-uv run python HGCN/scripts/A1_03_sweep_report.py status
+uv run python HGCN/scripts/A1_04_final_evaluation.py status
+uv run python HGCN/scripts/A2_01_final_evaluation.py status
 ```
 
 ## Scope and sources
 
 Ron implements HGCN. Yash implements FHNN. Yash proposed that Daniel choose a Euclidean method.
 
-The HGCN results do not establish the status of Daniel's implementation.
+The [final findings](00_final_results_summary.md) also include descriptive comparisons with the saved Euclidean GCN reports.
 The [project description](../../docs/project_description.md) gives the original aims.
 [Yash's wiki](../../VCI_FHNN/deep_learning_wiki/wiki/index.md) gives the broader FHNN record.
 This wiki uses regular Markdown links so it works in the repository and in Obsidian.

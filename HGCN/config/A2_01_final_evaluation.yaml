@@ -1,0 +1,12 @@
+# Final fixed standard-pipeline evaluation. Earlier adaptive experiments stay separate.
+audited_features_config: HGCN/config/A2_E1_4_classifier_comparison.yaml
+feature_run: HGCN/results/aim2/run_c8f0742f0d
+output_root: HGCN/results/final_evaluation/aim2
+bands: [Alpha, Theta]
+models: [M3, M1, M4, M2, raw_RF, raw_SVM, degree_RF, degree_SVM]
+n_permutations: 1000
+permutation_scheme: within_site
+permutation_seed: 10000
+bootstrap_samples: 2000
+workers: 2
+threads_per_worker: 1

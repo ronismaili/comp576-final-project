@@ -2,7 +2,7 @@
 
 [Wiki home](index.md) | [Progress report](00_progress_report.md)
 
-Snapshot: **2026-12-02 20:05 CST**.
+Snapshot: **2026-12-03 17:36 CST**.
 
 ## Development sequence
 
@@ -13,12 +13,14 @@ Snapshot: **2026-12-02 20:05 CST**.
 | Shared-pipeline alignment | Reused prepared graphs, patient folds, edge pairs, loss, normalization, and metrics | Complete for the reported baseline |
 | Aim 1 baseline | Trained five encoders per band with fixed settings | Complete |
 | MCI augmentation | Compared VCI-only training with VCI plus MCI training | Complete |
-| Aim 2 classification | Tried M3, M1, M4, and M2 on frozen baseline embeddings | Observed results complete, inference remains a pilot |
+| Aim 2 classification | Tried M3, M1, M4, and M2 on frozen baseline embeddings | Original pilot complete, superseded by final inference |
 | Meeting visuals | Exported 12 charts, a PDF, and aggregate tables | Complete for the pre-sweep snapshot |
-| Sweep and reporting | Added independent training, recovery of completed jobs, status, and report exports | Training running |
+| Sweep and reporting | Completed 390 training jobs with saved progress and reports | Complete |
+| Aim 1 final evaluation | Scored common and selected checkpoints, audited predictions, and checked restart | Complete |
+| Aim 2 final evaluation | Added matched controls and completed 1,000 within-site shuffles for 16 cells | Complete |
 
 Earlier discussion used eight-dimensional embeddings as examples.
-Those examples are not evidence of a completed dimension comparison.
+E8 later completed a controlled comparison of 2, 4, and 8 intrinsic dimensions.
 The recorded aligned baseline and current sweep use two intrinsic dimensions.
 
 ## Baseline settings
@@ -114,14 +116,15 @@ The report observer reproduced saved metrics and official selections on that tes
 It also excluded incomplete full-stage candidates and avoided duplicate completion events.
 Integration-test scores are not research results.
 
-## What we discussed but did not complete
+## Completed follow-ups and untested options
 
-- GCN and GraphSAGE as Euclidean learning references or model candidates.
-- An embedding-size comparison using 2, 4, 8, and 16 intrinsic dimensions.
-- Additional training seeds and alternative patient summaries.
-- Colab migration and GPU support.
-- Final Aim 2 inference with 1,000 permutations.
-- Raw-connectivity and node-degree classifier comparisons for the HGCN result set.
+E1-E11 completed the classifier, geometry, site, graph-construction, dimension, training-objective, and density-stability studies.
+The final standard-pipeline evaluation added raw-PLV and binary-degree controls and completed the 1,000-permutation budget.
+[Final findings](00_final_results_summary.md) separate those results from exploratory maxima.
+
+GraphSAGE, 16 intrinsic dimensions, Colab migration, and GPU support remain untested in this HGCN implementation.
+The repository now contains a separate Euclidean GCN implementation and archived results.
+The [final comparison](00_final_results_summary.md) reports those archives with their dimensions and budget limits.
 
 The [progress report](00_progress_report.md) contains the current aggregate tables.
 The [running guide](00_running_experiments.md) gives commands and live status.
@@ -131,7 +134,8 @@ The [running guide](00_running_experiments.md) gives commands and live status.
 The [Aim 2 proposal](A2_E1_10_experiment_plan.md) ranks ten experiments using our baseline, Yash's exploratory results, and research papers.
 Experiments E1 through E4 completed on 2026-12-02. Their runner uses saved features and compact classifier comparisons.
 See [their results](A2_E1_4_classifier_comparison_results.md) for all comparisons and selection limits.
-The remaining proposed experiments have not run.
+E5-E10 and the E11 stability follow-up subsequently completed. Their reports retain the fixed comparisons and interpretation limits.
+
 See [running and monitoring](00_running_experiments.md#aim-2-experiments-1-4) for commands and saved evidence.
 
 ## Aim 2 validation, geometry, and site follow-up
@@ -152,3 +156,16 @@ The paired interval included zero. The comparison does not support adopting this
 The run completed 1,000 shuffles per scheme, using the checked earlier reference null.
 The audit verified correction parameters, saved fits, permutation records, and paired calculations.
 See [the E6 report](A2_E6_site_correction_results.md) for the figure, results, and interpretation limits.
+
+## Final HGCN evaluation
+
+The [Aim 1 final report](A1_04_final_evaluation_results.md) evaluated 20 saved checkpoint models across two bands and five folds.
+It retained the official validation selections and left original training records unchanged.
+
+The [Aim 2 final report](A2_01_final_evaluation_results.md) retained original fold-specific encoders and 71 one-month VCI labels.
+It evaluated eight procedures per band, plus majority references, with matched raw and degree controls.
+Every fixed procedure completed 1,000 within-site target-label shuffles. Holm correction covers the 16 fixed procedure/band cells.
+
+Independent prediction replay, saved-round checks, and restart checks passed. All 45 HGCN tests passed.
+Final local outputs are under `results/final_evaluation/aim1/` and `results/final_evaluation/aim2/`.
+These ignored artifacts contain patient-level evidence. Shared reports contain aggregate results only.

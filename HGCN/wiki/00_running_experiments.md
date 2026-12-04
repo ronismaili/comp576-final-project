@@ -162,6 +162,7 @@ Its primary shuffle preserves labels within each site and outer fold.
 Its sensitivity shuffle preserves labels within site only, matching the earlier shared protocol.
 Each scheme contains 1,000 shuffles. Every shuffle refits both fixed classifiers.
 The analysis adjusts their balanced-accuracy p-values across 34 distinct reported MoCA procedures.
+
 It does not rerun the complete 24-procedure selector in every shuffle.
 
 The runner uses one CPU thread at lower process priority.
@@ -191,3 +192,24 @@ The runner reuses the checked reference null from the earlier follow-up and adju
 Each new shuffle has a saved integrity record. A restart reuses valid completed fits and shuffles.
 The process uses one CPU thread at lower priority.
 Outputs stay under `HGCN/results/aim2_site_correction/alpha_radii/`.
+
+## Inspect the completed final evaluations
+
+```bash
+uv run python HGCN/scripts/A1_04_final_evaluation.py status
+uv run python HGCN/scripts/A2_01_final_evaluation.py status
+```
+
+Both stages completed. Their `run` commands check provenance and reuse valid saved work.
+The final Aim 1 results remain separate from the validation-only sweep artifacts.
+The original sweep monitor therefore describes search jobs, rather than the later test evaluation.
+
+```bash
+uv run python HGCN/scripts/A1_04_final_evaluation.py run
+uv run python HGCN/scripts/A2_01_final_evaluation.py run
+```
+
+The Aim 2 evaluator saves every observed fold and every signed permutation round.
+Its fixed protocol uses two low-priority, single-thread workers.
+A restart does not repeat valid completed rounds. Changed frozen inputs or source files stop reuse.
+See [final findings](00_final_results_summary.md) for the completed reports and their interpretation.
