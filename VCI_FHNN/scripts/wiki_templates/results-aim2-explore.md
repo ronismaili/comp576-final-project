@@ -160,4 +160,4 @@ In this run `fhnn_tan|lr` (the same features and model as M4) gives BA 0.503 in 
 - **A possible next step:** name one model (for example `graph_alpha` + one nonlinear model for the 1-month class) before any new run. Then test it alone with repeated CV (other outer folds) and 1000 shuffles, with no correction for 51 to 63 models. A cohort that is not in this data would be a stronger test.
 
 ## Related
-[[results-overview]] · [[impl-aim2-explore]] · [[results-aim2-alpha]] · [[results-aim2-theta]] · [[results-aim2-subnetworks]] · [[impl-aim2]] · [[impl-aim2-tune]] · [[small-sample-evaluation]] · [[brain-network-graph-metrics]] · [[functional-subnetwork-definitions]]
+[[results-overview]] · [[impl-aim2-explore]] · [[results-aim2-tfm]] (tabular foundation models, same protocol) · [[results-aim2-alpha]] · [[results-aim2-theta]] · [[results-aim2-subnetworks]] · [[impl-aim2]] · [[impl-aim2-tune]] · [[small-sample-evaluation]] · [[brain-network-graph-metrics]] · [[functional-subnetwork-definitions]]

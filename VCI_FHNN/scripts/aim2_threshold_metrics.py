@@ -30,12 +30,11 @@ from sklearn.metrics import roc_auc_score
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from src.fhnn_data import band_path, load_config   # noqa: E402
+from src.aim2_outputs import SOURCES, models_for   # noqa: E402
 
 RES = ROOT / "results" / "aim2"   # results/aim2/<band>/ with --band <alternative band>
 CUT26 = 26.0
 METRICS = ["balanced_accuracy", "sensitivity", "specificity", "accuracy", "precision", "npv", "f1_impaired"]
-SOURCES = {"protocol": "aim2_fhnn_predictions_{task}.csv", "nested": "tune/{task}_nested_predictions.csv",
-           "grid_best": "tune/{task}_best_predictions.csv"}
 
 
 def metrics(y: np.ndarray, p: np.ndarray) -> dict:
@@ -99,6 +98,7 @@ def main() -> int:
     global RES
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--task", choices=["current", "moca6m"], required=True)
+    ap.add_argument("--require-complete", action="store_true", help="require all three estimates and their model rows")
     ap.add_argument("--band", default=None, help="alternative band (e.g. Theta); default = the primary band")
     a = ap.parse_args()
     RES = band_path(RES, load_config(), a.band)
@@ -106,9 +106,14 @@ def main() -> int:
     for est, f in SOURCES.items():
         path = RES / f.format(task=a.task)
         if not path.exists():
+            if a.require_complete:
+                sys.exit(f"Missing {est} predictions: {path}")
             print(f"skip {est}: {path} not found")
             continue
-        rows += one_estimate(est, pd.read_csv(path), a.task)
+        estimate_rows = one_estimate(est, pd.read_csv(path), a.task)
+        if a.require_complete and {r["model"] for r in estimate_rows} != models_for(est, a.task):
+            sys.exit(f"Incomplete {est} model predictions: {path}")
+        rows.extend(estimate_rows)
     t = pd.DataFrame(rows)
     t.to_csv(RES / f"aim2_threshold_metrics_{a.task}.csv", index=False)
     pd.set_option("display.width", 250)

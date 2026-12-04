@@ -1,0 +1,34 @@
+{
+  "task": "moca6m",
+  "family": "tfm_tabfm",
+  "n_perm": 200,
+  "jobs": 2,
+  "device": "cuda",
+  "specs": [
+    "subnet_alpha|tabfm",
+    "subnet_ab|tabfm",
+    "graph_alpha|tabfm",
+    "fhnn_tan|tabfm",
+    "pca20_edges_alpha|tabfm"
+  ],
+  "seed": 0,
+  "info": {
+    "package": "tabfm",
+    "version": "1.0.1",
+    "code": "PyPI wheel tabfm 1.0.1 (github.com/google-research/tabfm, Apache-2.0; GitHub main dc64ff2 is newer)",
+    "checkpoint": "google/tabfm-1.0.0-pytorch (subfolder regression, revision 77cb9cc1b4fd3a9c77fbb9552c218200bb4dab83)",
+    "license": "weights: TabFM Non-Commercial License v1.0 (non-commercial use only); code: Apache-2.0",
+    "estimator": "tabfm.TabFMRegressor",
+    "n_estimators": 2,
+    "n_estimators_reason": "default 32 lowered for runtime: shared GPU (6 concurrent runs), target about 5 h per task with --jobs 1 and 200 shuffles",
+    "batch_size": 2,
+    "dtype": "bfloat16 (default of tabfm_v1_0_0_pytorch.load); float16 gives NaN",
+    "random_state": "seed of the harness (0); library default is 42",
+    "non_default": "n_estimators, batch_size = n_estimators, random_state = 0; the main process moves the model to the CPU after each predict()",
+    "inference": "local only (no BigQuery / cloud API)"
+  },
+  "python": "3.11.18",
+  "torch": "2.6.0+cu124",
+  "gpu": "Quadro RTX 5000",
+  "minutes": 103.34
+}

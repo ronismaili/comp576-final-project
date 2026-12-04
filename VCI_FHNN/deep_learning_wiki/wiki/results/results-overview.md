@@ -3,7 +3,7 @@ title: "Results: Overview"
 type: results
 sources: [fhnn-vci-code]
 tags: [final-project, results, overview]
-updated: 2026-11-28
+updated: 2026-11-29
 ---
 
 # Results: Overview
@@ -18,6 +18,7 @@ This folder holds the **results** of the FHNN arm, split by aim and band. The im
 | Aim 2: MoCA classification | [[results-aim2-alpha]] | [[results-aim2-theta]] |
 | Aim 2 with subnetwork features only | [[results-aim2-subnetworks]] (both bands) | |
 | Aim 2 exploratory models (PLV features, other classifiers) | [[results-aim2-explore]] (both bands) | |
+| Aim 2 tabular foundation models (exploratory) | [[results-aim2-tfm]] (alpha + FHNN features) | |
 
 ## Headline numbers
 
@@ -49,6 +50,7 @@ This folder holds the **results** of the FHNN arm, split by aim and band. The im
 - Aim 2: task `current` is at chance in both bands, by BA and by AUC. Task `moca6m` has a weak alpha signal (M4) that theta does not repeat. No model reaches the 1-month MoCA reference.
 - Aim 2 with Baker's subnetworks only ([[results-aim2-subnetworks]]): the alpha `moca6m` M4 signal is stronger on the 52 subnetwork ROIs, but it is the same model and task, and with all 24 alpha tests it would not pass a Bonferroni correction. Theta and task `current` stay at chance.
 - Aim 2 exploratory ([[results-aim2-explore]], 20 model types in three families): no brain-only model passes the family-wise test in any task (lowest max-T p 0.080, `current_reg`). For the 1-month class, the alpha graph metrics with a nonlinear model rank highest, and simple PLV summaries rank above the FHNN embeddings. This is not evidence that PLV beats FHNN, and the best model changes between `current` and `current_reg`. For `moca6m` nothing beats M4, and M4 depends on its ridge grid (BA 0.50 when the grid also has alpha 10³ and 10⁴). No brain model predicts a MoCA score (R² ≤ 0.11), and the brain adds nothing to the 1-month MoCA. Sensitivity, specificity and F1 of the best models, and the bar chart `figures/aim2_best_results_bars.png`: [[results-aim2-explore]] § Best models with all metrics.
+- Aim 2 tabular foundation models ([[results-aim2-tfm]], 6 pretrained models with in-context learning, exploratory): about the same MAE as the best classical models of [[results-aim2-explore]] (no difference ≥ 0.15 MoCA points), and no brain-only row passes the joint max-T test. For `moca6m`, no model reaches the 1-month MoCA alone (MAE 2.12).
 - The two band pages of each aim have the same sections and tables, so they can be compared line by line.
 - **Code review (2026-11-27).** No bug changes a reported number, and no data leak was found. Method notes: the sweep ranking used fixed 0.002 bins, which changed the S1 top 8 but not the winners ([[results-aim1-alpha]] § Sweep); the Aim 1 metric is a mean over graphs, not one AUC over all pairs; the M3 tuning mostly used a Gauss kernel that is not a valid kernel ([[results-aim2-alpha]] § 4).
 

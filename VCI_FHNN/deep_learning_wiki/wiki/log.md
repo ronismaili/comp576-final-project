@@ -525,3 +525,12 @@ Append-only. Each entry starts with `## [YYYY-MM-DD] <op> | <title>` so it can b
 - New section "`/loop` model search (2026-11-27)" in [[impl-aim2-explore]]: goal (at least 15 model types for `current_reg` and `moca6m`), the rules given to the loop, the ledger columns, the steps of each run, a timeline from the session transcript, the result and notes.
 - Correction to the earlier answer: the family `new` jobs were queued 8 minutes before the loop started. The loop waited for them and recorded them. It did not start them. The loop added and started family `extra`.
 - [[results-aim2-explore]] (template, page rebuilt): the introduction says which families came from the loop and links to the new section.
+
+## [2026-11-29] query | Aim 2 tabular foundation models (TFMs)
+- User requests: a literature search for tabular foundation models; then one agent for each model to download the code and test it on the MoCA scores; one wiki page for each model, compared with the current results.
+- Models (official code and weights only, local inference, no cloud API): TabPFN v2, TabICL v2, Mitra (AutoGluon), TabDPT 1.3, LimiX-16M, Google TabFM 1.0 (2 ensemble members instead of 32).
+- New code: `scripts/aim2_tfm.py` (harness with the protocol of `aim2_explore.py`: same subjects, folds, cut, metrics, permutation seeds; feature sets `subnet_alpha`, `subnet_ab`, `graph_alpha`, `fhnn_tan`, `pca20_edges_alpha`), `scripts/tfm_models/<model>.py` (one adapter for each model), `scripts/aim2_tfm_wiki_build.py` (pages). A ridge check adapter on `fhnn_tan` gave the FHNN M4 values. One conda env for each model; detached runners so that a session restart does not stop them.
+- New pages: [[results-aim2-tfm]] (hub with computed main findings) and one page for each model. Joint max-T over the explore families and all TFMs, and a brain-only version without the `resid` models.
+- Result (aggregate): about the same MAE as the best classical models (best `current_reg` 2.69 TabICL vs 2.71; best `moca6m` 2.59 LimiX vs 2.62; no difference ≥ 0.15). No brain-only row passes max-T. `moca6m` stays far from the 1-month MoCA alone (MAE 2.12).
+- All 12 runs (6 models × 2 tasks, 200 shuffles each) ended with no errors (last: TabFM `current_reg`, 6.7 h on 1 worker). The pages were rebuilt with the joint max-T over all six TFMs. TabFM used 2 ensemble members, so it is probably understated.
+- Updated [[impl-aim2-explore]] (§ Tabular foundation models), [[index]], [[results-overview]].

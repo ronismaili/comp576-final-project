@@ -1,0 +1,31 @@
+{
+  "task": "current_reg",
+  "family": "tfm_mitra",
+  "n_perm": 200,
+  "jobs": 2,
+  "device": "cuda",
+  "specs": [
+    "subnet_alpha|mitra",
+    "subnet_ab|mitra",
+    "graph_alpha|mitra",
+    "fhnn_tan|mitra",
+    "pca20_edges_alpha|mitra"
+  ],
+  "seed": 0,
+  "info": {
+    "package": "autogluon.tabular[mitra]",
+    "version": "1.5.0",
+    "checkpoint": "autogluon/mitra-regressor",
+    "checkpoint_revision": "5f277aa8f69042d39d6ac3612aed18bb9279bd95",
+    "license": "Apache-2.0",
+    "n_estimators": 1,
+    "fine_tune": false,
+    "mode": "in-context only: Tab2D.from_pretrained + Preprocessor fitted on all training rows + TrainerFinetune.predict with all training rows as support; no fine-tuning, no bagging, no holdout split, no time limit",
+    "settings": "library defaults otherwise: random_mirror_regression=True, random_mirror_x=True, use_quantile_transformer=False, shuffle_features=False, use_random_transforms=False, precision bfloat16 autocast, max_samples_support 8192, max_samples_query 1024",
+    "non_default": "fine_tune=False (library default True); preprocessor fitted on all training rows instead of a random 80% split; np.random seeded with seed before each fit"
+  },
+  "python": "3.11.18",
+  "torch": "2.6.0+cu124",
+  "gpu": "Quadro RTX 5000",
+  "minutes": 121.71
+}

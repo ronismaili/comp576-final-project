@@ -1,0 +1,38 @@
+{
+  "task": "current_reg",
+  "family": "tfm_tabdpt",
+  "n_perm": 200,
+  "jobs": 2,
+  "device": "cuda",
+  "specs": [
+    "subnet_alpha|tabdpt",
+    "subnet_ab|tabdpt",
+    "graph_alpha|tabdpt",
+    "fhnn_tan|tabdpt",
+    "pca20_edges_alpha|tabdpt"
+  ],
+  "seed": 0,
+  "info": {
+    "package": "tabdpt",
+    "version": "1.3.2",
+    "source": "https://github.com/layer6ai-labs/TabDPT",
+    "checkpoint": "Layer6/TabDPT/tabdpt1_3.safetensors",
+    "hf_revision_note": "downloaded by tabdpt.TabDPTEstimator.download_weights (hf_hub_download, latest revision)",
+    "license": "Apache-2.0 (code and weights; HF model card license: apache-2.0, not gated)",
+    "n_ensembles": 8,
+    "context_size": "None (all training rows; <= 57 rows, model max features 128)",
+    "context_reduction": "subsample (default; inactive because context_size=None)",
+    "normalizer": "standard (default)",
+    "non_default": {
+      "use_flash": false,
+      "compile": false,
+      "verbose": false
+    },
+    "non_default_reason": "FlashAttention SDPA kernel unavailable on Turing sm 7.5; torch.compile needs Triton (not on Windows); verbose off only hides tqdm",
+    "seed": "predict(seed=0); harness seed"
+  },
+  "python": "3.11.18",
+  "torch": "2.6.0+cu124",
+  "gpu": "Quadro RTX 5000",
+  "minutes": 179.16
+}

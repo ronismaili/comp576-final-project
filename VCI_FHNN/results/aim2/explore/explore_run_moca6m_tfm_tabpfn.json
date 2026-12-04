@@ -1,0 +1,30 @@
+{
+  "task": "moca6m",
+  "family": "tfm_tabpfn",
+  "n_perm": 200,
+  "jobs": 2,
+  "device": "cuda",
+  "specs": [
+    "subnet_alpha|tabpfn",
+    "subnet_ab|tabpfn",
+    "graph_alpha|tabpfn",
+    "fhnn_tan|tabpfn",
+    "pca20_edges_alpha|tabpfn"
+  ],
+  "seed": 0,
+  "info": {
+    "package": "tabpfn",
+    "version": "10.3.0",
+    "class": "tabpfn.TabPFNRegressor (local inference)",
+    "checkpoint": "Prior-Labs/TabPFN-v2-reg (tabpfn-v2-regressor.ckpt, HF revision 02a4470, not gated)",
+    "model_version": "v2 (TabPFNRegressor.create_default_for_version(ModelVersion.V2))",
+    "license": "weights: Prior Labs License 1.1 (priorlabs-1-1, Apache 2.0 with an attribution requirement); package: Apache-2.0",
+    "n_estimators": "auto (library default; resolves to 8 for these feature sets)",
+    "non_default": "model version v2 instead of the gated package default; random_state=seed; device from harness; TABPFN_MODEL_CACHE_SIZE=1 (built-model cache, no effect on predictions)",
+    "cloud_api": false
+  },
+  "python": "3.11.18",
+  "torch": "2.6.0+cu124",
+  "gpu": "Quadro RTX 5000",
+  "minutes": 80.89
+}
