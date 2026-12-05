@@ -1,0 +1,15 @@
+# Fixed follow-up. Do not change settings after the first saved job.
+experiment: E16
+title: Controls for the number of regions
+purpose: Compare the functional mask with 25 fixed random masks that preserve 26 bilateral region pairs.
+band: Alpha
+seeds: [0, 1, 2, 3]
+new_seeds: [1, 2, 3]
+folds: [1, 2, 3, 4, 5]
+random_mask_seed: 151625
+random_masks: 25
+C: [0.01, 0.1, 1.0, 10.0]
+ridge_alpha: [0.1, 1.0, 10.0, 100.0]
+bootstrap_samples: 2000
+permutations_if_stable: 1000
+threads: 1

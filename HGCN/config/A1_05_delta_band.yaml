@@ -1,0 +1,48 @@
+# Fixed Delta-band extension of the original common HGCN baseline.
+study:
+  shared_config: VCI_FHNN/config/study_config.yaml
+  bands:
+  - Delta
+  folds:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  seeds:
+  - 0
+model:
+  intrinsic_dim: 2
+  hidden_dim: 24
+  num_layers: 2
+  activation: null
+  curvature: -1.0
+  bias: true
+training:
+  learning_rate: 0.05
+  dropout: 0.25
+  weight_decay: 0.001
+  loss: margin
+  margin: 0.5
+  negative_ratio: 1
+  decoder_r: 2.0
+  decoder_t: 1.0
+  learn_decoder: false
+  epochs: 500
+  min_epochs: 100
+  patience: 50
+  batch_size: 64
+  grad_clip: 0.1
+  lr_reduce_freq: null
+  selection: mean_validation_auc_ap
+evaluation:
+  bootstrap_samples: 2000
+  bootstrap_seed: 0
+  evaluate_test: true
+runtime:
+  dtype: float64
+  threads: 1
+  output_root: HGCN/results/delta_band
+delta:
+  raw_root: data
+  baseline_results: HGCN/results/run_2c0ecef539
