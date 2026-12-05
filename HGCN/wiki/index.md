@@ -1,14 +1,15 @@
 # HGCN project wiki
 
-[Wiki home](index.md) | [Final findings](00_final_results_summary.md)
+[All HGCN experiments](00_experiment_consolidation.md) | [Simple Aim 2 graphs](A2_E12_18_simple_graphs.md)
 
-HGCN learns representations of MEG brain graphs. We test hidden-edge prediction, then use the representations to classify one-month MoCA categories.
+HGCN learns representations of MEG brain graphs. We test hidden-edge prediction, cognitive classification, and six-month MoCA forecasting.
 
 Aim 1 final checkpoint evaluation and the fixed Aim 2 analysis are complete.
 The sweep saved 390 jobs. Aim 2 completed 1,000 within-site permutations for 16 fixed procedure/band cells.
 
 Latest follow-up snapshot: **2026-12-05**. Earlier pages retain their recorded snapshots. The static pages describe saved results.
-Start with [final findings](00_final_results_summary.md) and [what we tested and why](00_results_explained.md).
+Start with the [consolidated experiment record](00_experiment_consolidation.md). It covers all Aim 1 stages, Aim 2 E1–E18, classifiers, figures, and poster preparation.
+The [concept guide](00_results_explained.md) explains the model and earlier experiments.
 The E11 stability check did not reproduce the earlier Theta density gain.
 
 Use the [experiment-order table](../README.md#experiment-order) to match each stage with its script, config, and report.
@@ -23,7 +24,8 @@ Earlier follow-ups: [E12–E14 results](A2_E12_14_results_summary.md).
 
 | Page | Purpose |
 |---|---|
-| [Final findings](00_final_results_summary.md) | Completed results, team context, uncertainty, and limits |
+| [Consolidated experiment record](00_experiment_consolidation.md) | All experiments, current findings, classifier definitions, figures, and team handoff |
+| [Earlier fixed findings](00_final_results_summary.md) | Original final evaluation and archived team comparisons |
 | [What we tested and why](00_results_explained.md) | Plain-language guide to the model, splits, readouts, and E1-E11 |
 | [Aim 1 final evaluation](A1_04_final_evaluation_results.md) | Selected checkpoints, test scores, paired intervals, and sites |
 | [Delta-band Aim 1 follow-up](A1_05_delta_band_results.md) | Five-fold common baseline, graph references, and band comparison |

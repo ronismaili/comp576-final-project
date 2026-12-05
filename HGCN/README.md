@@ -2,7 +2,8 @@
 
 HGCN learns embeddings of MEG brain graphs for link prediction and cognitive prediction.
 
-Start with the [final findings](wiki/00_final_results_summary.md) and [plain-language explanation](wiki/00_results_explained.md).
+Start with the [consolidated experiment record](wiki/00_experiment_consolidation.md) for all HGCN methods, results, figures, and the team handoff.
+The [plain-language explanation](wiki/00_results_explained.md) introduces the model and evaluation concepts.
 Aim 1 selected-checkpoint evaluation and Aim 2's fixed 1,000-permutation analysis are complete.
 The [wiki](wiki/index.md) links the detailed reports, earlier experiments, and their limits.
 
