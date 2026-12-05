@@ -1,0 +1,53 @@
+feature_order,aal_index_0based,aal_name,subnetworks
+0,0,Left Precentral gyrus,"DAN, VAN"
+1,1,Right Precentral gyrus,"DAN, VAN"
+2,10,"Left Inferior Frontal gyrus, Opercular",VAN
+3,11,"Right Inferior Frontal gyrus, Opercular",VAN
+4,12,"Left Inferior Frontal gyrus, Triangular","FPN, VAN"
+5,13,"Right Inferior Frontal gyrus, Triangular","FPN, VAN"
+6,14,"Left Inferior Frontal gyrus, Orbital",SN
+7,15,"Right Inferior Frontal gyrus, Orbital",SN
+8,18,Left Supplementary Motor area,SMN
+9,19,Right Supplementary Motor area,SMN
+10,20,Left Olfactory cortex,SN
+11,21,Right Olfactory cortex,SN
+12,22,"Left Superior Frontal gyrus, Medial",aDMN
+13,23,"Right Superior Frontal gyrus, Medial",aDMN
+14,24,"Left Superior Frontal gyrus, Medial Orbital",aDMN
+15,25,"Right Superior Frontal gyrus, Medial Orbital",aDMN
+16,28,Left Insula,VAN
+17,29,Right Insula,VAN
+18,30,"Left Cingulate gyrus, Anterior part","aDMN, SN"
+19,31,"Right Cingulate gyrus, Anterior part","aDMN, SN"
+20,34,"Left Cingulate gyrus, Posterior part",pDMN
+21,35,"Right Cingulate gyrus, Posterior part",pDMN
+22,36,Left Hippocampus,"pDMN, SN"
+23,37,Right Hippocampus,"pDMN, SN"
+24,38,Left Parahippocampus,"pDMN, SN"
+25,39,Right Parahippocampus,"pDMN, SN"
+26,40,Left Amygdala,SN
+27,41,Right Amygdala,SN
+28,42,Left Calcarine fissure and surrounding cortex,VN
+29,43,Right Calcarine fissure and surrounding cortex,VN
+30,44,Left Cuneus,VN
+31,45,Right Cuneus,VN
+32,46,Left Lingual gyrus,VN
+33,47,Right Lingual gyrus,VN
+34,48,Left Superior Occipital lobe,FPN
+35,49,Right Superior Occipital lobe,FPN
+36,50,Left Middle Occipital lobe,VN
+37,51,Right Middle Occipital lobe,VN
+38,52,Left Inferior Occipital lobe,VN
+39,53,Right Inferior Occipital lobe,VN
+40,58,Left Superior Parietal gyrus,DAN
+41,59,Right Superior Parietal gyrus,DAN
+42,60,Left Inferior Parietal gyrus,"DAN, FPN"
+43,61,Right Inferior Parietal gyrus,"DAN, FPN"
+44,62,Left Supramarginal gyrus,"FPN, VAN"
+45,63,Right Supramarginal gyrus,"FPN, VAN"
+46,64,Left Angular gyrus,"pDMN, FPN, VAN"
+47,65,Right Angular gyrus,"pDMN, FPN, VAN"
+48,66,Left Precuneus,pDMN
+49,67,Right Precuneus,pDMN
+50,84,Left Middle temporal gyrus,VAN
+51,85,Right Middle temporal gyrus,VAN

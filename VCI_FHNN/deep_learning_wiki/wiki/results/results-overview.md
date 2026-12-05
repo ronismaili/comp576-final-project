@@ -3,7 +3,7 @@ title: "Results: Overview"
 type: results
 sources: [fhnn-vci-code]
 tags: [final-project, results, overview]
-updated: 2026-11-29
+updated: 2026-12-05
 ---
 
 # Results: Overview
@@ -19,6 +19,9 @@ This folder holds the **results** of the FHNN arm, split by aim and band. The im
 | Aim 2 with subnetwork features only | [[results-aim2-subnetworks]] (both bands) | |
 | Aim 2 exploratory models (PLV features, other classifiers) | [[results-aim2-explore]] (both bands) | |
 | Aim 2 tabular foundation models (exploratory) | [[results-aim2-tfm]] (alpha + FHNN features) | |
+| **Final summary, Aim 1:** best models with all statistics | [[results-final-aim1-best]] (both bands) | |
+| **Final summary, Aim 2:** every model with a BA or AUC 95% CI above 0.5 | [[results-final-aim2-above-chance]] (both bands) | |
+| **Final model** (M4, 52 subnetwork ROIs, 6-month MoCA): pipeline, all test metrics, reproduction | [[final-model-report]] (alpha) | |
 
 ## Headline numbers
 

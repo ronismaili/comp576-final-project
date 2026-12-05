@@ -1,0 +1,3 @@
+site,n,n_impaired,tn,fp,fn,tp,balanced_accuracy,auc,n_pred_impaired
+JHU,32,12,14,6,2,10,0.7666666666666666,0.7916666666666667,16
+UTH,20,4,16,0,4,0,0.5,0.53125,0

@@ -534,3 +534,25 @@ Append-only. Each entry starts with `## [YYYY-MM-DD] <op> | <title>` so it can b
 - Result (aggregate): about the same MAE as the best classical models (best `current_reg` 2.69 TabICL vs 2.71; best `moca6m` 2.59 LimiX vs 2.62; no difference ≥ 0.15). No brain-only row passes max-T. `moca6m` stays far from the 1-month MoCA alone (MAE 2.12).
 - All 12 runs (6 models × 2 tasks, 200 shuffles each) ended with no errors (last: TabFM `current_reg`, 6.7 h on 1 worker). The pages were rebuilt with the joint max-T over all six TFMs. TabFM used 2 ensemble members, so it is probably understated.
 - Updated [[impl-aim2-explore]] (§ Tabular foundation models), [[index]], [[results-overview]].
+
+## [2026-12-04] query | Final result pages: Aim 1 best models, Aim 2 models above chance
+- User request: final pages with all statistics of the Aim 2 models that perform above chance (BA or AUC 95% CI does not include 0.5), and the best models only for Aim 1.
+- Method: a scan of every BA/AUC CI in the Aim 2 result tables of the wiki (98 table hits), then the same rule on the full-precision summary CSVs of `results/aim2/` (pre-specified 90 ROIs and subnetwork variants, tune best and nested, explore families `base`/`new`/`extra`, 6 TFMs). The joint max-T p values were computed as in `aim2_explore_wiki_build.py` and `aim2_tfm_wiki_build.py` and match the wiki values. Scratch scripts only; no repo code changed.
+- New page [[results-final-aim2-above-chance]]: 65 of 309 brain-only rows have a CI above 0.5 (23 by BA and AUC, 19 BA only, 23 AUC only); 14 of them are optimistic grid-best rows. Only alpha M4, 6-month task, passes a correction (Holm 0.048 on 90 ROIs, 0.016 on 52 subnetwork ROIs). No exploratory or TFM row passes max-T (lowest brain-only 0.100). 3 rows have a CI fully below 0.5. Models with the 1-month MoCA are listed apart.
+- New page [[results-final-aim1-best]]: tuned FHNN and group template, both bands, with graph and subject CIs, AP, threshold metrics with CIs, paired differences and settings.
+- Updated [[results-overview]], [[index]].
+
+## [2026-12-05] query | Final model chosen and documented: M4, 52 subnetwork ROIs, 6-month MoCA
+- User requests: (1) the brain-only 6-month models with the highest F1 and AUC, with 95% CIs; (2) finalise "Pre-specified alpha M4, 52 subnetwork ROIs", make a bar graph and a detailed report that an agent with no context can use to recreate the model, including the Aim 1 encoder; (3) put the report in a new wiki folder.
+- (1) F1 and AUC with 2000 class-stratified bootstrap CIs for all 129 brain-only `moca6m` models, from the saved out-of-fold predictions (scratch script; BA and AUC equal the summary CSVs). The top model on both F1 and AUC is M4 on the 52 subnetwork ROIs. Of the 121 unbiased rows, 13 have an AUC CI above 0.5 and 4 have an F1 CI above the chance F1 for their number of impaired calls.
+- (2) New code `scripts/aim2_final_model.py` (reads predictions and summaries, refits nothing): all test metrics with CIs (BA, AUC, F1, macro-F1, sensitivity, specificity, PPV, NPV, accuracy, MAE, R², Spearman), chance levels, per-site table, list of the 52 ROIs → `results/aim2/final_model/`; figure `figures/aim2_final_model_bars.png` / `.pdf` (A: final model vs the 1-month MoCA reference with chance lines; B: Aim 1 encoder `cfg36` vs the group template). It asserts that its BA and AUC CIs equal the summary file.
+- New finding: all 16 impaired calls and all 10 true positives are at JHU (JHU BA 0.767, AUC 0.792; UTH BA 0.500, AUC 0.531, no impaired call).
+- (3) New wiki folder `wiki/final-model/` with [[final-model-report]] and `final-model-bars.png` (the script writes this copy). The draft in `VCI_FHNN/reports/` was moved here (one copy only). Schema layout in `CLAUDE.md` updated.
+- Updated [[index]] (new section "Final model"), [[results-overview]], [[results-final-aim2-above-chance]].
+
+## [2026-12-05] query | Final model report: edits and concise copy
+- User requests: Obsidian formatting, removal of the 1-month MoCA baseline, a description of the MoCA classifier (model and features), the testing frameworks of both aims written into the report, a concise copy with only the final pipeline, and a highlighted model and features box.
+- [[final-model-report]]: Contents links in Obsidian form; inline formulas in LaTeX; the 1-month MoCA reference removed (§ 10.1 column, figure caption, old limitation 5); new section "The MoCA classifier: model and features"; § 9 is now "Testing framework for Aim 1 and Aim 2" (9.1 Aim 1, 9.2 Aim 2, 9.3–9.5 metrics, statistics, per-site); the "Wiki:" links of § 7–9 removed.
+- New page [[final-model-report-concise]]: only the final pipeline and model (no sweep, comparison methods or other models), with an Obsidian callout that names the model (M4, ridge regression) and the features (104 FHNN tangent-space features).
+- `scripts/aim2_final_model.py`: the 1-month MoCA reference is out of the metrics and of panel A. It also writes `figures/aim2_final_model_bars_concise.png` / `.pdf` and the wiki copy `final-model-bars-concise.png` (panel B without the group template). The metrics did not change.
+- Updated [[index]].
