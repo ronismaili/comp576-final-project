@@ -1,0 +1,64 @@
+# Fixed exploratory search. Selection uses inner training folds only.
+experiment: E12
+title: Classifier parameter sweep
+purpose: Test whether training-only classifier tuning improves one-month cognitive
+  classification beyond the shared original methods and matched controls.
+workers: 2
+threads_per_worker: 1
+inner_folds: 3
+seed: 0
+bootstrap_samples: 2000
+n_permutations: 0
+grid:
+  forest_trees:
+  - 300
+  - 600
+  forest_depth:
+  - 3
+  - 6
+  - null
+  forest_leaf:
+  - 2
+  - 5
+  forest_features:
+  - sqrt
+  - 0.5
+  C:
+  - 0.01
+  - 0.1
+  - 1.0
+  - 10.0
+  - 100.0
+  gamma:
+  - scale
+  - 0.001
+  - 0.01
+  - 0.1
+  epsilon:
+  - 0.1
+  - 0.3
+  lambda:
+  - 0.1
+  - 0.3
+  - 1.0
+  - 3.0
+  - 10.0
+  pca:
+  - null
+  - 5
+  - 10
+  logistic_C:
+  - 0.001
+  - 0.01
+  - 0.1
+  - 1.0
+  - 10.0
+  - 100.0
+  ridge_alpha:
+  - 0.001
+  - 0.01
+  - 0.1
+  - 1.0
+  - 10.0
+  - 100.0
+  - 1000.0

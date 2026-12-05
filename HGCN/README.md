@@ -1,10 +1,14 @@
 # HGCN
 
-HGCN learns embeddings of MEG brain graphs for link prediction and one-month MoCA classification.
+HGCN learns embeddings of MEG brain graphs for link prediction and cognitive prediction.
 
 Start with the [final findings](wiki/00_final_results_summary.md) and [plain-language explanation](wiki/00_results_explained.md).
 Aim 1 selected-checkpoint evaluation and Aim 2's fixed 1,000-permutation analysis are complete.
 The [wiki](wiki/index.md) links the detailed reports, earlier experiments, and their limits.
+
+Latest follow-ups: [E15–E18 results](wiki/A2_E15_18_results_summary.md). All four functional-subnetwork experiments and validation checks are complete.
+
+Earlier follow-ups: [E12–E14 results](wiki/A2_E12_14_results_summary.md).
 
 ## Experiment order
 
@@ -163,3 +167,39 @@ Run the tests from the repository root:
 ```bash
 uv run python -m unittest discover -s HGCN/tests -v
 ```
+
+## E12-E14 follow-up results
+
+The classifier sweeps, six-month score prediction, and functional-subnetwork studies are complete.
+Read the [follow-up findings](wiki/A2_E12_14_results_summary.md) for audited results, clinical references, and interpretation limits.
+
+| Stage | Script and config | Report |
+|---|---|---|
+| E12 | [Script](scripts/A2_E12_classifier_sweep.py), [config](config/A2_E12_classifier_sweep.yaml) | [Report](wiki/A2_E12_classifier_sweep_results.md) |
+| E13 | [Script](scripts/A2_E13_six_month_prediction.py), [config](config/A2_E13_six_month_prediction.yaml) | [Report](wiki/A2_E13_six_month_prediction_results.md) |
+| E14 | [Script](scripts/A2_E14_functional_subnetworks.py), [config](config/A2_E14_functional_subnetworks.yaml) | [Report](wiki/A2_E14_functional_subnetworks_results.md) |
+
+```bash
+uv run python HGCN/scripts/A2_E12_14_prediction_studies.py status
+```
+
+The shared runner saves each inner candidate and completed outer fold. A restart checks frozen inputs before reusing them.
+New tuned results remain exploratory. Earlier fixed-method p-values do not apply to these searches.
+
+## E15–E18 functional-subnetwork follow-ups
+
+Read the [findings](wiki/A2_E15_18_results_summary.md) and [fixed protocol](wiki/A2_E15_18_execution_protocol.md).
+
+| Stage | Script and config | Report |
+|---|---|---|
+| E15 | [Script](scripts/A2_E15_subnetwork_seed_stability.py), [config](config/A2_E15_subnetwork_seed_stability.yaml) | [Report](wiki/A2_E15_subnetwork_seed_stability_results.md) |
+| E16 | [Script](scripts/A2_E16_region_count_controls.py), [config](config/A2_E16_region_count_controls.yaml) | [Report](wiki/A2_E16_region_count_controls_results.md) |
+| E17 | [Script](scripts/A2_E17_six_month_classifier.py), [config](config/A2_E17_six_month_classifier.yaml) | [Report](wiki/A2_E17_six_month_classifier_results.md) |
+| E18 | [Script](scripts/A2_E18_subnetwork_moca_added_value.py), [config](config/A2_E18_subnetwork_moca_added_value.yaml) | [Report](wiki/A2_E18_subnetwork_moca_added_value_results.md) |
+
+```bash
+uv run python HGCN/scripts/A2_E15_18_subnetwork_studies.py status
+uv run python HGCN/scripts/A2_E15_18_subnetwork_studies.py start
+```
+
+The runner saves completed encoders and classifiers. A restart verifies their integrity before reusing them.

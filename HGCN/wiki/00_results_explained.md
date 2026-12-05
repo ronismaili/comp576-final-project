@@ -209,3 +209,13 @@ The global Aim 1 selection combined validation information across folds, so its 
 
 The two final reports contain the exact test tables, controls, uncertainty, and methodological limits.
 The team can compare methods on the agreed protocol without presenting exploratory maxima as confirmed clinical performance.
+
+## 9. Later follow-ups: E12-E14
+
+E12 tunes the patient classifiers while keeping the HGCN encoders frozen.
+E13 predicts the six-month MoCA score using information available at one month.
+It tests whether graph embeddings add information beyond the one-month MoCA score.
+E14 tests functional-network means and selected regions after embedding.
+
+Each sweep chooses parameters inside the outer training partition. No new permutation p-values accompany these expanded searches.
+See the [follow-up findings](A2_E12_14_results_summary.md) for the completed results and clinical references.

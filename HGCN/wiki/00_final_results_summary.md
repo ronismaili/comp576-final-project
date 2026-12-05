@@ -1,5 +1,10 @@
 # Final HGCN findings
 
+Latest E15–E18 findings: [functional-subnetwork stability and clinical value](A2_E15_18_results_summary.md).
+
+Later E12-E14 findings: [classifier sweeps, six-month prediction, and subnetworks](A2_E12_14_results_summary.md).
+This page preserves the earlier fixed-baseline findings.
+
 [Wiki home](index.md) | [What we tested and why](00_results_explained.md)
 
 Snapshot: **2026-12-03 17:36 CST**. The HGCN Aim 1 evaluation and fixed Aim 2 analysis are complete.
