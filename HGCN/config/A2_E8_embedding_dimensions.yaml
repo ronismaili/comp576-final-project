@@ -1,0 +1,27 @@
+# Fixed exploratory E8 protocol. Do not select variants from outer-test scores.
+experiment: E8
+encoder_config: HGCN/config/A1_01_link_prediction.yaml
+population_config: HGCN/config/A2_00_moca_baseline.yaml
+audited_features_config: HGCN/config/A2_E1_4_classifier_comparison.yaml
+source_run: HGCN/results/run_2c0ecef539
+feature_run: HGCN/results/aim2/run_c8f0742f0d
+output_root: HGCN/results/encoder_studies/E8
+bands: [Alpha, Theta]
+folds: [1, 2, 3, 4, 5]
+seed: 0
+threads: 1
+classifiers: [hgb, lr]
+bootstrap_samples: 2000
+n_permutations: 0 # Observed exploratory comparisons. No new significance claim.
+supervised:
+  epochs: 100
+  head_lr: 0.01
+  encoder_lr: 0.001
+  weight_decay: 0.001
+contrastive:
+  epochs: 100
+  learning_rate: 0.001
+  weight_decay: 0.001
+  batch_size: 32
+  edge_drop: 0.1
+  temperature: 0.2

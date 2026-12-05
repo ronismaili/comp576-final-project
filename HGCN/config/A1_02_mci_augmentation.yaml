@@ -1,0 +1,13 @@
+# Controlled Aim 1 ablation. The original baseline config is not changed.
+base_config: HGCN/config/A1_01_link_prediction.yaml
+bands: [Alpha, Theta]
+folds: [1, 2, 3, 4, 5]
+seeds: [0]
+arms: [vci_only, vci_plus_mci]
+validation_cohort: VCI
+test_cohort: VCI
+bootstrap_samples: 2000
+bootstrap_seed: 0
+output_root: HGCN/results/augmentation
+# Existing test cases were previously viewed. This is an additional predeclared
+# ablation, not a newly untouched final test or a hyperparameter search.

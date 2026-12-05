@@ -1,0 +1,7 @@
+# Read frozen selections. Never overwrite the validation-only sweep.
+sweep_run: HGCN/results/sweep/main
+original_baseline: HGCN/results/run_2c0ecef539
+output_root: HGCN/results/final_evaluation/aim1
+bands: [Alpha, Theta]
+bootstrap_samples: 2000
+bootstrap_seed: 0

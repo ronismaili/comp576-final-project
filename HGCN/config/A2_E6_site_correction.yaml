@@ -1,0 +1,14 @@
+# E6: a fixed comparison. Preserve the earlier experiments and encoder checkpoints.
+base_config: HGCN/config/A2_E1_4_classifier_comparison.yaml
+previous_followup: HGCN/results/aim2_followup/validation_e5_site
+output_root: HGCN/results/aim2_site_correction/alpha_radii
+threads: 1
+seed: 0
+scale_floor: 1.0e-12
+bootstrap_samples: 2000
+n_permutations: 1000
+permutation_seed: 10000
+permutation_schemes: [within_site_fold, within_site]
+primary_scheme: within_site_fold
+# Prior reported family: 34. Add one new corrected cognitive procedure.
+reported_moca_family_size: 35
