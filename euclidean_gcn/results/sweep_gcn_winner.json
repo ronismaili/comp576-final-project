@@ -1,0 +1,44 @@
+{
+  "Alpha": {
+    "cfg": "cfg71",
+    "mean_val_roc_auc": 0.976284497475573,
+    "n_parameters": 12037,
+    "cfg00_mean_val_roc_auc": 0.9762154298790454,
+    "settings": {
+      "lr": 0.025,
+      "dropout": 0.25,
+      "weight_decay": 0.0,
+      "margin": 0.9,
+      "r": 3.0,
+      "t": 1.0,
+      "grad_clip": 1.0,
+      "lr_reduce_freq": null,
+      "loss": "bce",
+      "neg_ratio": 5,
+      "learn_rt": 1,
+      "hidden_dim": 128,
+      "act": null
+    }
+  },
+  "Theta": {
+    "cfg": "cfg138",
+    "mean_val_roc_auc": 0.9729403581417312,
+    "n_parameters": 6021,
+    "cfg00_mean_val_roc_auc": 0.9721617812647562,
+    "settings": {
+      "lr": 0.025,
+      "dropout": 0.25,
+      "weight_decay": 0.0,
+      "margin": 0.1,
+      "r": 2.0,
+      "t": 1.0,
+      "grad_clip": 0.1,
+      "lr_reduce_freq": 100,
+      "loss": "bce",
+      "neg_ratio": 1,
+      "learn_rt": 1,
+      "hidden_dim": 64,
+      "act": null
+    }
+  }
+}
