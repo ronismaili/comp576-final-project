@@ -1,5 +1,5 @@
 """Figure for the Euclidean GCN Aim 2 results (group-level only): balanced accuracy with 95% CIs, Euclidean GCN vs the
-hyperbolic arm's published pre-specified results, plus the reference rows.
+hyperbolic models' published pre-specified results, plus the reference rows.
 
 Reads euclidean_gcn/results/aim2_gcn_vs_fhnn.csv (summarize_aim2.py).  Writes euclidean_gcn/figures/fig5_aim2_balanced_accuracy.png
 Usage (repo root):  euclidean_gcn\\.venv\\Scripts\\python.exe euclidean_gcn\\scripts\\plot_aim2.py

@@ -1,0 +1,53 @@
+{
+  "experiment": "A2_T",
+  "band": "alpha",
+  "seed": 1,
+  "n_subjects": 71,
+  "folds": [
+    {
+      "fold": 1,
+      "dim": 8,
+      "n_test": 13,
+      "orig_radius_mean": 1.8582074279539091,
+      "inv_radius_mean": 0.23663433618199045,
+      "D_orig_median": 28.165155558091307,
+      "D_inv_median": 20.882335616385493
+    },
+    {
+      "fold": 2,
+      "dim": 8,
+      "n_test": 14,
+      "orig_radius_mean": 1.9572589001912308,
+      "inv_radius_mean": 0.24533844548335454,
+      "D_orig_median": 29.152996604902235,
+      "D_inv_median": 22.302076663897154
+    },
+    {
+      "fold": 3,
+      "dim": 8,
+      "n_test": 15,
+      "orig_radius_mean": 1.824212302218491,
+      "inv_radius_mean": 0.25192456305548794,
+      "D_orig_median": 29.958006187173392,
+      "D_inv_median": 21.80018894295775
+    },
+    {
+      "fold": 4,
+      "dim": 8,
+      "n_test": 15,
+      "orig_radius_mean": 1.880657326384196,
+      "inv_radius_mean": 0.23745393065453188,
+      "D_orig_median": 28.41886147217653,
+      "D_inv_median": 19.76414729064782
+    },
+    {
+      "fold": 5,
+      "dim": 8,
+      "n_test": 14,
+      "orig_radius_mean": 1.9189022671684461,
+      "inv_radius_mean": 0.23330533742155346,
+      "D_orig_median": 28.011247136860376,
+      "D_inv_median": 21.996583199562167
+    }
+  ]
+}

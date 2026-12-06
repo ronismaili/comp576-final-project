@@ -1,6 +1,13 @@
 # Euclidean GCN: results for Aim 1 (link prediction) and Aim 2 (MoCA classification)
 
-The Euclidean arm of the project. A Euclidean graph convolutional network (GCN) replaces the hyperbolic encoder (FHNN) and
+> **New to this? Start with [`SUMMARY_PLAIN.md`](SUMMARY_PLAIN.md)**: the same results in plain English, with a glossary and figures that need no machine-learning background (`figures/plain/`).
+> This page is the technical record for readers who know the terms (ROC-AUC, bootstrap, Holm correction, etc.).
+>
+> In one paragraph: we turned each patient's brain recording into a network of 90 regions, and trained an AI to place the regions on a map so that linked regions sit close together.
+> The hyperbolic models use a curved map; the Euclidean model is the flat-map control. On guessing hidden links, flat was slightly *better* (about 1 point out of 100). On predicting cognitive impairment,
+> neither map beat chance after correcting for the number of methods tried. The group-average of all patients' networks beats every AI on link guessing.
+
+A Euclidean graph convolutional network (GCN) replaces the hyperbolic encoder (FHNN) and
 is run through the same data, folds, metrics and statistics. All numbers are group-level; no subject-level data are in this file.
 
 ## Summary
@@ -10,13 +17,13 @@ is run through the same data, folds, metrics and statistics. All numbers are gro
   paired 95% intervals that exclude zero (the theta comparison with the large GCN only just: p = 0.047). It is about 0.02-0.03 below a group-template prior
   (0.992 / 0.991), which beats every learned model.
 - **Aim 2.** No Euclidean model predicts the 1-month or the 6-month MoCA class better than chance after correction
-  (smallest Holm p = 0.18 in the 1-month task, 0.33 in the 6-month task). The hyperbolic arm's one significant pre-specified result
+  (smallest Holm p = 0.18 in the 1-month task, 0.33 in the 6-month task). The one significant pre-specified hyperbolic result
   (alpha, 6-month, M4, Holm p = 0.048) does not appear with Euclidean features. The 1-month MoCA alone predicts the 6-month class better than any brain-based model.
 - **Hyperbolic geometry did not help.** For link prediction the Euclidean model is better, and for MoCA both geometries are at or near chance.
 - **Unit-ball clipping.** The upstream Euclidean decoder rescales embeddings into the unit ball. This lowers validation AUC in every fold, so it is
   off for all main results (supplementary numbers below).
 
-## 1. Data and protocol (shared with the hyperbolic arm)
+## 1. Data and protocol (shared with the hyperbolic models)
 
 | Item | Value |
 |---|---|
@@ -30,7 +37,7 @@ is run through the same data, folds, metrics and statistics. All numbers are gro
 | Aim 2 subjects | 71 VCI subjects with a visit-1 recording and a 1-month MoCA (29 impaired); 52 of them have a 6-month MoCA (16 impaired) |
 
 **Euclidean GCN.** The upstream 2-layer GCN (90 -> hidden -> 3) with the Fermi-Dirac decoder, the same loss, decoder and training
-hyperparameters as the hyperbolic arm's baseline (lr 0.05, dropout 0.25, weight decay 0.001, margin 0.5, r = 2, t = 1). Two sizes:
+hyperparameters as the hyperbolic baseline (lr 0.05, dropout 0.25, weight decay 0.001, margin 0.5, r = 2, t = 1). Two sizes:
 
 | Model | Hidden units | Parameters | Matches |
 |---|---|---|---|
@@ -43,8 +50,8 @@ Deviations from the upstream code:
 - Embedding dimension 3, to match the 3 ambient coordinates of the hyperbolic model.
 - Both GCN sizes use baseline hyperparameters. They were not tuned (the hyperbolic tuned models were).
 
-Hyperbolic reference models were retrained locally with the hyperbolic arm's own trainer and frozen settings (tuned = cfg36 for alpha, cfg97 for theta; baseline = cfg00),
-3 seeds each. They follow the same recipe but are not bit-identical to the hyperbolic arm's own runs.
+Hyperbolic reference models were retrained locally with the hyperbolic models' own trainer and frozen settings (tuned = cfg36 for alpha, cfg97 for theta; baseline = cfg00),
+3 seeds each. They follow the same recipe but are not bit-identical to the original hyperbolic runs.
 
 ## 2. Aim 1: link prediction
 
@@ -61,7 +68,7 @@ Hyperbolic reference models were retrained locally with the hyperbolic arm's own
 | Group template | - | 0.992 [0.989, 0.995] | 0.991 [0.987, 0.994] |
 
 The group template is the fraction of training subjects that have each edge. All methods are scored on the same test pairs. Seed 0 only (the seed the
-hyperbolic arm's report used): GCN small 0.967 / 0.967, hyperbolic tuned 0.963 / 0.964 (alpha / theta).
+hyperbolic report used): GCN small 0.967 / 0.967, hyperbolic tuned 0.963 / 0.964 (alpha / theta).
 
 ### 2.2 Paired differences in test ROC-AUC (A - B), 3-seed mean, [95% graph-bootstrap CI]
 
@@ -87,7 +94,7 @@ Subject-level bootstrap intervals (resampling subjects with all their visits) ar
 | Hyperbolic tuned | 0.963 / 0.955 / 0.960 | 0.964 / 0.966 / 0.967 |
 
 The seed standard deviation of the pooled test AUC is 0.001-0.002 for the GCN (at most 0.0024) and 0.001-0.004 for the hyperbolic models. The bootstrap intervals above cover only the
-sampling of test graphs, so differences below about 0.003 should not be read as real. The hyperbolic arm's tuning gain in alpha (+0.005 at seed 0) is +0.001 over 3 seeds.
+sampling of test graphs, so differences below about 0.003 should not be read as real. The hyperbolic tuning gain in alpha (+0.005 at seed 0) is +0.001 over 3 seeds.
 
 ### 2.4 Effect of the MCI graphs in training
 
@@ -108,8 +115,8 @@ between epoch 9 and epoch 285 across the 120 runs of the matrix; none peaks in t
 
 ## 3. Aim 2: MoCA classification from the embeddings
 
-**Pre-specified before the full run** (recorded in the docstring of `scripts/aim2_classify_gcn.py`). The Euclidean analogues of the hyperbolic arm's four models,
-run through the hyperbolic arm's own classification code: same subjects, folds (fold k uses encoder k, which never saw a test subject), nested CV and grids, 1000 within-site
+**Pre-specified before the full run** (recorded in the docstring of `scripts/aim2_classify_gcn.py`). The Euclidean analogues of the four hyperbolic models,
+run through the hyperbolic pipeline's own classification code: same subjects, folds (fold k uses encoder k, which never saw a test subject), nested CV and grids, 1000 within-site
 permutations of the whole pipeline with the same shuffle seeds, and Holm correction over the 4 models of each task and band. No further correction is made across bands or tasks.
 
 | Model | Features | Classifier |
@@ -119,7 +126,7 @@ permutations of the whole pipeline with the same shuffle seeds, and Holm correct
 | M4 | the embedding coordinates, flattened (270 values) | logistic regression / ridge |
 | M2 | norm of each region embedding | RBF SVM / SVR |
 
-Primary encoders: the large GCN (matches the hyperbolic arm's tuned encoders), seed 0. The 1-month task classifies the class (impaired = MoCA <= 25). The 6-month task
+Primary encoders: the large GCN (matches the tuned hyperbolic encoders), seed 0. The 1-month task classifies the class (impaired = MoCA <= 25). The 6-month task
 regresses the 6-month score from the visit-1 graph and calls a prediction below 25.5 impaired.
 
 ### 3.1 Results (balanced accuracy [95% CI], AUC, Holm p)
@@ -136,7 +143,7 @@ No model passes the correction. A balanced accuracy of 0.500 [0.50, 0.50] means 
 **Stability.** The same models on seeds 0, 1 and 2, and on the small GCN, have mean balanced accuracy between 0.44 and 0.58, and no single run exceeds 0.62. M1 and M4 move by up to
 0.1 between seeds, so their larger values are not stable.
 
-### 3.2 Comparison with the hyperbolic arm (its published pre-specified results)
+### 3.2 Comparison with the hyperbolic models (their published pre-specified results)
 
 | Band, task, model | Euclidean | Hyperbolic (Holm p) |
 |---|---|---|
@@ -146,7 +153,7 @@ No model passes the correction. A balanced accuracy of 0.500 [0.50, 0.50] means 
 | theta, 6-month, M4 | 0.618 | 0.608 (0.384) |
 
 Both geometries are at or near chance and the intervals overlap. With 71 and 52 subjects the 95% interval on balanced accuracy is about +/-0.10, so a difference below about
-0.1 cannot be detected. The hyperbolic arm's one significant result (alpha, 6-month, M4) was already sensitive to the ridge grid and rested on one seed; it does not appear with the Euclidean features.
+0.1 cannot be detected. The one significant hyperbolic result (alpha, 6-month, M4) was already sensitive to the ridge grid and rested on one seed; it does not appear with the Euclidean features.
 The Euclidean values are from one encoder seed, the hyperbolic values from one training run; the comparison is not paired.
 
 ### 3.3 Reference rows (descriptive; not in the Holm family)
@@ -158,8 +165,8 @@ The Euclidean values are from one encoder seed, the hyperbolic values from one t
 | Raw graph metrics, gradient boosting | 6-month | 0.622 [0.49, 0.76] | 0.618 |
 
 - The 1-month MoCA alone beats every brain-based model for the 6-month class.
-- The raw graph-metric row for the 1-month class is the best brain result. It was picked after the fact by the hyperbolic arm from 51 models (their corrected p = 0.104), so the
-  uncorrected p-value here is optimistic. It is chance-level in theta. Treat it as a hint, not a finding. These rows reproduce the hyperbolic arm's published values exactly (checks the shared pipeline).
+- The raw graph-metric row for the 1-month class is the best brain result. It was picked after the fact from 51 models (corrected p = 0.104), so the
+  uncorrected p-value here is optimistic. It is chance-level in theta. Treat it as a hint, not a finding. These rows reproduce the published hyperbolic-pipeline values exactly (checks the shared pipeline).
 
 ## 4. Supplementary: unit-ball clipping
 
@@ -178,7 +185,7 @@ In 12 of the 20 clipped runs the best validation epoch is within the first five 
 ## 5. Limitations
 
 - The GCN was not tuned; the hyperbolic tuned models were. A tuned GCN could score higher, so the Aim 1 gap is a lower bound on what a tuned GCN would show, not a ceiling.
-- The hyperbolic reference models were retrained locally and are not bit-identical to the hyperbolic arm's own runs. Per-fold test scores differ by up to about 0.007.
+- The hyperbolic reference models were retrained locally and are not bit-identical to the original hyperbolic runs. Per-fold test scores differ by up to about 0.007.
 - Aim 2 has low power (71 and 52 subjects). The hyperbolic versus Euclidean Aim 2 comparison is unpaired and rests on one run of each.
 - Embedding dimension is 3 for both models, but the hyperbolic tangent space has 2 free coordinates per region and the GCN has 3.
 - The Euclidean "norm from the origin" features (M1, M2) are less meaningful than the hyperbolic radius because the origin is arbitrary. They are the direct analogue.
@@ -188,9 +195,9 @@ In 12 of the 20 clipped runs the best validation epoch is within the first five 
 
 Run from the repository root with the project environment (`euclidean_gcn/requirements.txt`; Python 3.10, PyTorch 2.5.1 CPU). All runs are CPU, deterministic for a given seed, and resumable.
 
-**Prerequisite.** The data are not in the repository. Put the MEG `.mat` files and the clinical spreadsheet in `data/` (git-ignored), then build the shared inputs with the hyperbolic arm's
+**Prerequisite.** The data are not in the repository. Put the MEG `.mat` files and the clinical spreadsheet in `data/` (git-ignored), then build the shared inputs with the hyperbolic pipeline's
 scripts: `VCI_FHNN/scripts/step0_build_dataset.py` (once with its default band, alpha, and once with `--band Theta`) and `VCI_FHNN/scripts/make_labels.py`. They write the graphs, folds and labels to
-`VCI_FHNN/data/interim/` and `VCI_FHNN/data/labels/` (also git-ignored). These scripts and the hyperbolic arm's configuration (`VCI_FHNN/config/study_config.yaml`) are used unchanged,
+`VCI_FHNN/data/interim/` and `VCI_FHNN/data/labels/` (also git-ignored). These scripts and the hyperbolic pipeline's configuration (`VCI_FHNN/config/study_config.yaml`) are used unchanged,
 so the Euclidean scripts depend on them.
 
 | Step | Command |
