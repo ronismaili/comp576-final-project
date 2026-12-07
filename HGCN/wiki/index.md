@@ -7,8 +7,8 @@ HGCN learns representations of MEG brain graphs. We test hidden-edge prediction,
 Aim 1 final checkpoint evaluation and the fixed Aim 2 analysis are complete.
 The sweep saved 390 jobs. Aim 2 completed 1,000 within-site permutations for 16 fixed procedure/band cells.
 
-Latest follow-up snapshot: **2026-12-05**. Earlier pages retain their recorded snapshots. The static pages describe saved results.
-Start with the [consolidated experiment record](00_experiment_consolidation.md). It covers all Aim 1 stages, Aim 2 E1–E18, classifiers, figures, and poster preparation.
+Latest follow-up snapshot: **2026-12-06**. Earlier pages retain their recorded snapshots. The static pages describe saved results.
+Start with the [consolidated experiment record](00_experiment_consolidation.md). It covers all Aim 1 stages, Aim 2 E1–E20, classifiers, figures, and poster preparation.
 The [concept guide](00_results_explained.md) explains the model and earlier experiments.
 The E11 stability check did not reproduce the earlier Theta density gain.
 
@@ -19,6 +19,8 @@ Latest studies: [E15–E18 functional-subnetwork findings](A2_E15_18_results_sum
 Earlier follow-ups: [E12–E14 results](A2_E12_14_results_summary.md).
 
 [Simple Aim 2 graphs](A2_E12_18_simple_graphs.md): one graph per experiment, with short explanations.
+
+Main team comparison: [Reported FHNN, matched HGCN, and matched GCN](A2_E20_three_model_comparison.md).
 
 ## Start here
 

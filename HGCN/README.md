@@ -11,6 +11,8 @@ Latest follow-ups: [E15–E18 results](wiki/A2_E15_18_results_summary.md). All f
 
 Earlier follow-ups: [E12–E14 results](wiki/A2_E12_14_results_summary.md).
 
+Main team comparison: [Reported FHNN, matched HGCN, and matched GCN](wiki/A2_E20_three_model_comparison.md).
+
 ## Experiment order
 
 `A1` means Aim 1: link prediction. `A2` means Aim 2: cognitive classification.
