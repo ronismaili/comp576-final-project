@@ -2,11 +2,13 @@
 
 [Wiki home](index.md) | [Simple graphs](A2_E12_18_simple_graphs.md) | [Project description](../../docs/project_description.md)
 
-**Snapshot: 2026-12-05. Owner: Ron. Status: completed HGCN experiments and reporting.**
+**Snapshot: 2026-12-06. Owner: Ron. Status: completed HGCN experiments and reporting.**
 
-This page consolidates the HGCN baseline, all five Aim 1 stages, and Aim 2 experiments E1–E18.
+This page consolidates the HGCN baseline, all five Aim 1 stages, and Aim 2 experiments E1–E20.
 It is the main HGCN reference for team comparison and poster preparation. Detailed reports remain as evidence.
 Earlier reports preserve their original dates and progress statements. Use this page for the current completion status.
+
+Main team comparison: [Reported FHNN, matched HGCN, and matched GCN](A2_E20_three_model_comparison.md).
 
 ## 1. Findings to carry into the team discussion
 
@@ -144,7 +146,7 @@ This suggests structural information in the radius. It does not demonstrate extr
 
 [Final fixed-procedure report](A2_01_final_evaluation_results.md) includes controls, confusion counts, site results, and label-shuffle distributions.
 
-## 6. Aim 2: complete E1–E18 inventory
+## 6. Aim 2: complete E1–E20 inventory
 
 Unless stated otherwise, BA refers to the original one-month category task on 71 patients.
 Every stage below completed. Conditional E15–E18 permutation tests did not run because the declared stability gate failed.
@@ -169,6 +171,8 @@ Every stage below completed. Conditional E15–E18 permutation tests did not run
 | E16 | Compare functional regions with 25 fixed random sets of 52 regions, preserving bilateral pairs | Functional BA 60.2%, random median 54.6%. Two random sets matched or exceeded it. This is a diagnostic, not a p-value | [E16](A2_E16_region_count_controls_results.md) |
 | E17 | Predict six-month impairment directly with logistic regression instead of ridge-score conversion | Functional-region BA 58.6% versus 60.2% for ridge. Paired change −1.62 pp, interval [−13.78, +10.42] | [E17](A2_E17_six_month_classifier_results.md) |
 | E18 | Add 52-region tangent features to one-month MoCA, with matched ridge and logistic procedures | MoCA alone BA 80.6%. Combined BA 67.2% ridge, 61.9% logistic. These procedures did not demonstrate added value | [E18](A2_E18_subnetwork_moca_added_value_results.md) |
+| E19 | Match Yash’s final clinical protocol and retain his original reported result | Six-month BA: Yash’s reported FHNN 72.9%, Ron’s new HGCN 56.25%. Precision and software differ. Separate reruns remain diagnostic | [Team comparison](A2_E19_team_comparison.md), [rerun diagnostics](A2_E19_comparison_handoff.md) |
+| E20 | Match the Euclidean GCN to the E19 data, free dimensions, 52-region readout, and inference | GCN six-month BA 60.8%. Same current float64 environment as HGCN. Reported FHNN stays visible | [Three-model report](A2_E20_three_model_comparison.md), [protocol](A2_E20_matched_gcn_protocol.md) |
 
 E7, E8, and E10 use gradient boosting on radii for their primary comparisons. E9 uses a matched neural head.
 Compare variants within an experiment. These rows are not a ranking of otherwise identical models.
@@ -233,10 +237,17 @@ A higher category BA does not necessarily mean a better score forecast.
 
 ## 8. Figures and copy-ready poster content
 
+[Poster Results, Conclusions, and Future Work](A2_E20_poster_sections.md).
+
 ### Figure library
 
 | Intended use | Figure | Scope |
 |---|---|---|
+| E20: connection prediction | [Poster PNG](../figures/A1_E20_three_model_comparison.png), [SVG](../figures/A1_E20_three_model_comparison.svg) | Three models, all seven connection metrics |
+| E20: cognitive prediction | [Poster PNG](../figures/A2_E20_three_model_comparison.png), [SVG](../figures/A2_E20_three_model_comparison.svg) | Three models, all nine classification metrics |
+| E20: MoCA score table | [PNG](../figures/A2_E20_moca_score_table.png), [SVG](../figures/A2_E20_moca_score_table.svg) | Separate MAE, R², and Spearman table for all three models |
+| E19: connection prediction | [Poster PNG](../figures/A1_E19_connection_prediction.png), [SVG](../figures/A1_E19_connection_prediction.svg) | Yash’s reported FHNN versus new HGCN. All seven link metrics |
+| E19: cognitive prediction | [Poster PNG](../figures/A2_E19_cognitive_prediction.png), [SVG](../figures/A2_E19_cognitive_prediction.svg) | Nine clinical classification metrics and three MoCA score metrics, 52 patients |
 | Aim 1 main result | [Baseline, tuned HGCN, and reference methods](A1_04_final_evaluation_results.png) | Final follow-up connection prediction |
 | Original Aim 2 main result | [Fixed readouts and shuffled-label scores](A2_01_final_evaluation_results.png) | One-month categories, 71 patients |
 | Explain classifier tuning | [E12 simple graph](../figures/A2_E12_classifier_tuning_simple.png) | One-month categories, 71 patients |
@@ -315,7 +326,7 @@ Shared ridge target scaling and M3 normalization rules require the scope notes i
 Site prediction can reflect acquisition, preprocessing, population differences, or their combination. It does not isolate a cause.
 No leave-one-site-out evaluation or independent external cohort ran. The site-standardization comparison does not establish successful harmonization.
 
-The latest recorded HGCN suite passed 59 tests. E15–E18 audits re-encoded 20 checkpoints and replayed 645 outer predictor fits.
+The latest recorded HGCN suite passed 70 tests. E15–E18 audits re-encoded 20 checkpoints and replayed 645 outer predictor fits.
 A real restart preserved 4,000 completed job files. Earlier Aim 1 training artifacts and prior clinical artifacts remained unchanged.
 The final E15 stability gate failed. All four fixed follow-ups completed, but the conditional additional permutation analysis did not run.
 

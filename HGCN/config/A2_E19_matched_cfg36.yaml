@@ -1,0 +1,29 @@
+# Transfer Yash's selected Alpha cfg36 settings unchanged to both native encoders.
+experiment: E19
+band: Alpha
+seeds: [0]
+folds: [1, 2, 3, 4, 5]
+encoder:
+  lr: 0.005
+  dropout: 0.1
+  weight_decay: 0.001
+  margin: 0.25
+  r: 1.0
+  t: 0.5
+  grad_clip: 1.0
+  loss: margin
+  neg_ratio: 5
+  learn_rt: 1
+  hidden_dim: 128
+  act: relu
+  epochs: 500
+  patience: 50
+  min_epochs: 100
+  batch_size: 64
+runtime:
+  dtype: float64
+  threads_per_worker: 1
+  permutation_workers: 2
+permutations: 1000
+permutation_seed: 10000
+bootstrap_samples: 2000
