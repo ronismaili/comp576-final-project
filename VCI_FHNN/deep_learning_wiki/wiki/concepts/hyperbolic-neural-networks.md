@@ -37,7 +37,7 @@ Curvature $K<0$, Lorentz product $\langle x,y\rangle_L=-x_0y_0+\sum_i x_iy_i$, n
   The space part is a learned map, and the time coordinate is solved so the output lands on the hyperboloid. **No tangent-space round trip** is needed.
 - **Aggregation (Lorentz centroid):** $\mu=\dfrac{\sum_j v_jx_j}{\sqrt{|K|}\,\big\|\sum_j v_jx_j\big\|_L}$, and $\mathrm{AGG}(A,y)=\dfrac{Ay}{\sqrt{|K|}\,\|Ay\|_L}$ row-wise. This is the graph "convolution": a weighted neighbour mean, renormalized back onto the manifold. The source's denominator puts the square root over the norm too; corrected here *(background check)*.
 - **Fermi–Dirac decoder:** $p\big((i,j)\in E\big)=\big[\exp\big((d_K(x_i,x_j)^2-r)/t\big)+1\big]^{-1}$, with a **learnable** radius $r$ and temperature $t>0$.
-- **Margin ranking loss:** $\mathcal L=\sum_{(i,j)\in\mathcal E^+}\sum_{(u,v)\in\mathcal E^-}\max\big(0,\,m+d_K(h_i,h_j)^2-d_K(h_u,h_v)^2\big)$. This is close kin to the **triplet loss** in [[siamese-networks-and-face-recognition|FaceNet]].
+- **Margin ranking loss:** $\mathcal L=\sum_{(i,j)\in\mathcal E^+}\sum_{(u,v)\in\mathcal E^-}\max\big(0,\,m+d_K(h_i,h_j)^2-d_K(h_u,h_v)^2\big)$. This is close kin to the **triplet loss** in FaceNet.
 - **Optimization:** RiemannianAdam (geoopt-style), which keeps parameters on the manifold.
 
 ## A concrete, working configuration ([[net-sci-pd-eeg-fhnn]])
@@ -61,8 +61,8 @@ How the code differs from the formulas above (read 2026-11-25):
 - **Input:** one-hot IDs, lifted by prepending a zero time coordinate and applying `expmap0`, giving a 91-d input for 90 nodes.
 
 ## Relation to course material
-- A GCN layer is a [[convolutional-layer]] generalized from grids to graphs. HGCN/FHNN then change the space the features live in.
-- Link-prediction training is self-supervised, like word2vec's negative sampling ([[word-embeddings]]) and masked autoencoding ([[autoencoders]]).
+- A GCN layer is a convolutional-layer generalized from grids to graphs. HGCN/FHNN then change the space the features live in.
+- Link-prediction training is self-supervised, like word2vec's negative sampling (word-embeddings) and masked autoencoding (autoencoders).
 - A two-stage pipeline (self-supervised encoder → frozen features → linear classifier) is the **linear-probe** form of [[transfer-learning]].
 
 ## Open questions for the project

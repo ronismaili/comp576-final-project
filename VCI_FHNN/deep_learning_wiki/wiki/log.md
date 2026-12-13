@@ -14,53 +14,53 @@ Append-only. Each entry starts with `## [YYYY-MM-DD] <op> | <title>` so it can b
 - Note: most slides are figure-heavy, so the extracted text is often just slide titles. Formulas and details that only appear in figures are marked *(background)* on concept pages.
 
 ## [2026-10-19] ingest | Lec 1: Introduction to Deep Machine Learning
-- Source: [[lec01-intro-deep-learning]]
-- Touched: [[nuisance-variation-and-disentangling]], [[neural-network-basics]], [[cnn-architectures]], [[visualizing-convnets]], [[generative-adversarial-networks]], [[language-models]], [[implicit-regularization]], [[siamese-networks-and-face-recognition]]
+- Source: lec01-intro-deep-learning
+- Touched: nuisance-variation-and-disentangling, neural-network-basics, cnn-architectures, visualizing-convnets, generative-adversarial-networks, language-models, implicit-regularization, siamese-networks-and-face-recognition
 
 ## [2026-10-19] ingest | Lec 2: A Brief History of Neural Networks
-- Source: [[lec02-history-of-neural-networks]]
-- Touched: [[early-neuron-models]], [[universal-approximation]], [[hopfield-networks]], [[backpropagation]], [[convolutional-layer]], [[lstm-and-gru]]
+- Source: lec02-history-of-neural-networks
+- Touched: early-neuron-models, universal-approximation, hopfield-networks, backpropagation, convolutional-layer, lstm-and-gru
 
 ## [2026-10-19] ingest | Lec 3: Neural Networks & Backpropagation
-- Source: [[lec03-neural-networks-and-backprop]]
-- Touched: [[neural-network-basics]], [[universal-approximation]], [[gradient-descent-and-optimizers]], [[backpropagation]], [[early-neuron-models]]
+- Source: lec03-neural-networks-and-backprop
+- Touched: neural-network-basics, universal-approximation, gradient-descent-and-optimizers, backpropagation, early-neuron-models
 
 ## [2026-10-19] ingest | Lec 5: Building and Training ConvNets
-- Source: [[lec05-intro-to-convnets]]
-- Touched: [[convolutional-layer]], [[activation-functions]], [[weight-initialization]], [[gradient-descent-and-optimizers]], [[regularization]], [[normalization]], [[transfer-learning]], [[training-practice]]
+- Source: lec05-intro-to-convnets
+- Touched: convolutional-layer, activation-functions, weight-initialization, gradient-descent-and-optimizers, regularization, normalization, [[transfer-learning]], training-practice
 
 ## [2026-10-19] ingest | Lec 6: Species of ConvNets
-- Source: [[lec06-species-of-convnets]]
-- Touched: [[cnn-architectures]], [[siamese-networks-and-face-recognition]], [[segmentation-and-dense-prediction]], [[wavenet-and-dilated-convolution]], [[autoencoders]], [[variational-autoencoder]], [[generative-adversarial-networks]]
+- Source: lec06-species-of-convnets
+- Touched: cnn-architectures, siamese-networks-and-face-recognition, segmentation-and-dense-prediction, wavenet-and-dilated-convolution, autoencoders, variational-autoencoder, generative-adversarial-networks
 
 ## [2026-10-19] ingest | Lec 7: Introduction to Transformers
-- Source: [[lec07-intro-to-transformers]]
-- Touched: [[attention-and-transformers]], [[positional-encoding]], [[vision-transformer]], [[normalization]], [[autoencoders]], [[segmentation-and-dense-prediction]]
+- Source: lec07-intro-to-transformers
+- Touched: attention-and-transformers, positional-encoding, vision-transformer, normalization, autoencoders, segmentation-and-dense-prediction
 
 ## [2026-10-19] ingest | Lec 7 (Patel): Visualizing ConvNets & Intro to RNNs
-- Source: [[lec07-1-visualizing-convnets-and-rnns]]
-- Touched: [[visualizing-convnets]], [[recurrent-neural-networks]], [[lstm-and-gru]], [[normalization]], [[language-models]], [[hopfield-networks]]
+- Source: lec07-1-visualizing-convnets-and-rnns
+- Touched: visualizing-convnets, recurrent-neural-networks, lstm-and-gru, normalization, language-models, hopfield-networks
 
 ## [2026-10-19] ingest | Lec 8: Gated RNN Architectures & Applications
-- Source: [[lec08-gated-rnns]]
-- Touched: [[lstm-and-gru]], [[recurrent-neural-networks]], [[normalization]]
+- Source: lec08-gated-rnns
+- Touched: lstm-and-gru, recurrent-neural-networks, normalization
 - Note: mostly overlaps Lec 7-1. New material: streamlined normalization, notes on each application.
 
 ## [2026-10-19] ingest | Lec 10: RNN Language Models
-- Source: [[lec10-rnn-language-models]]
-- Touched: [[language-models]], [[word-embeddings]], [[tokenization]]
+- Source: lec10-rnn-language-models
+- Touched: language-models, word-embeddings, tokenization
 
 ## [2026-10-19] ingest | Lec 11: Deep Reinforcement Learning
-- Source: [[lec11-deep-reinforcement-learning]]
-- Touched: [[reinforcement-learning-basics]], [[deep-q-networks]], [[policy-gradients-and-actor-critic]], [[deep-rl-applications]]
+- Source: lec11-deep-reinforcement-learning
+- Touched: reinforcement-learning-basics, deep-q-networks, policy-gradients-and-actor-critic, deep-rl-applications
 
 ## [2026-10-19] ingest | Guest talk: Neural Nets as Splines
-- Source: [[nn-as-splines]]
-- Touched: [[neural-nets-as-splines]], [[implicit-regularization]], [[weight-initialization]], [[universal-approximation]], [[generative-adversarial-networks]], [[activation-functions]]
+- Source: nn-as-splines
+- Touched: neural-nets-as-splines, implicit-regularization, weight-initialization, universal-approximation, generative-adversarial-networks, activation-functions
 
 ## [2026-10-19] ingest | Guest lecture: Large Language Models (Dec 2025)
-- Source: [[llm-lecture]]
-- Touched: [[large-language-models]], [[tokenization]], [[positional-encoding]], [[llm-training-pipeline]], [[llm-inference-and-applications]], [[llm-limitations-and-safety]], [[diffusion-and-flow-models]], [[attention-and-transformers]], [[vision-transformer]], [[variational-autoencoder]]
+- Source: llm-lecture
+- Touched: large-language-models, tokenization, positional-encoding, llm-training-pipeline, llm-inference-and-applications, llm-limitations-and-safety, diffusion-and-flow-models, attention-and-transformers, vision-transformer, variational-autoencoder
 - Flagged discrepancies between slides and standard citations (Llama-2 token count, Neural ODE year, GPT-2 year). They are noted inline.
 
 ## [2026-10-19] lint | Initial pass
@@ -72,8 +72,8 @@ Append-only. Each entry starts with `## [YYYY-MM-DD] <op> | <title>` so it can b
 - Sources: [[vci-meg-report-draft]], [[vci-aazhang-talk-slides]], [[vci-aazhang-talk-outline]]
 - New hub: [[final-project]] (type `project`).
 - New concepts: [[meg-functional-connectivity]], [[brain-network-graph-metrics]], [[graph-neural-networks]], [[hyperbolic-geometry]], [[hyperbolic-neural-networks]], [[link-prediction]], [[small-sample-evaluation]]
-- Cross-linked: [[word-embeddings]], [[autoencoders]], [[transfer-learning]], [[convolutional-layer]], [[siamese-networks-and-face-recognition]], [[training-practice]], [[regularization]], [[attention-and-transformers]]
-- Updated: [[index]], [[overview]], [[timeline]], [[people]]; CLAUDE.md (project type, raw notes).
+- Cross-linked: word-embeddings, autoencoders, [[transfer-learning]], convolutional-layer, siamese-networks-and-face-recognition, training-practice, regularization, attention-and-transformers
+- Updated: [[index]], overview, timeline, people; CLAUDE.md (project type, raw notes).
 - Flagged:
   - The 6→12 m p ≈ 8.3×10⁻⁶ is below the exact Mann–Whitney floor for 3 vs 19 (1.3×10⁻³; verified with scipy).
   - Reported accuracies sit at the majority-class baselines.
@@ -84,7 +84,7 @@ Append-only. Each entry starts with `## [YYYY-MM-DD] <op> | <title>` so it can b
 ## [2026-11-11] ingest | Net-sci project: Benchmarking EEG Connectivity and Detecting PD with FHNNs
 - Raw: `raw/net-sci project final.tex` (primary; clean equations) and `raw/net_sci_project_final.pdf` (figures; MarkItDown text in `raw/md/` is space-stripped). Pages 2, 3 and 9 were rendered to check equations and figures.
 - Source: [[net-sci-pd-eeg-fhnn]], the predecessor of the DL final project. The user intends to borrow from it.
-- Updated: [[final-project]] (new sections "Borrowing from the net-sci project" and "What is new for the DL course"), [[hyperbolic-neural-networks]] (sourced formulas + working config), [[link-prediction]], [[meg-functional-connectivity]] (EEG/AEC + VCI-vs-PD pipeline table), [[small-sample-evaluation]], [[graph-neural-networks]], [[hyperbolic-geometry]], [[index]], [[overview]], [[timeline]], [[people]]; CLAUDE.md.
+- Updated: [[final-project]] (new sections "Borrowing from the net-sci project" and "What is new for the DL course"), [[hyperbolic-neural-networks]] (sourced formulas + working config), [[link-prediction]], [[meg-functional-connectivity]] (EEG/AEC + VCI-vs-PD pipeline table), [[small-sample-evaluation]], [[graph-neural-networks]], [[hyperbolic-geometry]], [[index]], overview, timeline, people; CLAUDE.md.
 - Flagged:
   - Curvature sign typo ($-1/K$, $-K$) and centroid denominator typo in the write-up.
   - "Embeddings improved both pipelines" is false for PLV AUC-ROC (0.776 vs 0.786); all CIs overlap and no paired test was run.
@@ -120,9 +120,9 @@ Append-only. Each entry starts with `## [YYYY-MM-DD] <op> | <title>` so it can b
 ## [2026-11-16] ingest | Project folder: README, FHNN code, Baker 2024, Ramirez 2025, rubric, example projects
 - Linked `../project/` into `raw/` as `raw/project.lnk`, a Windows shortcut. A symlink was not possible: symlinks need admin rights, and the Google Drive H: drive rejects junctions and WSL symlinks.
 - Converted to `raw/md/`: `baker-2024-hyperbolic-meg-scd`, `ramirez-2025-fhnn-aging`, `fp-rubric-timeline-2026`, `fp-example-report-{yuan,tang}`, `fp-example-poster-{results,576,transfer,panakkal,bl44}`. All poster and report pages were also rendered and inspected, because their text is thin.
-- New sources: [[project-readme]], [[fhnn-vci-code]], [[baker-2024-hyperbolic-meg-scd]], [[ramirez-2025-fhnn-aging]], [[fp-rubric-timeline-2026]], [[fp-example-projects]].
+- New sources: [[project-readme]], [[fhnn-vci-code]], [[baker-2024-hyperbolic-meg-scd]], [[ramirez-2025-fhnn-aging]], fp-rubric-timeline-2026, fp-example-projects.
 - New project page: [[final-project-deliverables]] (deadlines, scope vs past projects, poster and report plans, rigor checklist).
-- Updated: [[final-project]] (pointer to the plan and deliverables, Problem 9, open questions), [[hyperbolic-neural-networks]], [[hyperbolic-geometry]], [[link-prediction]], [[people]], [[timeline]], [[index]]; CLAUDE.md (raw/project.lnk, data-handling rules).
+- Updated: [[final-project]] (pointer to the plan and deliverables, Problem 9, open questions), [[hyperbolic-neural-networks]], [[hyperbolic-geometry]], [[link-prediction]], people, timeline, [[index]]; CLAUDE.md (raw/project.lnk, data-handling rules).
 - Flagged:
   - **`step1_ import_plv_matrices.py` loads alpha (`band[2]`), not theta.** Verified on files in both `data_matlab/` and `PLV mats/`.
   - The code thresholds globally at the 95th percentile, while the README asks for a per-subject top 5%.
@@ -450,7 +450,7 @@ Append-only. Each entry starts with `## [YYYY-MM-DD] <op> | <title>` so it can b
 - Rewrote [[ramirez-2025-fhnn-aging]]: Table I age decades, full model and training settings, slope results (18 of 22 significant), Table II MAE values. **Corrections:** the link-prediction split is 70/20/10 over the 587 graphs (the old page said 70/30). The age regression text says 70/30, so the paper conflicts with itself. 0.360 is stated as the top-5% cut, so it is not a conflict. Radius beats degree centrality by only 0.46–0.92 MAE, with no CIs.
 - New [[xu-2021-mg2g-meg-ad]]: MG2G Gaussian embeddings, NC 53 / sMCI 48 / pMCI 28, mean accuracy over 10 classifiers (61/79/78/82%), node2vec baseline, GCI regions. Own check: the Table I t and p values do not match the means and SDs (age t ≈ 4.8, not 0.78).
 - New [[yu-2015-svci-fmri-small-world]]: fMRI graph metrics in subcortical VCI, 23 vs 20, AAL-90. Controls' mean MoCA is 24.65, below the project's cut of 26.
-- Updated: [[hyperbolic-neural-networks]] (lineage table), [[link-prediction]] (prior results, splits), [[brain-network-graph-metrics]] (new section on VCI and on radius vs graph measures), [[meg-functional-connectivity]] (Baker's 68-ROI map, new table comparing the three MEG pipelines), [[index]], [[timeline]], [[people]], `CLAUDE.md`.
+- Updated: [[hyperbolic-neural-networks]] (lineage table), [[link-prediction]] (prior results, splits), [[brain-network-graph-metrics]] (new section on VCI and on radius vs graph measures), [[meg-functional-connectivity]] (Baker's 68-ROI map, new table comparing the three MEG pipelines), [[index]], timeline, people, `CLAUDE.md`.
 - Open for the project: get Baker's AAL → subnetwork map from its Supplementary Material and decide how to treat the 22 unassigned ROIs before the subnetwork-radius features are used.
 
 ## [2026-11-27] maintenance | Alpha nested M1 added
@@ -471,7 +471,7 @@ Append-only. Each entry starts with `## [YYYY-MM-DD] <op> | <title>` so it can b
 ## [2026-11-27] lint | Wiki check after the band alignment
 - Both Aim 2 result pages match a fresh rebuild from the result files.
 - Fixed stale text: alpha nested M1 "not run" and the nested ranges in [[final-project-simplified-report]] (also added AUC columns and the new theta analyses), [[final-project-implementation-plan]], [[impl-overview]]; updated the result-page entries in [[index]].
-- Open (older, not from this work): the example link in this log, and three escaped table links on [[diffusion-and-flow-models]].
+- Open (older, not from this work): the example link in this log, and three escaped table links on diffusion-and-flow-models.
 
 ## [2026-11-27] lint | Code review of the FHNN arm, fixes and wiki update
 - User request: check all the code, then fix every finding and update the wiki. Three reviewers read the 21 scripts of `project/yash_analysis/` (Aim 1 core, Aim 1 sweep and evaluation, Aim 2). They recomputed the reported numbers from the result files. **No bug changed a reported number, and no data leak was found.**

@@ -156,7 +156,7 @@ See [the experiment record](wiki/00_experiment_log.md) for the search budget and
 | `config/` | YAML settings for the HGCN experiments and sweep |
 | `scripts/` | HGCN training, experiments, sweep, and reporting commands |
 | `tests/` | Checks for features, patient separation, and saved artifacts |
-| `figures/` | Standalone result figures and presentation PDF |
+| `figures/` | Standalone result figures |
 | `wiki/` | Project report, methods, concepts, and experiment record |
 | `results/` | Local checkpoints, metrics, and generated reports, ignored by Git |
 | `fhnn_vci_public/` | Local upstream model checkout, ignored by Git |

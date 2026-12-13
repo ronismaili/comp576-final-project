@@ -8,7 +8,7 @@ updated: 2026-11-25
 
 # Final Project Deliverables: Scope, Format and Plan
 
-What the [[final-project]] must produce and how big it needs to be. This page combines the official rubric ([[fp-rubric-timeline-2026]]), seven past projects ([[fp-example-projects]]) and the current plan ([[project-readme]]). In short, the plan already exceeds the scope of past projects. The grade risk lies in **format and rigor**: the Code Availability link, the Roles section, at least 3 figures, documented failures and honest baselines. It does not lie in ambition.
+What the [[final-project]] must produce and how big it needs to be. This page combines the official rubric (fp-rubric-timeline-2026), seven past projects (fp-example-projects) and the current plan ([[project-readme]]). In short, the plan already exceeds the scope of past projects. The grade risk lies in **format and rigor**: the Code Availability link, the Roles section, at least 3 figures, documented failures and honest baselines. It does not lie in ambition.
 
 ## Deadlines (2026)
 Poster availability form **Dec 2** → poster upload **Dec 8, 5 pm** → Gathertown presentation **Dec 9** (5 min + 5 min Q&A) → report **Dec 15, 11:59 pm**. Internal milestones from the proposal ([[final-project-proposal]]): **Aim 1 done Dec 1, Aim 2 done Dec 6**.
@@ -55,7 +55,7 @@ Abstract · I. Introduction/Background (**fig**) · II. Related work · III. Dat
 5. **Margin:** set m < 1 (code default 2.0). The protocol uses 0.5 ([[final-project-study-design]]).
 
 ## Related
-[[final-project]] · [[final-project-proposal]] · [[final-project-study-design]] · [[project-readme]] · [[fp-rubric-timeline-2026]] · [[fp-example-projects]] · [[small-sample-evaluation]] · [[fhnn-vci-code]]
+[[final-project]] · [[final-project-proposal]] · [[final-project-study-design]] · [[project-readme]] · fp-rubric-timeline-2026 · fp-example-projects · [[small-sample-evaluation]] · [[fhnn-vci-code]]
 
 ## Sources
-[[fp-rubric-timeline-2026]] · [[fp-example-projects]] · [[project-readme]] · [[fhnn-vci-code]] · [[baker-2024-hyperbolic-meg-scd]] · [[ramirez-2025-fhnn-aging]]
+fp-rubric-timeline-2026 · fp-example-projects · [[project-readme]] · [[fhnn-vci-code]] · [[baker-2024-hyperbolic-meg-scd]] · [[ramirez-2025-fhnn-aging]]

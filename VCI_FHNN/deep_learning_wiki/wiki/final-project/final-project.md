@@ -96,23 +96,23 @@ What to reuse from [[net-sci-pd-eeg-fhnn]] and where it fixes a known VCI proble
 **Scope note (2026-11-25):** the submitted proposal ([[final-project-proposal]]) keeps the **frozen encoder + shallow classifier** design. Its novelty is the matched hyperbolic-vs-Euclidean comparison on post-stroke MEG, with self-supervised pretraining on all 257 recordings. The items below are ideas beyond that scope (future work or report discussion).
 
 The net-sci project and the VCI report both stop at a **frozen, self-supervised encoder plus a shallow classifier**. The deep-learning contribution is what they list as future work:
-1. **End-to-end / multi-task training:** $\mathcal L = \mathcal L_{\text{margin}} + \alpha\,\mathcal L_{\text{CE}}$ with a hyperbolic (or attention) readout over nodes. Compare against the frozen-encoder probe under the same LOSO protocol ([[transfer-learning]], [[regularization]]).
+1. **End-to-end / multi-task training:** $\mathcal L = \mathcal L_{\text{margin}} + \alpha\,\mathcal L_{\text{CE}}$ with a hyperbolic (or attention) readout over nodes. Compare against the frozen-encoder probe under the same LOSO protocol ([[transfer-learning]], regularization).
 2. **Pretrain broadly, fine-tune narrowly:** link-prediction pretraining on VCI (all 90 subjects × 5 bands) plus, optionally, PD hdEEG, then fine-tuning on the 53 labelled subjects. Cross-dataset pooling needs a shared parcellation; re-parcellating VCI to Schaefer-100 is one route, but MEG vs EEG and different bands make this exploratory.
 3. **Ablations both projects lack:** a Euclidean GCN/GAE at matched size, degree/strength features, and curvature fixed vs learned.
-4. **Interpretability:** gradient attributions per ROI ([[visualizing-convnets]]) and subject-level radius statistics instead of example disks.
+4. **Interpretability:** gradient attributions per ROI (visualizing-convnets) and subject-level radius statistics instead of example disks.
 
 ## How the course maps onto the project
 
 | Course idea | Use in this project |
 |---|---|
-| [[convolutional-layer]] → [[graph-neural-networks]] | Weight sharing over a graph instead of a grid; the 5 bands as input channels |
-| [[autoencoders]], [[word-embeddings]] | Self-supervised edge reconstruction / negative sampling = [[link-prediction]] |
+| convolutional-layer → [[graph-neural-networks]] | Weight sharing over a graph instead of a grid; the 5 bands as input channels |
+| autoencoders, word-embeddings | Self-supervised edge reconstruction / negative sampling = [[link-prediction]] |
 | [[transfer-learning]] | Pretrain the encoder on all 90 subjects × 5 bands (labels not needed), then linear-probe or fine-tune on 53 |
-| [[regularization]], [[training-practice]] | Weight decay, dropout, early stopping, tiny heads, overfit-a-few sanity check, shuffled-label check |
-| [[attention-and-transformers]] | Attention readout over nodes; attention weights as interpretable ROI importance |
-| [[visualizing-convnets]] | Saliency / gradient attribution over ROIs and edges, compared with the BCT findings (limbic, temporal, parietal) |
-| [[implicit-regularization]] | Why a big net *might* still generalize, and why n = 53 is outside that regime |
-| [[siamese-networks-and-face-recognition]] | Margin/triplet losses and distance-based embeddings |
+| regularization, training-practice | Weight decay, dropout, early stopping, tiny heads, overfit-a-few sanity check, shuffled-label check |
+| attention-and-transformers | Attention readout over nodes; attention weights as interpretable ROI importance |
+| visualizing-convnets | Saliency / gradient attribution over ROIs and edges, compared with the BCT findings (limbic, temporal, parietal) |
+| implicit-regularization | Why a big net *might* still generalize, and why n = 53 is outside that regime |
+| siamese-networks-and-face-recognition | Margin/triplet losses and distance-based embeddings |
 
 ## Candidate project directions *(proposals, not from the sources; see also "What is new for the DL course")*
 1. **Ablation of the existing pipeline (core, low risk).** At matched dimension and the same CV, compare: (a) degree / strength features; (b) Euclidean GCN-GAE radius or norm; (c) HGCN; (d) FHNN radius; (e) LR on the vectorized upper triangle. This answers "is it degree?" and "does curvature matter?" directly.
@@ -141,7 +141,7 @@ The net-sci project and the VCI report both stop at a **frozen, self-supervised 
 - `raw/project/README.md`: a plain-language project summary. It covers PLV adjacency matrices, Euclidean vs hyperbolic embeddings, the two per-participant tasks (link prediction, then RF/SVM on embeddings) and the 3-class MoCA target (normal ≥ 26, mild 19–25, severe ≤ 18).
 
 ## Open questions to settle
-- ~~Course rubric, deadline and expected scope~~ → resolved: [[fp-rubric-timeline-2026]], [[final-project-deliverables]].
+- ~~Course rubric, deadline and expected scope~~ → resolved: fp-rubric-timeline-2026, [[final-project-deliverables]].
 - ~~Primary target~~ → set by the proposal: 3-class 1-month MoCA, falling back to normal vs impaired if "severe" is too small, decided from class counts before training ([[final-project-proposal]]). The counts still need checking.
 - Three members, four encoders: who owns which (suggestion in [[final-project-study-design]]).
 - Which data you can share or use for the course (IRB/DUA). Keep subject-level data out of this wiki.
@@ -151,7 +151,7 @@ The net-sci project and the VCI report both stop at a **frozen, self-supervised 
 - Whether the 576 course allows building on the net-sci project, and how to cite it.
 
 ## Related
-[[meg-functional-connectivity]] · [[brain-network-graph-metrics]] · [[hyperbolic-geometry]] · [[hyperbolic-neural-networks]] · [[graph-neural-networks]] · [[link-prediction]] · [[small-sample-evaluation]] · [[final-project-deliverables]] · [[final-project-literature-search]] · [[final-project-proposal]] · [[final-project-study-design]] · [[overview]]
+[[meg-functional-connectivity]] · [[brain-network-graph-metrics]] · [[hyperbolic-geometry]] · [[hyperbolic-neural-networks]] · [[graph-neural-networks]] · [[link-prediction]] · [[small-sample-evaluation]] · [[final-project-deliverables]] · [[final-project-literature-search]] · [[final-project-proposal]] · [[final-project-study-design]] · overview
 
 ## Sources
-[[vci-meg-report-draft]] · [[vci-aazhang-talk-slides]] · [[vci-aazhang-talk-outline]] · [[net-sci-pd-eeg-fhnn]] · [[project-readme]] · [[fhnn-vci-code]] · [[baker-2024-hyperbolic-meg-scd]] · [[ramirez-2025-fhnn-aging]] · [[fp-rubric-timeline-2026]] · [[fp-example-projects]]
+[[vci-meg-report-draft]] · [[vci-aazhang-talk-slides]] · [[vci-aazhang-talk-outline]] · [[net-sci-pd-eeg-fhnn]] · [[project-readme]] · [[fhnn-vci-code]] · [[baker-2024-hyperbolic-meg-scd]] · [[ramirez-2025-fhnn-aging]] · fp-rubric-timeline-2026 · fp-example-projects

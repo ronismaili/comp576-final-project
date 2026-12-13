@@ -396,7 +396,7 @@ All participants share the same graphs, splits, embedding dimension, and RF/SVM 
 | `fhnn_vci_public/` | FHNN (HyboNet) code: data import, training, visualization (see its own README) |
 | `PLV mats/VCI/` | **Main dataset:** VCI PLV matrices by site (`UTH`, `JHU`) and session (`ses-01` \= 1 m, `ses-02` \= 6 m, `ses-03` \= 12 m, `ses-04` \= 24 m) |
 | `PLV mats/MCI/` | Augmentation dataset: MCI PLV matrices by site (`UTH`, `UTSW`) |
-| `Ramirez et al. 2025`, `Baker et al. 2024` (PDFs) | Reference papers on hyperbolic embeddings of MEG brain networks |
-| `net_sci_project_final.pdf` | Earlier course project that applied FHNN to Parkinson's EEG; its code and evaluation protocol are reused here |
+
+The reference papers (Ramirez et al. 2025, Baker et al. 2024) and the earlier FHNN course project on Parkinson's EEG are cited, not stored in this repository.
 
 The PLV matrices are research data. Do not share them publicly, and keep them out of version control.

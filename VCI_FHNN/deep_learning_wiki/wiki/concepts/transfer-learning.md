@@ -20,13 +20,13 @@ updated: 2026-11-11
 Use a smaller learning rate when fine-tuning pretrained layers.
 
 ## Later forms of the same idea
-- **Self-supervised pretraining, then fine-tuning:** masked autoencoders ([[autoencoders]], [[vision-transformer]]), BERT and GPT ([[large-language-models]]).
-- **Zero-shot transfer** through language supervision: CLIP ([[vision-transformer]]).
-- **Prompting and in-context learning:** GPT-3 "Language Models are Few-Shot Learners" ([[llm-inference-and-applications]]).
-- **Image captioning** reuses a pretrained CNN as the visual encoder for an LSTM ([[lstm-and-gru]]).
+- **Self-supervised pretraining, then fine-tuning:** masked autoencoders (autoencoders, vision-transformer), BERT and GPT (large-language-models).
+- **Zero-shot transfer** through language supervision: CLIP (vision-transformer).
+- **Prompting and in-context learning:** GPT-3 "Language Models are Few-Shot Learners" (llm-inference-and-applications).
+- **Image captioning** reuses a pretrained CNN as the visual encoder for an LSTM (lstm-and-gru).
 
 ## Related
-[[training-practice]] · [[cnn-architectures]] · [[vision-transformer]] · [[llm-training-pipeline]] · [[link-prediction]] (self-supervised graph pretraining) · [[final-project]] (pretrain on unlabeled subjects, probe on 53)
+training-practice · cnn-architectures · vision-transformer · llm-training-pipeline · [[link-prediction]] (self-supervised graph pretraining) · [[final-project]] (pretrain on unlabeled subjects, probe on 53)
 
 ## Sources
-[[lec05-intro-to-convnets]] · [[lec01-intro-deep-learning]] · [[lec07-intro-to-transformers]] · [[llm-lecture]]
+lec05-intro-to-convnets · lec01-intro-deep-learning · lec07-intro-to-transformers · llm-lecture

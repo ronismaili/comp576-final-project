@@ -29,15 +29,15 @@ Curvature $K=-1$ throughout.
 - **Exp/log maps** move between the manifold and its tangent (Euclidean) space at a point. Earlier hyperbolic nets did their linear algebra in the tangent space.
 
 ## Connections to the course
-- **[[word-embeddings]]:** Poincaré embeddings (Nickel & Kiela 2017) embedded WordNet's noun hierarchy in a few hyperbolic dimensions, beating much larger Euclidean embeddings. This is word2vec-style training on a curved space *(background)*.
-- **[[siamese-networks-and-face-recognition|Metric learning]]:** embeddings are compared by distance, but the distance is geodesic rather than Euclidean.
-- **[[nuisance-variation-and-disentangling|Representation geometry]]:** choosing the embedding space is an inductive bias, in the same way as choosing convolution.
+- **word-embeddings:** Poincaré embeddings (Nickel & Kiela 2017) embedded WordNet's noun hierarchy in a few hyperbolic dimensions, beating much larger Euclidean embeddings. This is word2vec-style training on a curved space *(background)*.
+- **Metric learning:** embeddings are compared by distance, but the distance is geodesic rather than Euclidean.
+- **Representation geometry:** choosing the embedding space is an inductive bias, in the same way as choosing convolution.
 
 ## Caution for the final project
 - "Radius = hierarchy" is the interpretive claim the approach rests on. On a sparse binarized graph, radius may be close to a monotone function of **degree**. The degree control in [[vci-aazhang-talk-outline]] tests this, and a Euclidean-embedding ablation would test whether curvature matters at all.
 
 ## Related
-[[hyperbolic-neural-networks]] · [[graph-neural-networks]] · [[link-prediction]] · [[word-embeddings]] · [[final-project]]
+[[hyperbolic-neural-networks]] · [[graph-neural-networks]] · [[link-prediction]] · word-embeddings · [[final-project]]
 
 ## Sources
 [[vci-meg-report-draft]] · [[vci-aazhang-talk-outline]] · [[net-sci-pd-eeg-fhnn]]
