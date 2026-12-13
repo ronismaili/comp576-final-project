@@ -19,12 +19,12 @@ updated: 2026-11-11
 
 | Course concept | Graph analogue *(background)* |
 |---|---|
-| [[convolutional-layer]]: local receptive field, weight sharing, translation equivariance | Neighbourhood aggregation, weights shared over nodes, **permutation** equivariance |
-| Pooling and global average pooling ([[cnn-architectures]]) | Readout / graph pooling |
-| [[attention-and-transformers]] | GAT is attention restricted to graph edges. A Transformer is a GNN on the **complete graph**, which is why [[positional-encoding]] is needed |
-| [[autoencoders]], [[variational-autoencoder]] | GAE/VGAE: GNN encoder + inner-product decoder trained to reconstruct $A$. See [[link-prediction]] |
-| [[word-embeddings]] (word2vec) | DeepWalk/node2vec: word2vec on random walks |
-| Vanishing depth benefit ([[backpropagation]]) | **Over-smoothing:** deep GNNs make node features indistinguishable, so 2–3 layers is typical |
+| convolutional-layer: local receptive field, weight sharing, translation equivariance | Neighbourhood aggregation, weights shared over nodes, **permutation** equivariance |
+| Pooling and global average pooling (cnn-architectures) | Readout / graph pooling |
+| attention-and-transformers | GAT is attention restricted to graph edges. A Transformer is a GNN on the **complete graph**, which is why positional-encoding is needed |
+| autoencoders, variational-autoencoder | GAE/VGAE: GNN encoder + inner-product decoder trained to reconstruct $A$. See [[link-prediction]] |
+| word-embeddings (word2vec) | DeepWalk/node2vec: word2vec on random walks |
+| Vanishing depth benefit (backpropagation) | **Over-smoothing:** deep GNNs make node features indistinguishable, so 2–3 layers is typical |
 
 ## Brain-connectome specifics *(background)*
 - **Fixed node identity:** the atlas defines node *i* for everyone. Models can therefore use node-specific parameters or one-hot node features, which helps with small n. The net-sci FHNN does exactly this: one-hot parcel features, one encoder shared across subjects, so a subject's embedding differs only through its adjacency ([[net-sci-pd-eeg-fhnn]]).
@@ -33,7 +33,7 @@ updated: 2026-11-11
 - Simple baselines such as **logistic regression or an SVM on the vectorized upper triangle** (4005 features with strong L2 or PCA) are often competitive at small n. Include one.
 
 ## Related
-[[hyperbolic-neural-networks]] · [[link-prediction]] · [[convolutional-layer]] · [[attention-and-transformers]] · [[brain-network-graph-metrics]] · [[meg-functional-connectivity]] · [[final-project]]
+[[hyperbolic-neural-networks]] · [[link-prediction]] · convolutional-layer · attention-and-transformers · [[brain-network-graph-metrics]] · [[meg-functional-connectivity]] · [[final-project]]
 
 ## Sources
 [[vci-meg-report-draft]] (aggregation step only) · [[net-sci-pd-eeg-fhnn]] (Lorentz aggregation, one-hot node features); the rest is background

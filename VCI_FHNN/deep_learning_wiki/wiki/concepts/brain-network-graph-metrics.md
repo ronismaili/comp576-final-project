@@ -8,7 +8,7 @@ updated: 2026-11-27
 
 # Brain Network Graph Metrics
 
-**Classical network science** summarizes each connectivity matrix with hand-designed descriptors from the Brain Connectivity Toolbox (BCT) and then tests them one at a time for group differences. In the [[final-project]] this is "Approach 1" and serves as the **hand-crafted-feature baseline** for anything learned. It is the graph analogue of SIFT/HOG versus learned convnet features in [[lec05-intro-to-convnets]] *(analogy is background)*.
+**Classical network science** summarizes each connectivity matrix with hand-designed descriptors from the Brain Connectivity Toolbox (BCT) and then tests them one at a time for group differences. In the [[final-project]] this is "Approach 1" and serves as the **hand-crafted-feature baseline** for anything learned. It is the graph analogue of SIFT/HOG versus learned convnet features in lec05-intro-to-convnets *(analogy is background)*.
 
 ## The eight descriptors
 

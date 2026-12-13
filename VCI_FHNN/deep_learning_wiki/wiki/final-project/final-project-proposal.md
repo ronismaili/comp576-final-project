@@ -79,4 +79,4 @@ Proposal final **Nov 19** → Aim 1 done **Dec 1** → Aim 2 done **Dec 6** → 
 [[final-project]] · [[final-project-study-design]] · [[final-project-deliverables]] · [[final-project-literature-search]] · [[project-readme]] · [[fhnn-vci-code]] · [[hyperbolic-neural-networks]] · [[link-prediction]] · [[small-sample-evaluation]]
 
 ## Sources
-[[project-readme]] · [[fhnn-vci-code]] · [[baker-2024-hyperbolic-meg-scd]] · [[ramirez-2025-fhnn-aging]] · [[fp-rubric-timeline-2026]]
+[[project-readme]] · [[fhnn-vci-code]] · [[baker-2024-hyperbolic-meg-scd]] · [[ramirez-2025-fhnn-aging]] · fp-rubric-timeline-2026

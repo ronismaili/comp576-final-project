@@ -71,12 +71,12 @@ $$\mathrm{PLV}_{ij} = \left|\frac{1}{T}\sum_{t=1}^{T} e^{\,\mathrm{i}\,(\phi_i(t
 All three use alpha. The VCI project uses theta. Ramirez names theta as future work.
 
 ## Notes for a deep-learning model
-- 5 bands × 90 × 90 can be stacked as **channels**, like RGB in a convnet. See [[convolutional-layer]].
+- 5 bands × 90 × 90 can be stacked as **channels**, like RGB in a convnet. See convolutional-layer.
 - Node order is fixed by the atlas, so a model may use **node identity** (one-hot or learned node embeddings). Plain CNNs treat the matrix as an image and assume a meaningless spatial adjacency between rows.
 - Each subject has many 4-s epochs. Epoch-level resampling could yield several PLV matrices per subject for **augmentation**, but splits must stay **by subject** *(background idea)*. See [[small-sample-evaluation]].
 
 ## Related
-[[brain-network-graph-metrics]] · [[graph-neural-networks]] · [[hyperbolic-neural-networks]] · [[final-project]] · [[regularization]]
+[[brain-network-graph-metrics]] · [[graph-neural-networks]] · [[hyperbolic-neural-networks]] · [[final-project]] · regularization
 
 ## Sources
 [[vci-meg-report-draft]] · [[vci-aazhang-talk-slides]] · [[vci-aazhang-talk-outline]] · [[net-sci-pd-eeg-fhnn]] · [[baker-2024-hyperbolic-meg-scd]] · [[ramirez-2025-fhnn-aging]] · [[xu-2021-mg2g-meg-ad]]

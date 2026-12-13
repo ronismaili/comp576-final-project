@@ -6,14 +6,11 @@ updated: 2026-12-05
 
 # Deep Learning Wiki: Index
 
-The catalog of every page. Start with [[overview]] for the course map and reading path. See [[log]] for history, [[timeline]] for chronology and [[people]] for who did what.
+The catalog of every page of the FHNN arm's project wiki. Start with [[final-project]] (the project hub) and [[results-overview]] (the headline numbers). See [[log]] for the history of this wiki.
 
-**Stats:** 24 sources · 49 concept pages · 4 hub pages + 2 project pages · last ingest 2026-11-27
+**Stats:** 10 sources · 10 concept pages · last ingest 2026-11-27
 
 ## Hub pages
-- [[overview]]: Course map, themes, and suggested reading order.
-- [[timeline]]: Chronology of ideas, 1943 → 2025.
-- [[people]]: Researchers cited across the lectures.
 - [[log]]: Append-only record of ingests, queries and lint passes.
 - [[final-project]]: **Final project hub.** VCI minor-stroke MEG dataset, what exists, known problems, code and data paths (`VCI_FHNN/fhnn_vci_public`, `VCI_FHNN/data/PLV mats`), and how course ideas apply.
 - [[final-project-deliverables]]: **Rubric, deadlines, scope vs past projects, poster/report plan, rigor checklist.**
@@ -57,24 +54,8 @@ The catalog of every page. Start with [[overview]] for the course map and readin
 - [[impl-theta-band]]: the theta band run: sweep (`cfg97`), Stage A, test scores, Aim 2 at chance.
 - [[impl-pending]]: the original specifications of the scripts (all now written).
 
-## Sources (one per raw file)
 
-| Page | Lecturer | Topic |
-|---|---|---|
-| [[lec01-intro-deep-learning]] | Patel | Why DL: nuisance variation, application tour, DL ↔ neuroscience |
-| [[lec02-history-of-neural-networks]] | Patel | McCulloch–Pitts → perceptron → XOR → Hopfield → backprop → GPUs/ImageNet |
-| [[lec03-neural-networks-and-backprop]] | Patel | MLP definitions, universal approximation, GD, backprop as reverse-mode AD |
-| [[lec05-intro-to-convnets]] | Khan | Building and training convnets: init, optimizers, dropout, BN, tuning |
-| [[lec06-species-of-convnets]] | Khan | AlexNet/VGG/GoogLeNet/ResNet, FaceNet, FCN/U-Net, WaveNet, AE/VAE/GAN |
-| [[lec07-intro-to-transformers]] | Khan | Attention, self-attention, Transformer, BERT, ViT, DPT, MAE, CLIP |
-| [[lec07-1-visualizing-convnets-and-rnns]] | Patel | Deconvnets, DeepDream, style transfer; RNNs, BPTT, LSTM/GRU |
-| [[lec08-gated-rnns]] | Patel | LSTM/GRU, RNN normalization, RNN applications |
-| [[lec10-rnn-language-models]] | Patel | Char/word RNN LMs, n-grams, word2vec (PMI), GloVe, *2vec |
-| [[lec11-deep-reinforcement-learning]] | Patel | RL basics, DQN, policy gradients, A3C, AlphaGo, NAS, UNREAL |
-| [[nn-as-splines]] | Patel (guest talk) | ReLU nets as splines; init, loss surface, depth, implicit regularization |
-| [[llm-lecture]] | Guest (Dec 2025) | LLMs: tokens, training (RLHF/RLVR), RAG, CoT, agents, multimodal, safety |
-
-### Final-project sources (not lectures)
+## Sources
 
 | Page | Author | Topic |
 |---|---|---|
@@ -87,66 +68,9 @@ The catalog of every page. Start with [[overview]] for the course map and readin
 | [[xu-2021-mg2g-meg-ad]] | Xu et al., IEEE TBME 2021 | MG2G Gaussian node embeddings of alpha MEG (DK-68, mutual information); NC / stable MCI / progressive MCI; beats node2vec; Table I statistics inconsistent |
 | [[baker-2024-hyperbolic-meg-scd]] | Baker et al., JBHI 2024 | HGCN on alpha MEG (AAL-90) in SCD; origin of node radius; MAP 0.952 at D = 3; radii AUC 0.77 vs PLV 0.68; the 8 subnetworks overlap and cover 52 of 90 ROIs (supplement) |
 | [[ramirez-2025-fhnn-aging]] | Ramirez et al., JBHI 2025 | FHNN (Lorentz) on Cam-CAN, 587 subjects; radius rises with age in 18 of 22 subnetworks; beats 8 graph measures for age MAE, narrowly against degree |
-| [[fp-rubric-timeline-2026]] | Course staff | Poster/report rubrics and deadlines (poster Dec 8–9, report Dec 15) |
-| [[fp-example-projects]] | Past students (7) | Two reports and five posters: scope, format, strengths and weaknesses |
 | [[net-sci-pd-eeg-fhnn]] | Vakilna (net-sci course project) | **Predecessor project:** FHNN on open PD hdEEG; PLV vs AEC benchmark via link prediction; LOSO classification with raw/embedding/combined features |
 
-## Concepts
-
-### Foundations
-- [[nuisance-variation-and-disentangling]]: Why perception is hard; selectivity + invariance; untangling object manifolds.
-- [[early-neuron-models]]: McCulloch–Pitts, Hebb, perceptron, the XOR problem.
-- [[neural-network-basics]]: Feedforward nets, notation, why depth + nonlinearity.
-- [[universal-approximation]]: Cybenko/Hornik; expressibility ≠ learnability.
-- [[backpropagation]]: Reverse-mode AD, the cheap gradient principle, history 1960–86.
-- [[gradient-descent-and-optimizers]]: SGD, momentum, Nesterov, Adagrad, RMSProp, Adam.
-- [[activation-functions]]: Sigmoid, tanh, ReLU family, maxout; activation as basis function.
-
-### Training deep nets
-- [[weight-initialization]]: Zero/small/Xavier/He init; init is "remembered" in function space.
-- [[normalization]]: BatchNorm, LayerNorm, streamlined normalization.
-- [[regularization]]: Dropout, augmentation, weight decay, ensembles.
-- [[transfer-learning]]: Pretrain → fine-tune; the "first lesson" of convnets.
-- [[training-practice]]: Preprocessing, sanity checks, loss curves, hyperparameter search.
-
-### Convolutional networks
-- [[convolutional-layer]]: Convolution, pooling, equivariance, lineage from Hubel & Wiesel.
-- [[cnn-architectures]]: LeNet, AlexNet, VGG, GoogLeNet, ResNet.
-- [[visualizing-convnets]]: Deconvnets, saliency, DeepDream, style transfer.
-- [[segmentation-and-dense-prediction]]: FCN, U-Net, stereo matching, DPT.
-- [[siamese-networks-and-face-recognition]]: Metric learning, DeepFace, FaceNet.
-- [[wavenet-and-dilated-convolution]]: Autoregressive audio with dilated causal convs.
-
-### Generative models
-- [[autoencoders]]: Undercomplete, sparse, denoising, masked autoencoders.
-- [[variational-autoencoder]]: ELBO, KL term, reparameterization trick.
-- [[generative-adversarial-networks]]: Minimax game, training cycle, Pix2Pix, mode collapse.
-- [[diffusion-and-flow-models]]: Diffusion, classifier-free guidance, CNFs / flow matching.
-
-### Sequence models
-- [[hopfield-networks]]: Attractor networks and associative memory.
-- [[recurrent-neural-networks]]: RNNs, BPTT, exploding/vanishing gradients.
-- [[lstm-and-gru]]: Gating, LSTM vs. GRU, application catalogue.
-- [[language-models]]: n-grams, char/word RNN LMs, next-token prediction as a master task.
-- [[word-embeddings]]: word2vec as PMI factorization, GloVe, Tweet/Gene/Doc2Vec.
-
-### Transformers & LLMs
-- [[attention-and-transformers]]: QKV, scaled dot-product, self/cross-attention, the Transformer block.
-- [[positional-encoding]]: Sinusoidal, learned, RoPE, YaRN.
-- [[vision-transformer]]: ViT, DPT, MAE, CLIP.
-- [[tokenization]]: BPE, byte-level tokens, vocabulary size, image/audio tokens.
-- [[large-language-models]]: Forward pass end to end, scale, the 2025 ecosystem.
-- [[llm-training-pipeline]]: Pre-training → SFT → RLHF/DPO/RLAIF → RLVR/GRPO; synthetic data; evals.
-- [[llm-inference-and-applications]]: Prompting, context length, RAG, CoT, tools, agents, voice.
-- [[llm-limitations-and-safety]]: Hallucination, ceiling debate, jailbreaks, prompt injection, alignment.
-
-### Reinforcement learning
-- [[reinforcement-learning-basics]]: Agent/environment, policy, value, model; three approaches.
-- [[deep-q-networks]]: DQN, experience replay, Double/Dueling/Prioritized.
-- [[policy-gradients-and-actor-critic]]: REINFORCE, deterministic PG, actor-critic, A3C.
-- [[deep-rl-applications]]: Model-based RL, AlphaGo, NAS, UNREAL.
-
-### Final project: graphs, geometry, evaluation
+## Concepts: graphs, geometry, evaluation
 - [[meg-functional-connectivity]]: MEG/EEG → source imaging → parcels → PLV/AEC matrices; source leakage, ciPLV; VCI vs PD pipeline table.
 - [[brain-network-graph-metrics]]: The eight BCT descriptors, univariate testing, and the descriptor dissociation.
 - [[functional-subnetwork-definitions]]: Baker's AAL-90 → 8-subnetwork map (from the supplement): method, per-region table, overlap, 38 unassigned ROIs, SN count conflict; other groupings.
@@ -155,7 +79,5 @@ The catalog of every page. Start with [[overview]] for the course map and readin
 - [[hyperbolic-neural-networks]]: HNN → HGCN → fully hyperbolic NNs (FHNN); Fermi–Dirac decoder, margin loss.
 - [[link-prediction]]: Self-supervised edge prediction; kin to word2vec negative sampling and masked autoencoding.
 - [[small-sample-evaluation]]: Majority baselines, balanced metrics, CV and permutation tests at n ≈ 50.
+- [[transfer-learning]]: Pretrain → fine-tune; the "first lesson" of convnets.
 
-### Theory
-- [[neural-nets-as-splines]]: Function-space reparameterization of ReLU nets (BDSO).
-- [[implicit-regularization]]: Why GD on overparameterized nets generalizes; kernel vs. rich regime.

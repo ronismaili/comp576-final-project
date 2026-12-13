@@ -8,7 +8,7 @@ updated: 2026-11-11
 
 # Evaluating Models on Small, Imbalanced Data
 
-With n ≈ 20–50 and minority classes of 3–4, **evaluation design matters more than model choice**. A classifier can look strong just by predicting the majority class, and p-values from many uncorrected tests mean little. This page collects the rules for the [[final-project]] and checks the current results against them. It extends [[training-practice]] (sanity checks, baselines) and [[regularization]] to the tiny-data case. Most of the rules are *(background)*; the numbers come from the sources.
+With n ≈ 20–50 and minority classes of 3–4, **evaluation design matters more than model choice**. A classifier can look strong just by predicting the majority class, and p-values from many uncorrected tests mean little. This page collects the rules for the [[final-project]] and checks the current results against them. It extends training-practice (sanity checks, baselines) and regularization to the tiny-data case. Most of the rules are *(background)*; the numbers come from the sources.
 
 ## Always report the majority-class baseline
 Baseline accuracy is $\max(n_0,n_1)/n$.
@@ -51,12 +51,12 @@ Baselines are computed from the report's Table 1. The outline already plans to s
 - **Effect sizes are unstable:** with n = 3, Cohen's d swings with a single subject. Report bootstrap CIs on d.
 
 ## Deep learning at n ≈ 50
-- Parameters far outnumber samples, so expect memorization ([[implicit-regularization]] does not rescue tiny n).
-- Use **tiny heads**, weight decay, dropout, early stopping chosen on *inner* folds ([[regularization]]), and **self-supervised pretraining on unlabeled data** ([[link-prediction]], [[transfer-learning]]).
-- **Sanity checks** ([[training-practice]]): the model should overfit a handful of subjects, shuffled labels should give chance, and simple baselines (degree, strength, LR on the upper triangle) are mandatory comparisons.
+- Parameters far outnumber samples, so expect memorization (implicit-regularization does not rescue tiny n).
+- Use **tiny heads**, weight decay, dropout, early stopping chosen on *inner* folds (regularization), and **self-supervised pretraining on unlabeled data** ([[link-prediction]], [[transfer-learning]]).
+- **Sanity checks** (training-practice): the model should overfit a handful of subjects, shuffled labels should give chance, and simple baselines (degree, strength, LR on the upper triangle) are mandatory comparisons.
 
 ## Related
-[[training-practice]] · [[regularization]] · [[transfer-learning]] · [[brain-network-graph-metrics]] · [[final-project]]
+training-practice · regularization · [[transfer-learning]] · [[brain-network-graph-metrics]] · [[final-project]]
 
 ## Sources
 [[vci-meg-report-draft]] · [[vci-aazhang-talk-slides]] · [[vci-aazhang-talk-outline]] · [[net-sci-pd-eeg-fhnn]]

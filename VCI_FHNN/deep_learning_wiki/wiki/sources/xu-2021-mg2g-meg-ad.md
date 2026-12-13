@@ -64,7 +64,7 @@ The predecessor of the hyperbolic MEG papers, from the same group (Xu, Pantazis,
 - Warnings: use subject-level splits, fit the embedding on training subjects only, report balanced accuracy with CIs, and check the demographic table.
 
 ## Related
-[[link-prediction]] · [[graph-neural-networks]] · [[word-embeddings]] · [[variational-autoencoder]] · [[meg-functional-connectivity]] · [[small-sample-evaluation]] · [[baker-2024-hyperbolic-meg-scd]] · [[ramirez-2025-fhnn-aging]] · [[final-project]]
+[[link-prediction]] · [[graph-neural-networks]] · word-embeddings · variational-autoencoder · [[meg-functional-connectivity]] · [[small-sample-evaluation]] · [[baker-2024-hyperbolic-meg-scd]] · [[ramirez-2025-fhnn-aging]] · [[final-project]]
 
 ## Sources
 [[xu-2021-mg2g-meg-ad]]

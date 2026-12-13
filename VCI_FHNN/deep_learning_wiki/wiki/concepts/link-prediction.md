@@ -29,9 +29,9 @@ updated: 2026-11-27
 - Project plan: train on VCI + MCI with subject-level splits ([[project-readme]]). Code defaults are 5% val / 10% test edges, but the current code hides them from the encoder input without ever scoring them; its logged metrics are computed on all edges ([[fhnn-vci-code]]).
 
 ## Same idea elsewhere in the course
-- **word2vec skip-gram with negative sampling** ([[word-embeddings]]): predict whether a (word, context) pair co-occurs, against sampled negatives. The co-occurrence graph is the graph. Lec 10's "word2vec ≈ implicit PMI factorization" has a graph analogue: link-prediction embeddings implicitly factorize a transformed adjacency matrix *(background)*.
-- **Masked autoencoding** ([[autoencoders]], MAE / BERT): hide part of the input and reconstruct it. Masked-edge prediction is the graph version.
-- **Metric learning** ([[siamese-networks-and-face-recognition]]): the margin loss over positive and negative pairs is a triplet-style loss.
+- **word2vec skip-gram with negative sampling** (word-embeddings): predict whether a (word, context) pair co-occurs, against sampled negatives. The co-occurrence graph is the graph. Lec 10's "word2vec ≈ implicit PMI factorization" has a graph analogue: link-prediction embeddings implicitly factorize a transformed adjacency matrix *(background)*.
+- **Masked autoencoding** (autoencoders, MAE / BERT): hide part of the input and reconstruct it. Masked-edge prediction is the graph version.
+- **Metric learning** (siamese-networks-and-face-recognition): the margin loss over positive and negative pairs is a triplet-style loss.
 
 ## Caveats for the project
 - **Objective mismatch:** the embedding is optimized to reconstruct edges, not to separate outcome groups. Nothing guarantees that outcome-relevant variation survives. End-to-end or semi-supervised fine-tuning is the natural deep-learning extension ([[transfer-learning]]).
@@ -39,7 +39,7 @@ updated: 2026-11-27
 - Because it is label-free, link prediction can use **all 90 recruited subjects × 5 bands**, including unlabeled ones, which gives more pretraining data than the 53 labeled.
 
 ## Related
-[[hyperbolic-neural-networks]] · [[graph-neural-networks]] · [[word-embeddings]] · [[autoencoders]] · [[transfer-learning]] · [[final-project]]
+[[hyperbolic-neural-networks]] · [[graph-neural-networks]] · word-embeddings · autoencoders · [[transfer-learning]] · [[final-project]]
 
 ## Sources
 [[vci-meg-report-draft]] · [[vci-aazhang-talk-outline]] · [[net-sci-pd-eeg-fhnn]] · [[baker-2024-hyperbolic-meg-scd]] · [[ramirez-2025-fhnn-aging]] · [[xu-2021-mg2g-meg-ad]]

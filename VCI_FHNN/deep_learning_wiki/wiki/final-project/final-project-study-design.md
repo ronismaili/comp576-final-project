@@ -183,4 +183,4 @@ Tags: **[P]** = promised in the proposal text; **[R]** = recommended here to sup
 [[final-project-implementation-plan]] · [[final-project-proposal]] · [[hyperbolic-embedding-classifiers]] · [[final-project]] · [[final-project-deliverables]] · [[final-project-literature-search]] · [[project-readme]] · [[fhnn-vci-code]] · [[link-prediction]] · [[small-sample-evaluation]] · [[hyperbolic-neural-networks]] · [[graph-neural-networks]] · [[transfer-learning]]
 
 ## Sources
-[[project-readme]] · [[fhnn-vci-code]] · [[baker-2024-hyperbolic-meg-scd]] · [[ramirez-2025-fhnn-aging]] · [[fp-rubric-timeline-2026]] · [[fp-example-projects]]
+[[project-readme]] · [[fhnn-vci-code]] · [[baker-2024-hyperbolic-meg-scd]] · [[ramirez-2025-fhnn-aging]] · fp-rubric-timeline-2026 · fp-example-projects

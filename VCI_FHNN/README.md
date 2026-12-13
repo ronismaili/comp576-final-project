@@ -45,7 +45,6 @@ VCI_FHNN/
 ├── config/study_config.yaml every frozen choice (band, threshold, seeds, folds, sweep, frozen winners)
 ├── src/                     shared helpers: fhnn_data.py (config, Step 0 arrays, fold graphs, edge split), subnetworks.py
 ├── scripts/                 one script for each step (run_all.py calls them in order)
-├── notebooks/               exploration only
 ├── data/                    LOCAL ONLY (git-ignored)
 │   ├── PLV mats/            raw PLV matrices {VCI,MCI}/<site>/ and the de-identified REDCap export
 │   ├── interim/             Step 0 outputs: plv_<band>.npy, adj_top5_<band>.npy, manifest.csv, splits.csv
@@ -56,9 +55,8 @@ VCI_FHNN/
 ├── results/                 run0_original/, aim1/ (sweep, Stage A, test scores), aim2/ (models, tuning); theta/ sub-folders
 ├── figures/                 learning curves and test metrics; figures/theta/
 └── deep_learning_wiki/      the Obsidian wiki of the project (methods, code, results)
-    ├── wiki/                the pages: final-project/, implementation/, results/, concepts/, sources/
-    ├── deliverables/        proposal and other outputs
-    └── raw/                 source files (lecture slides, papers, drafts). Git-ignored.
+    ├── wiki/                the pages: final-project/, final-model/, implementation/, results/, concepts/, sources/
+    └── raw/                 source files (papers, drafts). Git-ignored.
 ```
 
 ## Steps
